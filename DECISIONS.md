@@ -1,0 +1,1 @@
+- 2026-12-09: Implemented strict Pydantic v2 EvidenceStore models (`extra="forbid"`) and `has_evidence_id` helper in `src/evidence_store.py` matching `contracts/evidence-store.schema.json` with pytest and Draft 2020-12 JSON Schema cross-validation tests, adopting `uv` (`pyproject.toml`/`uv.lock`) and a `Makefile` for fast, reproducible dependency management and workflow commands.

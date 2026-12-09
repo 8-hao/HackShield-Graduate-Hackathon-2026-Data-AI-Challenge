@@ -1,0 +1,18 @@
+[project]
+name = "vericlaim"
+version = "0.1.0"
+description = "VeriClaim automobile insurance claim triage prototype"
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2,<3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "jsonschema",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
