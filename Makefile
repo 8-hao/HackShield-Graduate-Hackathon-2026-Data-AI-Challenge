@@ -1,12 +1,45 @@
+export UV_PROJECT_ENVIRONMENT := $(CURDIR)/.venv
+
 .DEFAULT_GOAL := help
 
-.PHONY: install test lint clean help
+.PHONY: install test validate extract clauses check-citations fraud lint clean help
 
 install:
 	uv sync
 
 test:
 	uv run pytest -v
+
+validate:
+	uv run python -m src.input_validation data/sample-claim
+
+extract:
+	@if [ -n "$(CLAIM_ID)" ]; then \
+		uv run python -m src.evidence_builder --claim-id "$(CLAIM_ID)"; \
+	else \
+		uv run python -m src.evidence_builder "$(or $(TARGET),data/sample-claim)"; \
+	fi
+
+clauses:
+	@if [ -n "$(CLAIM_ID)" ]; then \
+		uv run python -m src.contract.retrieval --claim-id "$(CLAIM_ID)"; \
+	else \
+		uv run python -m src.contract.retrieval "$(or $(TARGET),data/sample-claim)"; \
+	fi
+
+check-citations:
+	@if [ -n "$(CLAIM_ID)" ]; then \
+		uv run python -m src.citations --claim-id "$(CLAIM_ID)" --citations $(CITATIONS) $(if $(DECISION),--decision $(DECISION)) $(if $(ROUTE),--route $(ROUTE)); \
+	else \
+		uv run python -m src.citations "$(or $(TARGET),data/sample-claim)" --citations $(CITATIONS) $(if $(DECISION),--decision $(DECISION)) $(if $(ROUTE),--route $(ROUTE)); \
+	fi
+
+fraud:
+	@if [ -n "$(CLAIM_ID)" ]; then \
+		uv run python -m src.pipeline_stages --claim-id "$(CLAIM_ID)"; \
+	else \
+		uv run python -m src.pipeline_stages "$(or $(TARGET),data/sample-claim)"; \
+	fi
 
 lint:
 	@echo "no linter configured yet"
@@ -17,8 +50,13 @@ clean:
 
 help:
 	@echo "Available targets:"
-	@echo "  install  - Install dependencies with uv sync"
-	@echo "  test     - Run test suite with pytest"
-	@echo "  lint     - Run linter (placeholder)"
-	@echo "  clean    - Remove .pytest_cache and __pycache__ folders"
-	@echo "  help     - List available targets"
+	@echo "  install         - Install dependencies into local .venv with uv sync"
+	@echo "  test            - Run test suite with pytest"
+	@echo "  validate        - Validate data/sample-claim dossier"
+	@echo "  extract         - Extract EvidenceStore JSON (default: data/sample-claim, or CLAIM_ID=CLM-SYN-003)"
+	@echo "  clauses         - Retrieve candidate contract clauses (default: data/sample-claim, or CLAIM_ID=CLM-SYN-001)"
+	@echo "  check-citations - Validate CITATIONS=... for a claim (optional CLAIM_ID, DECISION, ROUTE)"
+	@echo "  fraud           - Run fraud aggregator & consistency auditor (default: data/sample-claim, or CLAIM_ID=CLM-SYN-003)"
+	@echo "  lint            - Run linter (placeholder)"
+	@echo "  clean           - Remove .pytest_cache and __pycache__ folders"
+	@echo "  help            - List available targets"
