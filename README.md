@@ -1,75 +1,193 @@
-# VeriClaim Hackathon
+# VeriClaim — Traceable Automobile Insurance Claim Triage
 
-VeriClaim est un prototype de tri et d'arbitrage de sinistres d'assurance. Le systeme recoit un dossier de sinistre automobile et produit une decision traceable, un score de risque de fraude et un projet de lettre.
+VeriClaim is a deterministic, auditable automobile insurance claim triage prototype that turns a multimodal claim dossier (structured form, repair estimate document, and synthetic SVG damage illustrations) into a verifiable coverage decision, a fraud-risk review score with explicit signals, or a safe human-review handoff. Every claim fact is extracted into a schema-validated `EvidenceStore` with stable `ev-*` identifiers, the decision arbiter is strictly blind to raw files, and a citation gate rejects any decision that cites a missing evidence ID or contract clause.
 
-Ce depot est le kit de depart des equipes. Il contient le sujet, le perimetre recommande, les contrats d'echange, un dossier de demonstration et la grille d'evaluation.
+- **Team**: `TEAM_NAME` *(replace before submission)*
+- **Members**: `MEMBER_1`, `MEMBER_2`, `MEMBER_3` *(replace before submission)*
+- **Delivery branch**: `BRANCH_<Squad-Name>` (via fork)
 
-## Demarrage rapide
+---
 
-1. Lire [BRIEF.md](BRIEF.md), puis choisir un niveau d'ambition.
-2. Prendre connaissance du contrat [contracts/evidence-store.schema.json](contracts/evidence-store.schema.json).
-3. Executer la chaine sur [data/sample-claim](data/sample-claim/).
-4. Mesurer le resultat avec [EVALUATION.md](EVALUATION.md).
-5. Pour noter les equipes, suivre [EVALUATOR_GUIDE.md](EVALUATOR_GUIDE.md).
-6. Completer [SUBMISSION.md](SUBMISSION.md) avant la soutenance.
-7. Pour le workflow des branches et les acces directs, suivre [COLLABORATION.md](COLLABORATION.md).
-8. Pour les resultats et metriques a fournir, suivre [RESULTS_EXPECTATIONS.md](RESULTS_EXPECTATIONS.md).
-
-## Travail demande aux equipes
-
-Construire un prototype qui transforme un dossier de sinistre automobile en decision exploitable et verifiable.
-
-Le prototype doit au minimum :
-
-- recevoir et valider un dossier de sinistre ;
-- analyser au moins deux modalites, par exemple formulaire + image ou formulaire + document ;
-- produire des conclusions structurees dans l'EvidenceStore ;
-- rechercher les clauses pertinentes du contrat et citer les preuves utilisees ;
-- calculer un score de risque de fraude avec des signaux explicables ;
-- prendre une decision ou orienter le dossier vers une revue humaine ;
-- gerer au moins un fichier manquant, une information contradictoire ou une sortie invalide ;
-- fournir une demonstration, des tests et des mesures ;
-- documenter les choix techniques, les limites, la latence et le cout estime.
-
-Les equipes peuvent choisir le niveau de base, intermediaire ou avance decrit dans [BRIEF.md](BRIEF.md). Elles doivent privilegier une chaine complete et mesuree plutot qu'une couverture superficielle de toutes les modalites.
-
-## Dataset principal recommande
-
-Le projet recommande **VehiDE** pour l'analyse des dommages automobiles. Il contient environ 13 945 photos haute resolution et plus de 32 000 instances annotees. La page du dataset indique une licence Apache 2.0. Les instructions de telechargement reproductibles sont dans [data/vehide/README.md](data/vehide/README.md).
-
-Les images ne sont pas incluses dans GitHub en raison de leur taille ; chaque equipe les telecharge localement.
-
-Le pack de cas synthetiques inclut aussi des declarations, polices, clauses de contrat et resultats attendus pour tester le flux complet : [data/synthetic-dataset/README.md](data/synthetic-dataset/README.md).
-
-
-
-## Principes non negociables
-
-- Les donnees de demonstration sont synthetiques : ne jamais deposer de donnees personnelles reelles.
-- L'arbitre ne lit que l'EvidenceStore, jamais les pieces brutes.
-- Toute affirmation de decision doit citer un `evidence_id` existant.
-- Une sortie invalide doit etre rejetee explicitement et rester observable.
-- Les secrets restent dans un fichier `.env` local et ne sont jamais commites.
-
-## Structure
+## Architecture
 
 ```text
-BRIEF.md                 Sujet et objectifs
-ARCHITECTURE.md          Architecture cible et flux de demo
-DATASETS.md              Donnees autorisees et regles de confidentialite
-EVALUATION.md            Mesures et grille de notation
-SUBMISSION.md            Checklist de rendu des equipes
-EVALUATOR_GUIDE.md       Procedure de notation commune
-contracts/               Contrats JSON de l'interface entre agents
-data/sample-claim/       Dossier synthetique de demonstration
-data/synthetic-dataset/  Cas, polices et contrat synthetiques
-data/vehide/             Instructions pour le dataset image principal
+Incoming Claim Folder / claims.json
+        │
+        ▼
+[1. Input Validator] ──(invalid_input)──► Safe Rejection (manual handling)
+        │
+        ▼
+[2. Raw-File Specialists]  (form_agent, document_agent, image_agent — ONLY stage reading claim files)
+        │
+        ▼
+[3. EvidenceStore]         (Pydantic v2 + JSON Schema contracts/evidence-store.schema.json)
+        │
+        ├──► [4a. Fraud Aggregator (Noisy-OR)]  &  [4b. Consistency Auditor (incl. X1/X2 cross-modal)]
+        │
+        ▼
+[5. Clause Retrieval]      (Candidate Clauses C-01..C-05 from EvidenceStore only)
+        │
+        ▼
+[6. Blind Arbiter (R1–R7)] (Reads ONLY EvidenceStore + retrieved clauses; never raw files)
+        │
+        ▼
+[7. Citation Gate]         ──(citation_invalid)──► Validated Fail-Safe Human Review
+        │
+        ▼
+Final Output: automatic (`covered` / `not_covered`) | `human_review` | `fraud_review`
 ```
 
-## Services optionnels
+1. **Specialists read raw files**: Only `src/input_validation.py` and `src/agents/` (`form_agent`, `document_agent`, `image_agent`) read incoming claim files; a grep-style test enforces that no other pipeline module opens claim files.
+2. **EvidenceStore**: Every extracted fact becomes a typed card with a deterministic `evidence_id` (`ev-form-*`, `ev-pdf-*`, `ev-img-*`) validated against `contracts/evidence-store.schema.json`.
+3. **Blind arbiter**: Rules `R1`–`R7` in `src/arbiter/` receive strictly the enriched `EvidenceStore` and retrieved candidate clauses (`C-01`–`C-05`) — verified by both a static AST test and runtime disk-blocked tests.
+4. **Citation gate**: Every draft decision must pass `validate_decision_citations` (all cited evidence IDs exist in the store, all cited clauses exist and were retrieved, no duplicates or malformed IDs); invalid drafts are rejected and replaced by a validated fail-safe.
+5. **Human review by default**: Missing/corrupted documents, cross-modal mismatches (`X1`/`X2`), watch-band anomalies, unverified policy dates, and high fraud-review scores always route to `human_review` or `fraud_review` — fraud is never stated as proven.
 
-Une implementation locale est acceptable. Les services suivants sont facultatifs : un fournisseur LLM, Supabase pour la persistance et Langfuse pour la tracabilite. Les equipes doivent documenter leurs choix et les limites de leur prototype.
+---
 
-## Licence des donnees
+## Prerequisites
 
-Chaque equipe doit verifier la licence des jeux de donnees externes utilises et l'indiquer dans sa presentation. Le dossier `data/sample-claim` est synthetique et fourni uniquement pour la demonstration.
+- **Python**: `>= 3.10` (declared in [pyproject.toml](pyproject.toml))
+- **uv**: fast Python package manager — install from [https://docs.astral.sh/uv/getting-started/installation/](https://docs.astral.sh/uv/getting-started/installation/)
+- **GNU Make** and **Git**
+
+---
+
+## Installation
+
+```bash
+make install
+```
+
+This runs `uv sync` into a project-local `.venv/` (`UV_PROJECT_ENVIRONMENT=$(CURDIR)/.venv`), installing `pydantic>=2,<3` plus dev dependencies (`pytest`, `jsonschema`).
+
+---
+
+## Running VeriClaim
+
+All commands run 100% locally and deterministically from the repository root:
+
+```bash
+# Run the full orchestrated pipeline on one claim (prints decision + stage trace)
+make run CLAIM_ID=CLM-SYN-001
+
+# Run all 4 synthetic claims and write outputs to results/
+make run-all
+
+# Print the 4-claim decision & citation summary table
+make decide-all
+
+# Run all 13 degraded/perturbed scenarios in isolated temp copies
+make degraded
+
+# Measure local CPU latency (1 warm-up + 20 passes x 4 claims) -> results/bench.md
+make bench
+
+# Verify Set T case SHA-256 hashes and run the full evaluation harness -> results/evaluation.{json,md}
+make evaluate
+
+# Generate the 13-decision manual traceability audit kit -> results/traceability_audit.md
+make audit-kit
+
+# Inspect individual pipeline stages
+make validate
+make extract CLAIM_ID=CLM-SYN-003
+make fraud CLAIM_ID=CLM-SYN-003
+make clauses CLAIM_ID=CLM-SYN-001
+```
+
+---
+
+## Expected Output (`CLM-SYN-001` to `CLM-SYN-004`)
+
+From [results/summary.md](results/summary.md) (generated by `make run-all`):
+
+| Claim | Decision | Route | Score | Rule | Accepted | Expected Decision | Expected Route | Match |
+| --- | --- | --- | ---: | --- | --- | --- | --- | --- |
+| `CLM-SYN-001` | `covered` | `automatic` | `0.0000` | `R5` | `yes` | `covered` | `automatic` | **yes** |
+| `CLM-SYN-002` | `undetermined` | `human_review` | `0.0000` | `R4` | `yes` | `undetermined` | `human_review` | **yes** |
+| `CLM-SYN-003` | `undetermined` | `fraud_review` | `0.8375` | `R1` | `yes` | `undetermined` | `fraud_review` | **yes** |
+| `CLM-SYN-004` | `not_covered` | `automatic` | `0.4800` | `R3` | `yes` | `not_covered` | `automatic` | **yes** |
+
+---
+
+## Running Tests & Evaluation
+
+```bash
+make test
+```
+
+- **Expected result**: **`166 passed`** across 9 test suites (`tests/test_*.py`), covering EvidenceStore JSON Schema validation, input validation, extraction + raw-file I/O boundary checks, contract retrieval & citations, fraud & consistency, blind arbiter & citation gate, orchestrator & degraded scenarios, SVG image specialist, cross-modal checks, and the evaluation harness.
+- **Pre-committed evaluation headline ([results/evaluation.md](results/evaluation.md))**: on Set T (`68` generated cases = `53` clear + `15` borderline), clear decision and routing accuracy are **`51/53` (96.2%, 95% CI [87.2%, 99.0%])**, borderline cases inside acceptable sets are **`15/15`**, decisions without a valid citation are **`0/63`**, and safe-usable-state robustness is **`68/68`**.
+
+---
+
+## Project Structure
+
+```text
+src/
+  evidence_store.py        Pydantic v2 EvidenceStore matching contracts/evidence-store.schema.json
+  errors.py                Shared ErrorState enum (5 minimal error states)
+  input_validation.py      Claim loader, normalizer, and allowed_root path-safety validator
+  agents/                  Raw-file specialists (form_agent, document_agent, image_agent)
+  evidence_builder.py      Assembles EvidenceStore from specialist outputs
+  fraud/                   Blind Noisy-OR fraud signals, aggregator, metrics, sensitivity report
+  consistency/             Blind consistency auditor and EN/FR zone vocabulary (X1, X2)
+  pipeline_stages.py       Pure store enrichment (fraud + consistency)
+  contract/                Static clause loader and EvidenceStore-only candidate retrieval
+  citations.py             Decision model and citation validator
+  arbiter/                 Strictly blind rule table (R1–R7), citation gate, metrics
+  orchestrator.py          Deterministic 7-stage coordinator and pluggable specialist registry
+  results_writer.py        Path/username-sanitized output writer
+  decide_cli.py / run_cli.py  CLI entry points for make targets
+  evaluation/              Isolated evaluation harness, metrics, and traceability audit kit
+evaluation/                Pre-committed Set T generator, label I/O, and test_labels.{json,csv,md}
+tests/                     166 automated pytest tests (including AST blindness & leak checks)
+contracts/                 JSON Schema contract for the EvidenceStore
+data/                      Synthetic sample claim and synthetic dataset (read-only)
+docs/                      Evaluation protocol, specialist interface, and visual explainer
+results/                   Generated case outputs, summary tables, benchmark, evaluation, audit kit
+Makefile                   Reproducible workflow targets
+DECISIONS.md               Chronological engineering decision log
+```
+
+---
+
+## Datasets
+
+- **Used**: Only the synthetic dossiers bundled in [data/sample-claim/](data/sample-claim/) and [data/synthetic-dataset/](data/synthetic-dataset/) (forms, policies, repair quotes, synthetic SVG damage illustrations, and policy clauses `C-01`–`C-05`), plus temporary in-memory/temp-dir perturbations derived from them.
+- **Not used**: **VehiDE is NOT used** and was not downloaded. Real raster photographs (`.png`, `.jpg`) are not analyzed by the deterministic SVG specialist and safely route to human review.
+
+---
+
+## Known Limitations
+
+Taken from [results/evaluation.md](results/evaluation.md):
+
+1. **Small, self-authored evaluation sets**: Set T contains 68 cases (`53` clear, `15` borderline), giving wide Wilson 95% confidence intervals, and is only partly independent because the same authors wrote both the rules and the labels.
+2. **Expert-chosen fraud weights and thin margin on `CLM-SYN-004`**: Fraud weights and thresholds (`0.20` watch, `0.50` review) are expert priors set while Set D was visible; `CLM-SYN-004` sits at `0.48` vs the `0.50` review threshold.
+3. **Synthetic SVG images, not real photographs**: `image_agent` reads French text labels and red dashed SVG shapes only; real `.png`/`.jpg` photographs return `extraction_failed` and route to human review.
+4. **English/French keyword matcher limits**: Free-text zone extraction covers EN/FR keywords only and can misfire on non-zone directional phrases (e.g., `T-045`: *"Collision while turning left."* triggers `X2_ZONE_MISMATCH` -> safe human review) or be lenient on overlapping terms (*"Portiere avant gauche"*).
+5. **Validator 0-byte attachment inconsistency**: A 0-byte empty estimate (`T-025`) is rejected as `invalid_input` at validation even when the form and image are valid, whereas a non-empty corrupted estimate (`T-026`) reaches `human_review` via Clause `C-03`.
+6. **Unmeasured risks & manual semantic support**: There is no real insurer fraud ground truth, no concurrency/load testing, rule `R7` has `0` hits in Set T/D (tested in unit tests), and `src/arbiter/` does not export a per-rule support map so semantic citation support is audited manually via [results/traceability_audit.md](results/traceability_audit.md).
+
+---
+
+## No Secrets & No API Keys Required
+
+- **No API keys needed**: VeriClaim runs 100% deterministically on local CPU with **no LLM, no external vision model, and no paid API calls** (**0 EUR** marginal API cost).
+- **No secrets or personal data**: All inputs and committed outputs are synthetic; `.env` is gitignored, and automated leak scans verify that no local paths, usernames, credentials, or personal data appear in `results/`, `docs/`, or `evaluation/`.
+
+---
+
+## Starter Kit Reference
+
+This repository builds on the VeriClaim Hackathon starter kit (delivered via fork and branch `BRANCH_<Squad-Name>`). Original hackathon specifications remain in the repository root for reference:
+
+- [BRIEF.md](BRIEF.md) — Hackathon prompt, objectives, and ambition tiers
+- [ARCHITECTURE.md](ARCHITECTURE.md) — Target architecture, blind arbiter contract, and minimal error states
+- [contracts/evidence-store.schema.json](contracts/evidence-store.schema.json) — JSON Schema interface between specialists and arbiter
+- [RESULTS_EXPECTATIONS.md](RESULTS_EXPECTATIONS.md) — Required output schema, minimum cases, and metrics
+- [EVALUATION.md](EVALUATION.md) & [EVALUATOR_GUIDE.md](EVALUATOR_GUIDE.md) — 100-point rubric and common evaluation / traceability audit procedure
+- [SUBMISSION.md](SUBMISSION.md) — Delivery checklist and defense questions
+- [DATASETS.md](DATASETS.md) — Approved data sources and privacy rules
