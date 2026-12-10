@@ -148,6 +148,24 @@ def _read_json_file(file_path: Path, *, max_bytes: int = MAX_JSON_FILE_SIZE_BYTE
     return json.loads(text)
 
 
+def load_expected_results(path: str | Path) -> dict[str, dict[str, Any]]:
+    """Load expected-results.json for post-hoc evaluation and reporting ONLY.
+
+    BOUNDARY RULE: This helper exists solely for evaluation and results
+    reporting (e.g., src/run_cli.py and src/results_writer.py AFTER run_claim
+    returns). It must NEVER be imported by pipeline stages (src/orchestrator.py,
+    src/arbiter/, src/fraud/, src/consistency/, src/contract/, src/agents/).
+    """
+    rows = _read_json_file(Path(path))
+    if not isinstance(rows, list):
+        raise ValueError(f"Expected a JSON list in {path}")
+    return {
+        row["claim_id"]: row
+        for row in rows
+        if isinstance(row, dict) and isinstance(row.get("claim_id"), str)
+    }
+
+
 def _resolve_policy_from_policies_json(base_dir: Path, policy_id: str) -> dict[str, Any] | None:
     policies_path = base_dir / "policies.json"
     if not policies_path.exists():

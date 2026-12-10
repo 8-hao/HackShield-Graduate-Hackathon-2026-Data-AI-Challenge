@@ -1,0 +1,104 @@
+{
+  "claim_id": "CLM-SYN-004",
+  "status": "decided",
+  "requires_manual_handling": false,
+  "fired_rule": "R3",
+  "accepted": true,
+  "error_state": null,
+  "decision": {
+    "claim_id": "CLM-SYN-004",
+    "decision": "not_covered",
+    "route": "automatic",
+    "fraud_score": 0.48,
+    "fraud_signals": [
+      "AMOUNT_MISMATCH: Declared amount (3100 EUR) and repair estimate (1850 EUR) show a moderate gap (symmetric ratio 1.68x). [ev-form-declared-amount, ev-pdf-estimate-amount]",
+      "ESTIMATE_BEFORE_INCIDENT: Repair estimate date (2026-11-18) precedes declared incident date (2026-11-28) by 10 day(s). [ev-pdf-estimate-date, ev-form-incident-date]"
+    ],
+    "citations": [
+      "ev-form-incident-type",
+      "ev-form-policy-coverage",
+      "C-02"
+    ],
+    "confidence": 1.0,
+    "needs_human_review": false,
+    "explanation": "Claim is not covered under Clause C-02: declared incident type mechanical_failure without an insured collision is excluded from coverage."
+  },
+  "citation_check": {
+    "ok": true,
+    "error_state": null,
+    "unknown_evidence_ids": [],
+    "unknown_clause_ids": [],
+    "malformed": [],
+    "duplicates": [],
+    "unsupported_clause_ids": [],
+    "messages": []
+  },
+  "rejected_decision": null,
+  "messages": [],
+  "trace": [
+    {
+      "stage": "validate",
+      "status": "ok",
+      "duration_ms": 0.094,
+      "items_produced": 1,
+      "messages": []
+    },
+    {
+      "stage": "specialist:form_agent",
+      "status": "ok",
+      "duration_ms": 0.029,
+      "items_produced": 9,
+      "messages": []
+    },
+    {
+      "stage": "specialist:document_agent",
+      "status": "ok",
+      "duration_ms": 0.063,
+      "items_produced": 5,
+      "messages": []
+    },
+    {
+      "stage": "build_store",
+      "status": "ok",
+      "duration_ms": 0.007,
+      "items_produced": 14,
+      "messages": []
+    },
+    {
+      "stage": "enrich",
+      "status": "ok",
+      "duration_ms": 0.082,
+      "items_produced": 3,
+      "messages": [
+        "fraud_score=0.4800, consistency=ambiguous"
+      ]
+    },
+    {
+      "stage": "retrieve_clauses",
+      "status": "ok",
+      "duration_ms": 0.077,
+      "items_produced": 2,
+      "messages": [
+        "retrieved=['C-02', 'C-03']"
+      ]
+    },
+    {
+      "stage": "arbitrate_gate",
+      "status": "ok",
+      "duration_ms": 0.027,
+      "items_produced": 1,
+      "messages": [
+        "fired_rule=R3, accepted=True"
+      ]
+    },
+    {
+      "stage": "finalize",
+      "status": "ok",
+      "duration_ms": 0.001,
+      "items_produced": 1,
+      "messages": [
+        "status=decided, requires_manual_handling=False"
+      ]
+    }
+  ]
+}

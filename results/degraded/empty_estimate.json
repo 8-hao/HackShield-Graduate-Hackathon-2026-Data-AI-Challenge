@@ -1,0 +1,97 @@
+{
+  "claim_id": "CLM-SYN-001",
+  "status": "rejected",
+  "requires_manual_handling": true,
+  "fired_rule": null,
+  "accepted": false,
+  "error_state": "invalid_input",
+  "decision": null,
+  "citation_check": null,
+  "rejected_decision": null,
+  "messages": [
+    "Attachment file is empty (0 bytes): '../sample-claim/repair-estimate.txt'",
+    "No automated decision was made; this claim needs manual handling."
+  ],
+  "trace": [
+    {
+      "stage": "validate",
+      "status": "failed",
+      "duration_ms": 0.141,
+      "items_produced": 0,
+      "messages": [
+        "Attachment file is empty (0 bytes): '../sample-claim/repair-estimate.txt'"
+      ]
+    },
+    {
+      "stage": "specialist:form_agent",
+      "status": "skipped",
+      "duration_ms": 0.0,
+      "items_produced": 0,
+      "messages": [
+        "Skipped because input validation failed."
+      ]
+    },
+    {
+      "stage": "specialist:document_agent",
+      "status": "skipped",
+      "duration_ms": 0.0,
+      "items_produced": 0,
+      "messages": [
+        "Skipped because input validation failed."
+      ]
+    },
+    {
+      "stage": "build_store",
+      "status": "skipped",
+      "duration_ms": 0.0,
+      "items_produced": 0,
+      "messages": [
+        "Skipped because input validation failed."
+      ]
+    },
+    {
+      "stage": "enrich",
+      "status": "skipped",
+      "duration_ms": 0.0,
+      "items_produced": 0,
+      "messages": [
+        "Skipped because input validation failed."
+      ]
+    },
+    {
+      "stage": "retrieve_clauses",
+      "status": "skipped",
+      "duration_ms": 0.0,
+      "items_produced": 0,
+      "messages": [
+        "Skipped because input validation failed."
+      ]
+    },
+    {
+      "stage": "arbitrate_gate",
+      "status": "skipped",
+      "duration_ms": 0.0,
+      "items_produced": 0,
+      "messages": [
+        "Skipped because input validation failed."
+      ]
+    },
+    {
+      "stage": "finalize",
+      "status": "skipped",
+      "duration_ms": 0.0,
+      "items_produced": 0,
+      "messages": [
+        "Skipped because input validation failed."
+      ]
+    }
+  ],
+  "scenario": "empty_estimate",
+  "expected": {
+    "status": "rejected",
+    "route": null,
+    "error_state": "invalid_input",
+    "note": "0-byte attachment rejected at validate; requires_manual_handling=True."
+  },
+  "match": true
+}

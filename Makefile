@@ -2,7 +2,7 @@ export UV_PROJECT_ENVIRONMENT := $(CURDIR)/.venv
 
 .DEFAULT_GOAL := help
 
-.PHONY: install test validate extract clauses check-citations fraud explain lint clean help
+.PHONY: install test validate extract clauses check-citations fraud decide decide-all run run-all degraded bench explain lint clean help
 
 install:
 	uv sync
@@ -41,6 +41,33 @@ fraud:
 		uv run python -m src.pipeline_stages "$(or $(TARGET),data/sample-claim)"; \
 	fi
 
+decide:
+	@if [ -n "$(CLAIM_ID)" ]; then \
+		uv run python -m src.decide_cli --claim-id "$(CLAIM_ID)"; \
+	else \
+		uv run python -m src.decide_cli "$(or $(TARGET),data/sample-claim)"; \
+	fi
+
+decide-all:
+	uv run python -m src.decide_cli --all
+
+run:
+	@if [ -n "$(CLAIM_ID)" ]; then \
+		uv run python -m src.run_cli run --claim-id "$(CLAIM_ID)"; \
+	else \
+		uv run python -m src.run_cli run "$(or $(TARGET),data/sample-claim)"; \
+	fi
+
+run-all:
+	uv run python -m src.run_cli run-all
+
+degraded:
+	uv run python -m src.run_cli degraded
+
+N ?= 20
+bench:
+	uv run python -m src.run_cli bench -n $(N)
+
 explain:
 	uv run python docs/explainer/build.py
 
@@ -60,6 +87,12 @@ help:
 	@echo "  clauses         - Retrieve candidate contract clauses (default: data/sample-claim, or CLAIM_ID=CLM-SYN-001)"
 	@echo "  check-citations - Validate CITATIONS=... for a claim (optional CLAIM_ID, DECISION, ROUTE)"
 	@echo "  fraud           - Run fraud aggregator & consistency auditor (default: data/sample-claim, or CLAIM_ID=CLM-SYN-003)"
+	@echo "  decide          - Run blind arbiter + citation gate (default: data/sample-claim, or CLAIM_ID=CLM-SYN-001)"
+	@echo "  decide-all      - Run blind arbiter + citation gate on all 4 synthetic claims"
+	@echo "  run             - Run full orchestrator with stage trace (default: data/sample-claim, or CLAIM_ID=CLM-SYN-001)"
+	@echo "  run-all         - Run all 4 synthetic claims via orchestrator and write results/"
+	@echo "  degraded        - Run all 13 degraded scenarios in temp copies and write results/degraded/"
+	@echo "  bench           - Benchmark 4 synthetic claims (N=20 default, 1 warm-up pass) and write results/bench.md"
 	@echo "  explain         - Regenerate docs/explainer/ diagrams, EXPLAINER.md, EXPLAINER.pdf, narration.md, and slideshow"
 	@echo "  lint            - Run linter (placeholder)"
 	@echo "  clean           - Remove .pytest_cache and __pycache__ folders"

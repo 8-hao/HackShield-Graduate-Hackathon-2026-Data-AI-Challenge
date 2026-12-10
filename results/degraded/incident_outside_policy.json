@@ -1,0 +1,109 @@
+{
+  "claim_id": "CLM-SYN-001",
+  "status": "human_review",
+  "requires_manual_handling": true,
+  "fired_rule": "R2",
+  "accepted": true,
+  "error_state": "needs_human_review",
+  "decision": {
+    "claim_id": "CLM-SYN-001",
+    "decision": "undetermined",
+    "route": "human_review",
+    "fraud_score": 0.0,
+    "fraud_signals": [],
+    "citations": [
+      "ev-form-incident-date",
+      "ev-form-policy-id",
+      "C-01"
+    ],
+    "confidence": 1.0,
+    "needs_human_review": true,
+    "explanation": "Consistency audit flagged an unresolved conflict requiring human review: Declared incident date (2025-12-10) falls outside policy effective period (2026-01-01 to 2026-12-31) [ev-form-incident-date, ev-form-policy-id]"
+  },
+  "citation_check": {
+    "ok": true,
+    "error_state": null,
+    "unknown_evidence_ids": [],
+    "unknown_clause_ids": [],
+    "malformed": [],
+    "duplicates": [],
+    "unsupported_clause_ids": [],
+    "messages": []
+  },
+  "rejected_decision": null,
+  "messages": [],
+  "trace": [
+    {
+      "stage": "validate",
+      "status": "ok",
+      "duration_ms": 0.12,
+      "items_produced": 2,
+      "messages": []
+    },
+    {
+      "stage": "specialist:form_agent",
+      "status": "ok",
+      "duration_ms": 0.036,
+      "items_produced": 9,
+      "messages": []
+    },
+    {
+      "stage": "specialist:document_agent",
+      "status": "ok",
+      "duration_ms": 0.074,
+      "items_produced": 5,
+      "messages": []
+    },
+    {
+      "stage": "build_store",
+      "status": "ok",
+      "duration_ms": 0.006,
+      "items_produced": 14,
+      "messages": []
+    },
+    {
+      "stage": "enrich",
+      "status": "ok",
+      "duration_ms": 0.08,
+      "items_produced": 1,
+      "messages": [
+        "fraud_score=0.0000, consistency=inconsistent"
+      ]
+    },
+    {
+      "stage": "retrieve_clauses",
+      "status": "ok",
+      "duration_ms": 0.085,
+      "items_produced": 3,
+      "messages": [
+        "retrieved=['C-01', 'C-04', 'C-05']"
+      ]
+    },
+    {
+      "stage": "arbitrate_gate",
+      "status": "ok",
+      "duration_ms": 0.026,
+      "items_produced": 1,
+      "messages": [
+        "fired_rule=R2, accepted=True"
+      ]
+    },
+    {
+      "stage": "finalize",
+      "status": "ok",
+      "duration_ms": 0.001,
+      "items_produced": 1,
+      "messages": [
+        "status=human_review, requires_manual_handling=True"
+      ]
+    }
+  ],
+  "scenario": "incident_outside_policy",
+  "expected": {
+    "status": "human_review",
+    "route": "human_review",
+    "error_state": "needs_human_review",
+    "note": "Incident 2025-12-10 outside 2026 policy period -> auditor inconsistent -> R2 human_review."
+  },
+  "match": true
+}

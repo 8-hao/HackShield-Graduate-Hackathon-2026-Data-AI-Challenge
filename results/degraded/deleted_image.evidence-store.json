@@ -1,0 +1,176 @@
+{
+  "claim_id": "CLM-SYN-001",
+  "domain": "auto",
+  "evidences": [
+    {
+      "evidence_id": "ev-form-incident-date",
+      "source_type": "form",
+      "source_ref": "synthetic-dataset/claims.json",
+      "claim": "Declared incident date is 2026-11-17.",
+      "confidence": 1.0,
+      "attributes": {
+        "date": "2026-11-17"
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-type",
+      "source_type": "form",
+      "source_ref": "synthetic-dataset/claims.json",
+      "claim": "Declared incident type is collision.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident_type": "collision"
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-description",
+      "source_type": "form",
+      "source_ref": "synthetic-dataset/claims.json",
+      "claim": "Declared incident description: Lateral impact while parking.",
+      "confidence": 1.0,
+      "attributes": {
+        "description": "Lateral impact while parking."
+      }
+    },
+    {
+      "evidence_id": "ev-form-declared-amount",
+      "source_type": "form",
+      "source_ref": "synthetic-dataset/claims.json",
+      "claim": "Declared estimated damage amount is 1850 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "amount": 1850.0,
+        "currency": "EUR"
+      }
+    },
+    {
+      "evidence_id": "ev-form-policy-id",
+      "source_type": "form",
+      "source_ref": "synthetic-dataset/policies.json",
+      "claim": "Claim references policy POL-SYN-AUTO-001 (effective 2026-01-01 to 2026-12-31).",
+      "confidence": 1.0,
+      "attributes": {
+        "policy_id": "POL-SYN-AUTO-001",
+        "product": "auto-premium",
+        "effective_from": "2026-01-01",
+        "effective_to": "2026-12-31"
+      }
+    },
+    {
+      "evidence_id": "ev-form-policy-coverage",
+      "source_type": "form",
+      "source_ref": "synthetic-dataset/policies.json",
+      "claim": "Policy coverage includes: collision_damage, theft, glass.",
+      "confidence": 1.0,
+      "attributes": {
+        "coverage": [
+          "collision_damage",
+          "theft",
+          "glass"
+        ]
+      }
+    },
+    {
+      "evidence_id": "ev-form-policy-deductible",
+      "source_type": "form",
+      "source_ref": "synthetic-dataset/policies.json",
+      "claim": "Policy deductible is 300 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "amount": 300.0,
+        "currency": "EUR"
+      }
+    },
+    {
+      "evidence_id": "ev-form-reported-by",
+      "source_type": "form",
+      "source_ref": "synthetic-dataset/claims.json",
+      "claim": "Claim was reported by policyholder.",
+      "confidence": 1.0,
+      "attributes": {
+        "reported_by": "policyholder"
+      }
+    },
+    {
+      "evidence_id": "ev-form-attachments-declared",
+      "source_type": "form",
+      "source_ref": "synthetic-dataset/claims.json",
+      "claim": "Declared attachments: 1 image, 1 pdf. Missing on disk: ../sample-claim/damage-left-side.svg.",
+      "confidence": 1.0,
+      "attributes": {
+        "declared_types": [
+          "image",
+          "pdf"
+        ],
+        "declared_paths": [
+          "../sample-claim/damage-left-side.svg",
+          "../sample-claim/repair-estimate.txt"
+        ],
+        "missing_files": [
+          "../sample-claim/damage-left-side.svg"
+        ]
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-estimate-amount",
+      "source_type": "pdf",
+      "source_ref": "sample-claim/repair-estimate.txt",
+      "claim": "Repair estimate total amount is 1850 EUR.",
+      "confidence": 0.9,
+      "attributes": {
+        "amount": 1850.0,
+        "currency": "EUR"
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-estimate-date",
+      "source_type": "pdf",
+      "source_ref": "sample-claim/repair-estimate.txt",
+      "claim": "Repair estimate is dated 2026-11-18.",
+      "confidence": 0.9,
+      "attributes": {
+        "date": "2026-11-18"
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-estimate-reference",
+      "source_type": "pdf",
+      "source_ref": "sample-claim/repair-estimate.txt",
+      "claim": "Repair estimate reference is DEV-001.",
+      "confidence": 0.85,
+      "attributes": {
+        "reference": "DEV-001"
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-estimate-zone",
+      "source_type": "pdf",
+      "source_ref": "sample-claim/repair-estimate.txt",
+      "claim": "Repair estimate covers damage zone: aile avant gauche et portiere avant gauche.",
+      "confidence": 0.8,
+      "attributes": {
+        "zone": "aile avant gauche et portiere avant gauche"
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-estimate-vehicle",
+      "source_type": "pdf",
+      "source_ref": "sample-claim/repair-estimate.txt",
+      "claim": "Repair estimate vehicle is modele fictif VC-01.",
+      "confidence": 0.8,
+      "attributes": {
+        "vehicle": "modele fictif VC-01"
+      }
+    }
+  ],
+  "fraud": {
+    "score": 0.0,
+    "signals": []
+  },
+  "consistency": {
+    "status": "ambiguous",
+    "issues": [
+      "Declared attachment(s) missing on disk: ../sample-claim/damage-left-side.svg [ev-form-attachments-declared]"
+    ]
+  }
+}

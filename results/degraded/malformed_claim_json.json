@@ -1,0 +1,98 @@
+{
+  "claim_id": null,
+  "status": "rejected",
+  "requires_manual_handling": true,
+  "fired_rule": null,
+  "accepted": false,
+  "error_state": "invalid_input",
+  "decision": null,
+  "citation_check": null,
+  "rejected_decision": null,
+  "messages": [
+    "Could not parse claim_id; using target label 'malformed-claim'.",
+    "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+    "No automated decision was made; this claim needs manual handling."
+  ],
+  "trace": [
+    {
+      "stage": "validate",
+      "status": "failed",
+      "duration_ms": 0.048,
+      "items_produced": 0,
+      "messages": [
+        "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+      ]
+    },
+    {
+      "stage": "specialist:form_agent",
+      "status": "skipped",
+      "duration_ms": 0.0,
+      "items_produced": 0,
+      "messages": [
+        "Skipped because input validation failed."
+      ]
+    },
+    {
+      "stage": "specialist:document_agent",
+      "status": "skipped",
+      "duration_ms": 0.0,
+      "items_produced": 0,
+      "messages": [
+        "Skipped because input validation failed."
+      ]
+    },
+    {
+      "stage": "build_store",
+      "status": "skipped",
+      "duration_ms": 0.0,
+      "items_produced": 0,
+      "messages": [
+        "Skipped because input validation failed."
+      ]
+    },
+    {
+      "stage": "enrich",
+      "status": "skipped",
+      "duration_ms": 0.0,
+      "items_produced": 0,
+      "messages": [
+        "Skipped because input validation failed."
+      ]
+    },
+    {
+      "stage": "retrieve_clauses",
+      "status": "skipped",
+      "duration_ms": 0.0,
+      "items_produced": 0,
+      "messages": [
+        "Skipped because input validation failed."
+      ]
+    },
+    {
+      "stage": "arbitrate_gate",
+      "status": "skipped",
+      "duration_ms": 0.0,
+      "items_produced": 0,
+      "messages": [
+        "Skipped because input validation failed."
+      ]
+    },
+    {
+      "stage": "finalize",
+      "status": "skipped",
+      "duration_ms": 0.0,
+      "items_produced": 0,
+      "messages": [
+        "Skipped because input validation failed."
+      ]
+    }
+  ],
+  "scenario": "malformed_claim_json",
+  "expected": {
+    "status": "rejected",
+    "route": null,
+    "error_state": "invalid_input",
+    "note": "Broken JSON rejected safely with claim_id=None and target label."
+  },
+  "match": true
+}

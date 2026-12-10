@@ -1,0 +1,121 @@
+{
+  "claim_id": "CLM-SYN-002",
+  "domain": "auto",
+  "evidences": [
+    {
+      "evidence_id": "ev-form-incident-date",
+      "source_type": "form",
+      "source_ref": "synthetic-dataset/claims.json",
+      "claim": "Declared incident date is 2026-11-20.",
+      "confidence": 1.0,
+      "attributes": {
+        "date": "2026-11-20"
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-type",
+      "source_type": "form",
+      "source_ref": "synthetic-dataset/claims.json",
+      "claim": "Declared incident type is collision.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident_type": "collision"
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-description",
+      "source_type": "form",
+      "source_ref": "synthetic-dataset/claims.json",
+      "claim": "Declared incident description: Front impact at low speed.",
+      "confidence": 1.0,
+      "attributes": {
+        "description": "Front impact at low speed."
+      }
+    },
+    {
+      "evidence_id": "ev-form-declared-amount",
+      "source_type": "form",
+      "source_ref": "synthetic-dataset/claims.json",
+      "claim": "Declared estimated damage amount is 4200 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "amount": 4200.0,
+        "currency": "EUR"
+      }
+    },
+    {
+      "evidence_id": "ev-form-policy-id",
+      "source_type": "form",
+      "source_ref": "synthetic-dataset/policies.json",
+      "claim": "Claim references policy POL-SYN-AUTO-002 (effective 2026-01-01 to 2026-12-31).",
+      "confidence": 1.0,
+      "attributes": {
+        "policy_id": "POL-SYN-AUTO-002",
+        "product": "auto-premium",
+        "effective_from": "2026-01-01",
+        "effective_to": "2026-12-31"
+      }
+    },
+    {
+      "evidence_id": "ev-form-policy-coverage",
+      "source_type": "form",
+      "source_ref": "synthetic-dataset/policies.json",
+      "claim": "Policy coverage includes: collision_damage, theft, glass.",
+      "confidence": 1.0,
+      "attributes": {
+        "coverage": [
+          "collision_damage",
+          "theft",
+          "glass"
+        ]
+      }
+    },
+    {
+      "evidence_id": "ev-form-policy-deductible",
+      "source_type": "form",
+      "source_ref": "synthetic-dataset/policies.json",
+      "claim": "Policy deductible is 500 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "amount": 500.0,
+        "currency": "EUR"
+      }
+    },
+    {
+      "evidence_id": "ev-form-reported-by",
+      "source_type": "form",
+      "source_ref": "synthetic-dataset/claims.json",
+      "claim": "Claim was reported by policyholder.",
+      "confidence": 1.0,
+      "attributes": {
+        "reported_by": "policyholder"
+      }
+    },
+    {
+      "evidence_id": "ev-form-attachments-declared",
+      "source_type": "form",
+      "source_ref": "synthetic-dataset/claims.json",
+      "claim": "Declared attachments: 1 image; no pdf. Missing on disk: none.",
+      "confidence": 1.0,
+      "attributes": {
+        "declared_types": [
+          "image"
+        ],
+        "declared_paths": [
+          "../sample-claim/damage-front-bumper.svg"
+        ],
+        "missing_files": []
+      }
+    }
+  ],
+  "fraud": {
+    "score": 0.0,
+    "signals": []
+  },
+  "consistency": {
+    "status": "ambiguous",
+    "issues": [
+      "No repair estimate (pdf) attachment declared; amount/date checks not evaluated [ev-form-attachments-declared]"
+    ]
+  }
+}

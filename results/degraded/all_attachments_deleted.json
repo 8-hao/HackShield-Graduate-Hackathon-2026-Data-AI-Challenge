@@ -1,0 +1,101 @@
+{
+  "claim_id": "CLM-SYN-001",
+  "status": "rejected",
+  "requires_manual_handling": true,
+  "fired_rule": null,
+  "accepted": false,
+  "error_state": "invalid_input",
+  "decision": null,
+  "citation_check": null,
+  "rejected_decision": null,
+  "messages": [
+    "None of the declared attachments exist on disk; nothing to analyze.",
+    "Declared attachment missing on disk: '../sample-claim/damage-left-side.svg'",
+    "Declared attachment missing on disk: '../sample-claim/repair-estimate.txt'",
+    "No automated decision was made; this claim needs manual handling."
+  ],
+  "trace": [
+    {
+      "stage": "validate",
+      "status": "failed",
+      "duration_ms": 0.162,
+      "items_produced": 0,
+      "messages": [
+        "None of the declared attachments exist on disk; nothing to analyze.",
+        "Declared attachment missing on disk: '../sample-claim/damage-left-side.svg'",
+        "Declared attachment missing on disk: '../sample-claim/repair-estimate.txt'"
+      ]
+    },
+    {
+      "stage": "specialist:form_agent",
+      "status": "skipped",
+      "duration_ms": 0.0,
+      "items_produced": 0,
+      "messages": [
+        "Skipped because input validation failed."
+      ]
+    },
+    {
+      "stage": "specialist:document_agent",
+      "status": "skipped",
+      "duration_ms": 0.0,
+      "items_produced": 0,
+      "messages": [
+        "Skipped because input validation failed."
+      ]
+    },
+    {
+      "stage": "build_store",
+      "status": "skipped",
+      "duration_ms": 0.0,
+      "items_produced": 0,
+      "messages": [
+        "Skipped because input validation failed."
+      ]
+    },
+    {
+      "stage": "enrich",
+      "status": "skipped",
+      "duration_ms": 0.0,
+      "items_produced": 0,
+      "messages": [
+        "Skipped because input validation failed."
+      ]
+    },
+    {
+      "stage": "retrieve_clauses",
+      "status": "skipped",
+      "duration_ms": 0.0,
+      "items_produced": 0,
+      "messages": [
+        "Skipped because input validation failed."
+      ]
+    },
+    {
+      "stage": "arbitrate_gate",
+      "status": "skipped",
+      "duration_ms": 0.0,
+      "items_produced": 0,
+      "messages": [
+        "Skipped because input validation failed."
+      ]
+    },
+    {
+      "stage": "finalize",
+      "status": "skipped",
+      "duration_ms": 0.0,
+      "items_produced": 0,
+      "messages": [
+        "Skipped because input validation failed."
+      ]
+    }
+  ],
+  "scenario": "all_attachments_deleted",
+  "expected": {
+    "status": "rejected",
+    "route": null,
+    "error_state": "invalid_input",
+    "note": "All declared attachments missing on disk -> validator rejects; requires_manual_handling=True."
+  },
+  "match": true
+}

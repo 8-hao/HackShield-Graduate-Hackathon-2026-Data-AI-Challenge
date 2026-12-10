@@ -1,0 +1,117 @@
+{
+  "claim_id": "CLM-SYN-001",
+  "status": "human_review",
+  "requires_manual_handling": true,
+  "fired_rule": "R4",
+  "accepted": true,
+  "error_state": "extraction_failed",
+  "decision": {
+    "claim_id": "CLM-SYN-001",
+    "decision": "undetermined",
+    "route": "human_review",
+    "fraud_score": 0.0,
+    "fraud_signals": [],
+    "citations": [
+      "ev-form-attachments-declared",
+      "ev-form-incident-date"
+    ],
+    "confidence": 1.0,
+    "needs_human_review": true,
+    "explanation": "Missing or low-quality evidence requires human review under Clause C-03: invalid_ev_stub: extraction_failed - Specialist 'invalid_ev_stub' raised ValidationError [ev-form-attachments-declared, ev-form-incident-date]"
+  },
+  "citation_check": {
+    "ok": true,
+    "error_state": null,
+    "unknown_evidence_ids": [],
+    "unknown_clause_ids": [],
+    "malformed": [],
+    "duplicates": [],
+    "unsupported_clause_ids": [],
+    "messages": []
+  },
+  "rejected_decision": null,
+  "messages": [],
+  "trace": [
+    {
+      "stage": "validate",
+      "status": "ok",
+      "duration_ms": 0.54,
+      "items_produced": 2,
+      "messages": []
+    },
+    {
+      "stage": "specialist:form_agent",
+      "status": "ok",
+      "duration_ms": 0.037,
+      "items_produced": 9,
+      "messages": []
+    },
+    {
+      "stage": "specialist:document_agent",
+      "status": "ok",
+      "duration_ms": 0.083,
+      "items_produced": 5,
+      "messages": []
+    },
+    {
+      "stage": "specialist:invalid_ev_stub",
+      "status": "failed",
+      "duration_ms": 0.007,
+      "items_produced": 0,
+      "messages": [
+        "Specialist 'invalid_ev_stub' raised ValidationError"
+      ]
+    },
+    {
+      "stage": "build_store",
+      "status": "ok",
+      "duration_ms": 0.008,
+      "items_produced": 14,
+      "messages": []
+    },
+    {
+      "stage": "enrich",
+      "status": "ok",
+      "duration_ms": 0.078,
+      "items_produced": 1,
+      "messages": [
+        "fraud_score=0.0000, consistency=ambiguous"
+      ]
+    },
+    {
+      "stage": "retrieve_clauses",
+      "status": "ok",
+      "duration_ms": 0.094,
+      "items_produced": 2,
+      "messages": [
+        "retrieved=['C-01', 'C-05']"
+      ]
+    },
+    {
+      "stage": "arbitrate_gate",
+      "status": "ok",
+      "duration_ms": 0.03,
+      "items_produced": 1,
+      "messages": [
+        "fired_rule=R4, accepted=True"
+      ]
+    },
+    {
+      "stage": "finalize",
+      "status": "ok",
+      "duration_ms": 0.001,
+      "items_produced": 1,
+      "messages": [
+        "status=human_review, requires_manual_handling=True"
+      ]
+    }
+  ],
+  "scenario": "specialist_invalid_evidence",
+  "expected": {
+    "status": "human_review",
+    "route": "human_review",
+    "error_state": "extraction_failed",
+    "note": "Bad evidence_id ValidationError caught -> extraction_failed -> safe R4 human_review."
+  },
+  "match": true
+}

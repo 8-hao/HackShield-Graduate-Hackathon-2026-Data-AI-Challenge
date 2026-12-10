@@ -1,0 +1,112 @@
+{
+  "claim_id": "CLM-SYN-001",
+  "status": "fraud_review",
+  "requires_manual_handling": true,
+  "fired_rule": "R1",
+  "accepted": true,
+  "error_state": "needs_human_review",
+  "decision": {
+    "claim_id": "CLM-SYN-001",
+    "decision": "undetermined",
+    "route": "fraud_review",
+    "fraud_score": 0.75,
+    "fraud_signals": [
+      "AMOUNT_MISMATCH: Declared amount (9800 EUR) and repair estimate (1850 EUR) show a very large gap (symmetric ratio 5.30x). [ev-form-declared-amount, ev-pdf-estimate-amount]"
+    ],
+    "citations": [
+      "ev-form-declared-amount",
+      "ev-pdf-estimate-amount",
+      "C-01",
+      "C-04"
+    ],
+    "confidence": 0.9,
+    "needs_human_review": true,
+    "explanation": "Material discrepancies require human fraud review (risk score 0.75 >= 0.50; signals: AMOUNT_MISMATCH). This score is a review signal, not proof of fraud."
+  },
+  "citation_check": {
+    "ok": true,
+    "error_state": null,
+    "unknown_evidence_ids": [],
+    "unknown_clause_ids": [],
+    "malformed": [],
+    "duplicates": [],
+    "unsupported_clause_ids": [],
+    "messages": []
+  },
+  "rejected_decision": null,
+  "messages": [],
+  "trace": [
+    {
+      "stage": "validate",
+      "status": "ok",
+      "duration_ms": 0.12,
+      "items_produced": 2,
+      "messages": []
+    },
+    {
+      "stage": "specialist:form_agent",
+      "status": "ok",
+      "duration_ms": 0.032,
+      "items_produced": 9,
+      "messages": []
+    },
+    {
+      "stage": "specialist:document_agent",
+      "status": "ok",
+      "duration_ms": 0.07,
+      "items_produced": 5,
+      "messages": []
+    },
+    {
+      "stage": "build_store",
+      "status": "ok",
+      "duration_ms": 0.008,
+      "items_produced": 14,
+      "messages": []
+    },
+    {
+      "stage": "enrich",
+      "status": "ok",
+      "duration_ms": 0.094,
+      "items_produced": 2,
+      "messages": [
+        "fraud_score=0.7500, consistency=inconsistent"
+      ]
+    },
+    {
+      "stage": "retrieve_clauses",
+      "status": "ok",
+      "duration_ms": 0.095,
+      "items_produced": 3,
+      "messages": [
+        "retrieved=['C-01', 'C-04', 'C-05']"
+      ]
+    },
+    {
+      "stage": "arbitrate_gate",
+      "status": "ok",
+      "duration_ms": 0.03,
+      "items_produced": 1,
+      "messages": [
+        "fired_rule=R1, accepted=True"
+      ]
+    },
+    {
+      "stage": "finalize",
+      "status": "ok",
+      "duration_ms": 0.001,
+      "items_produced": 1,
+      "messages": [
+        "status=fraud_review, requires_manual_handling=True"
+      ]
+    }
+  ],
+  "scenario": "changed_declared_amount",
+  "expected": {
+    "status": "fraud_review",
+    "route": "fraud_review",
+    "error_state": "needs_human_review",
+    "note": "Declared 9800 EUR vs 1850 EUR quote triggers R1 fraud_review."
+  },
+  "match": true
+}

@@ -1,0 +1,98 @@
+{
+  "claim_id": "CLM-SYN-001",
+  "status": "failed_safe",
+  "requires_manual_handling": true,
+  "fired_rule": null,
+  "accepted": false,
+  "error_state": "extraction_failed",
+  "decision": null,
+  "citation_check": null,
+  "rejected_decision": null,
+  "messages": [
+    "build_store failed (ValueError): Duplicate evidence_id detected: ev-form-incident-date",
+    "No automated decision was made; this claim needs manual handling."
+  ],
+  "trace": [
+    {
+      "stage": "validate",
+      "status": "ok",
+      "duration_ms": 0.179,
+      "items_produced": 2,
+      "messages": []
+    },
+    {
+      "stage": "specialist:form_agent",
+      "status": "ok",
+      "duration_ms": 0.035,
+      "items_produced": 9,
+      "messages": []
+    },
+    {
+      "stage": "specialist:document_agent",
+      "status": "ok",
+      "duration_ms": 0.07,
+      "items_produced": 5,
+      "messages": []
+    },
+    {
+      "stage": "specialist:dup_stub",
+      "status": "ok",
+      "duration_ms": 0.004,
+      "items_produced": 1,
+      "messages": []
+    },
+    {
+      "stage": "build_store",
+      "status": "failed",
+      "duration_ms": 0.004,
+      "items_produced": 0,
+      "messages": [
+        "build_store failed (ValueError): Duplicate evidence_id detected: ev-form-incident-date"
+      ]
+    },
+    {
+      "stage": "enrich",
+      "status": "skipped",
+      "duration_ms": 0.0,
+      "items_produced": 0,
+      "messages": [
+        "Skipped because EvidenceStore assembly failed."
+      ]
+    },
+    {
+      "stage": "retrieve_clauses",
+      "status": "skipped",
+      "duration_ms": 0.0,
+      "items_produced": 0,
+      "messages": [
+        "Skipped because EvidenceStore assembly failed."
+      ]
+    },
+    {
+      "stage": "arbitrate_gate",
+      "status": "skipped",
+      "duration_ms": 0.0,
+      "items_produced": 0,
+      "messages": [
+        "Skipped because EvidenceStore assembly failed."
+      ]
+    },
+    {
+      "stage": "finalize",
+      "status": "skipped",
+      "duration_ms": 0.0,
+      "items_produced": 0,
+      "messages": [
+        "Skipped because EvidenceStore assembly failed."
+      ]
+    }
+  ],
+  "scenario": "duplicate_evidence_id",
+  "expected": {
+    "status": "failed_safe",
+    "route": null,
+    "error_state": "extraction_failed",
+    "note": "Duplicate evidence_id caught at build_store -> failed_safe + manual handling."
+  },
+  "match": true
+}

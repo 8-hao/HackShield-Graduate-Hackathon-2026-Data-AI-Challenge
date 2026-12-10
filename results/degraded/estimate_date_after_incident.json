@@ -1,0 +1,113 @@
+{
+  "claim_id": "CLM-SYN-001",
+  "status": "decided",
+  "requires_manual_handling": false,
+  "fired_rule": "R5",
+  "accepted": true,
+  "error_state": null,
+  "decision": {
+    "claim_id": "CLM-SYN-001",
+    "decision": "covered",
+    "route": "automatic",
+    "fraud_score": 0.0,
+    "fraud_signals": [],
+    "eligible_amount_eur": 1550.0,
+    "citations": [
+      "ev-form-incident-date",
+      "ev-form-policy-id",
+      "ev-pdf-estimate-amount",
+      "ev-form-policy-deductible",
+      "C-01",
+      "C-05"
+    ],
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "explanation": "Collision covered under Clause C-01 (incident 2026-11-17 falls within policy period 2026-01-01 to 2026-12-31). Eligible amount is 1850 EUR minus 300 EUR deductible = 1550 EUR."
+  },
+  "citation_check": {
+    "ok": true,
+    "error_state": null,
+    "unknown_evidence_ids": [],
+    "unknown_clause_ids": [],
+    "malformed": [],
+    "duplicates": [],
+    "unsupported_clause_ids": [],
+    "messages": []
+  },
+  "rejected_decision": null,
+  "messages": [],
+  "trace": [
+    {
+      "stage": "validate",
+      "status": "ok",
+      "duration_ms": 0.133,
+      "items_produced": 2,
+      "messages": []
+    },
+    {
+      "stage": "specialist:form_agent",
+      "status": "ok",
+      "duration_ms": 0.032,
+      "items_produced": 9,
+      "messages": []
+    },
+    {
+      "stage": "specialist:document_agent",
+      "status": "ok",
+      "duration_ms": 0.074,
+      "items_produced": 5,
+      "messages": []
+    },
+    {
+      "stage": "build_store",
+      "status": "ok",
+      "duration_ms": 0.006,
+      "items_produced": 14,
+      "messages": []
+    },
+    {
+      "stage": "enrich",
+      "status": "ok",
+      "duration_ms": 0.071,
+      "items_produced": 0,
+      "messages": [
+        "fraud_score=0.0000, consistency=consistent"
+      ]
+    },
+    {
+      "stage": "retrieve_clauses",
+      "status": "ok",
+      "duration_ms": 0.085,
+      "items_produced": 2,
+      "messages": [
+        "retrieved=['C-01', 'C-05']"
+      ]
+    },
+    {
+      "stage": "arbitrate_gate",
+      "status": "ok",
+      "duration_ms": 0.041,
+      "items_produced": 1,
+      "messages": [
+        "fired_rule=R5, accepted=True"
+      ]
+    },
+    {
+      "stage": "finalize",
+      "status": "ok",
+      "duration_ms": 0.0,
+      "items_produced": 1,
+      "messages": [
+        "status=decided, requires_manual_handling=False"
+      ]
+    }
+  ],
+  "scenario": "estimate_date_after_incident",
+  "expected": {
+    "status": "decided",
+    "route": "automatic",
+    "error_state": null,
+    "note": "Estimate dated after incident is normal; covered/automatic with no false alarm."
+  },
+  "match": true
+}

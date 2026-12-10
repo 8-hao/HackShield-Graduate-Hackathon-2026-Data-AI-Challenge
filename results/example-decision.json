@@ -1,0 +1,19 @@
+{
+  "claim_id": "CLM-SYN-001",
+  "decision": "covered",
+  "route": "automatic",
+  "fraud_score": 0.0,
+  "fraud_signals": [],
+  "eligible_amount_eur": 1550.0,
+  "citations": [
+    "ev-form-incident-date",
+    "ev-form-policy-id",
+    "ev-pdf-estimate-amount",
+    "ev-form-policy-deductible",
+    "C-01",
+    "C-05"
+  ],
+  "confidence": 0.9,
+  "needs_human_review": false,
+  "explanation": "Collision covered under Clause C-01 (incident 2026-11-17 falls within policy period 2026-01-01 to 2026-12-31). Eligible amount is 1850 EUR minus 300 EUR deductible = 1550 EUR."
+}
