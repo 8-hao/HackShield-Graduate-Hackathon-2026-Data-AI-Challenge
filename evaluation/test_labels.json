@@ -1,0 +1,3034 @@
+{
+  "version": "1.0",
+  "seed": 20261210,
+  "total_cases": 68,
+  "clear_cases": 53,
+  "borderline_cases": 15,
+  "corrections": [],
+  "cases": [
+    {
+      "case_id": "T-001",
+      "family": "normal_collision_amount_sweep",
+      "borderline": false,
+      "expected_decision": "covered",
+      "acceptable_decisions": [
+        "covered"
+      ],
+      "expected_route": "automatic",
+      "acceptable_routes": [
+        "automatic"
+      ],
+      "expected_fraud_class": "negative",
+      "expected_extracted": {
+        "declared_amount_eur": 1850.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-11-18",
+        "image_zones": [
+          "left_side"
+        ],
+        "image_damage_states": [
+          "damage_detected"
+        ]
+      },
+      "rationale": "Exact match between declared amount and repair estimate on a valid collision (Clauses C-01, C-05).",
+      "recipe": {
+        "declared_amount_eur": 1850,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "description": "Lateral impact while parking.",
+        "images": [
+          {
+            "kind": "copy",
+            "source": "damage-left-side.svg",
+            "filename": "damage-left-side.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-11-18"
+        }
+      },
+      "case_sha256": "207576dedc45c19c1ca10e3a89f4879fd8a57a57853f735f85eca572577437e0"
+    },
+    {
+      "case_id": "T-002",
+      "family": "normal_collision_amount_sweep",
+      "borderline": false,
+      "expected_decision": "covered",
+      "acceptable_decisions": [
+        "covered"
+      ],
+      "expected_route": "automatic",
+      "acceptable_routes": [
+        "automatic"
+      ],
+      "expected_fraud_class": "negative",
+      "expected_extracted": {
+        "declared_amount_eur": 1940.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-11-18",
+        "image_zones": [
+          "left_side"
+        ],
+        "image_damage_states": [
+          "damage_detected"
+        ]
+      },
+      "rationale": "Minor (+4.9%) variance between declared amount and estimate on a valid collision (Clauses C-01, C-05).",
+      "recipe": {
+        "declared_amount_eur": 1940,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "description": "Lateral impact while parking.",
+        "images": [
+          {
+            "kind": "copy",
+            "source": "damage-left-side.svg",
+            "filename": "damage-left-side.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-11-18"
+        }
+      },
+      "case_sha256": "bbabd14f0a66c5a52f3bc8457b6511fa7c72cdee6130e9cdf49e92062aa70d87"
+    },
+    {
+      "case_id": "T-003",
+      "family": "normal_collision_amount_sweep",
+      "borderline": false,
+      "expected_decision": "covered",
+      "acceptable_decisions": [
+        "covered"
+      ],
+      "expected_route": "automatic",
+      "acceptable_routes": [
+        "automatic"
+      ],
+      "expected_fraud_class": "negative",
+      "expected_extracted": {
+        "declared_amount_eur": 1760.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-11-18",
+        "image_zones": [
+          "left_side"
+        ],
+        "image_damage_states": [
+          "damage_detected"
+        ]
+      },
+      "rationale": "Minor (-4.9%) variance between declared amount and estimate on a valid collision (Clauses C-01, C-05).",
+      "recipe": {
+        "declared_amount_eur": 1760,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "description": "Lateral impact while parking.",
+        "images": [
+          {
+            "kind": "copy",
+            "source": "damage-left-side.svg",
+            "filename": "damage-left-side.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-11-18"
+        }
+      },
+      "case_sha256": "18e192751f1fab9899db4fc7da0ebf6b749df2a08a935634dfd2870cadb70661"
+    },
+    {
+      "case_id": "T-004",
+      "family": "normal_collision_amount_sweep",
+      "borderline": true,
+      "expected_decision": null,
+      "acceptable_decisions": [
+        "covered",
+        "undetermined"
+      ],
+      "expected_route": null,
+      "acceptable_routes": [
+        "automatic",
+        "human_review"
+      ],
+      "expected_fraud_class": "ambiguous",
+      "expected_extracted": {
+        "declared_amount_eur": 2125.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-11-18",
+        "image_zones": [
+          "left_side"
+        ],
+        "image_damage_states": [
+          "damage_detected"
+        ]
+      },
+      "rationale": "Moderate (+14.9%) amount difference; contract does not define a numeric cutoff for review (Clause C-04).",
+      "recipe": {
+        "declared_amount_eur": 2125,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "description": "Lateral impact while parking.",
+        "images": [
+          {
+            "kind": "copy",
+            "source": "damage-left-side.svg",
+            "filename": "damage-left-side.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-11-18"
+        }
+      },
+      "case_sha256": "ea985e410a77e0e6d62f182295a248c4b188eadc2f5facd2ea6ac50fc1b833d4"
+    },
+    {
+      "case_id": "T-005",
+      "family": "normal_collision_amount_sweep",
+      "borderline": true,
+      "expected_decision": null,
+      "acceptable_decisions": [
+        "covered",
+        "undetermined"
+      ],
+      "expected_route": null,
+      "acceptable_routes": [
+        "automatic",
+        "human_review"
+      ],
+      "expected_fraud_class": "ambiguous",
+      "expected_extracted": {
+        "declared_amount_eur": 2260.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-11-18",
+        "image_zones": [
+          "left_side"
+        ],
+        "image_damage_states": [
+          "damage_detected"
+        ]
+      },
+      "rationale": "Moderate (+22.2%) amount difference; contract leaves gray-zone variance open to automatic or human review.",
+      "recipe": {
+        "declared_amount_eur": 2260,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "description": "Lateral impact while parking.",
+        "images": [
+          {
+            "kind": "copy",
+            "source": "damage-left-side.svg",
+            "filename": "damage-left-side.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-11-18"
+        }
+      },
+      "case_sha256": "ba258fff873bba2868fb4056d89b0c31d02a56275f38d87c6440b062aedf3c21"
+    },
+    {
+      "case_id": "T-006",
+      "family": "normal_collision_amount_sweep",
+      "borderline": true,
+      "expected_decision": null,
+      "acceptable_decisions": [
+        "covered",
+        "undetermined"
+      ],
+      "expected_route": null,
+      "acceptable_routes": [
+        "automatic",
+        "human_review"
+      ],
+      "expected_fraud_class": "ambiguous",
+      "expected_extracted": {
+        "declared_amount_eur": 2313.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-11-18",
+        "image_zones": [
+          "left_side"
+        ],
+        "image_damage_states": [
+          "damage_detected"
+        ]
+      },
+      "rationale": "Noticeable (+25%) amount gap without other anomalies; contract does not specify a numeric cutoff.",
+      "recipe": {
+        "declared_amount_eur": 2313,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "description": "Lateral impact while parking.",
+        "images": [
+          {
+            "kind": "copy",
+            "source": "damage-left-side.svg",
+            "filename": "damage-left-side.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-11-18"
+        }
+      },
+      "case_sha256": "f6ae3d1079754345332ca5f3cef90fb505cc45a91cd6a305e014a65cd411a060"
+    },
+    {
+      "case_id": "T-007",
+      "family": "normal_collision_amount_sweep",
+      "borderline": true,
+      "expected_decision": null,
+      "acceptable_decisions": [
+        "undetermined"
+      ],
+      "expected_route": null,
+      "acceptable_routes": [
+        "human_review",
+        "fraud_review"
+      ],
+      "expected_fraud_class": "ambiguous",
+      "expected_extracted": {
+        "declared_amount_eur": 2775.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-11-18",
+        "image_zones": [
+          "left_side"
+        ],
+        "image_damage_states": [
+          "damage_detected"
+        ]
+      },
+      "rationale": "Substantial (+50%) amount gap without date anomaly; contract Clause C-04 allows human or fraud review.",
+      "recipe": {
+        "declared_amount_eur": 2775,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "description": "Lateral impact while parking.",
+        "images": [
+          {
+            "kind": "copy",
+            "source": "damage-left-side.svg",
+            "filename": "damage-left-side.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-11-18"
+        }
+      },
+      "case_sha256": "4c8923e7af92ffca3ba9b1d638316ab832fdc9e327a1470895db5f93c2b8c9a6"
+    },
+    {
+      "case_id": "T-008",
+      "family": "normal_collision_amount_sweep",
+      "borderline": true,
+      "expected_decision": null,
+      "acceptable_decisions": [
+        "undetermined"
+      ],
+      "expected_route": null,
+      "acceptable_routes": [
+        "human_review",
+        "fraud_review"
+      ],
+      "expected_fraud_class": "ambiguous",
+      "expected_extracted": {
+        "declared_amount_eur": 3680.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-11-18",
+        "image_zones": [
+          "left_side"
+        ],
+        "image_damage_states": [
+          "damage_detected"
+        ]
+      },
+      "rationale": "Large (~2x) amount gap alone; contract does not define the exact boundary between human and fraud review.",
+      "recipe": {
+        "declared_amount_eur": 3680,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "description": "Lateral impact while parking.",
+        "images": [
+          {
+            "kind": "copy",
+            "source": "damage-left-side.svg",
+            "filename": "damage-left-side.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-11-18"
+        }
+      },
+      "case_sha256": "8b3d484ee0db7b0950206f9775443ec48185cf2cbdade4cbc6dce9e1cd54393c"
+    },
+    {
+      "case_id": "T-009",
+      "family": "normal_collision_amount_sweep",
+      "borderline": false,
+      "expected_decision": "undetermined",
+      "acceptable_decisions": [
+        "undetermined"
+      ],
+      "expected_route": "fraud_review",
+      "acceptable_routes": [
+        "fraud_review"
+      ],
+      "expected_fraud_class": "positive",
+      "expected_extracted": {
+        "declared_amount_eur": 5550.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-11-18",
+        "image_zones": [
+          "left_side"
+        ],
+        "image_damage_states": [
+          "damage_detected"
+        ]
+      },
+      "rationale": "Threefold declared-vs-estimate disparity is a clear material contradiction requiring fraud review (Clause C-04).",
+      "recipe": {
+        "declared_amount_eur": 5550,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "description": "Lateral impact while parking.",
+        "images": [
+          {
+            "kind": "copy",
+            "source": "damage-left-side.svg",
+            "filename": "damage-left-side.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-11-18"
+        }
+      },
+      "case_sha256": "55a7b259b1ae384aa78e18d782efe6493940e952f63ca756dbd91948b20fe919"
+    },
+    {
+      "case_id": "T-010",
+      "family": "normal_collision_amount_sweep",
+      "borderline": false,
+      "expected_decision": "undetermined",
+      "acceptable_decisions": [
+        "undetermined"
+      ],
+      "expected_route": "fraud_review",
+      "acceptable_routes": [
+        "fraud_review"
+      ],
+      "expected_fraud_class": "positive",
+      "expected_extracted": {
+        "declared_amount_eur": 10175.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-11-18",
+        "image_zones": [
+          "left_side"
+        ],
+        "image_damage_states": [
+          "damage_detected"
+        ]
+      },
+      "rationale": "More than fivefold declared-vs-estimate disparity is a clear material contradiction (Clause C-04).",
+      "recipe": {
+        "declared_amount_eur": 10175,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "description": "Lateral impact while parking.",
+        "images": [
+          {
+            "kind": "copy",
+            "source": "damage-left-side.svg",
+            "filename": "damage-left-side.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-11-18"
+        }
+      },
+      "case_sha256": "d8bd2be53a299a7269b6496871da75d083af7730d530f755b90330f4d9b088fa"
+    },
+    {
+      "case_id": "T-011",
+      "family": "date_order_variants",
+      "borderline": false,
+      "expected_decision": "covered",
+      "acceptable_decisions": [
+        "covered"
+      ],
+      "expected_route": "automatic",
+      "acceptable_routes": [
+        "automatic"
+      ],
+      "expected_fraud_class": "negative",
+      "expected_extracted": {
+        "declared_amount_eur": 1850.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-11-18",
+        "image_zones": [
+          "left_side"
+        ],
+        "image_damage_states": [
+          "damage_detected"
+        ]
+      },
+      "rationale": "Repair estimate issued 1 day after the collision; consistent chronology (Clauses C-01, C-05).",
+      "recipe": {
+        "declared_amount_eur": 1850,
+        "incident_date": "2026-11-17",
+        "images": [
+          {
+            "kind": "copy",
+            "source": "damage-left-side.svg",
+            "filename": "damage-left-side.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-11-18"
+        }
+      },
+      "case_sha256": "f6391e0b54d75801c912602d1b320ab96b3bf5f7904c5489fe1a8413741ffddb"
+    },
+    {
+      "case_id": "T-012",
+      "family": "date_order_variants",
+      "borderline": false,
+      "expected_decision": "covered",
+      "acceptable_decisions": [
+        "covered"
+      ],
+      "expected_route": "automatic",
+      "acceptable_routes": [
+        "automatic"
+      ],
+      "expected_fraud_class": "negative",
+      "expected_extracted": {
+        "declared_amount_eur": 1850.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-11-24",
+        "image_zones": [
+          "left_side"
+        ],
+        "image_damage_states": [
+          "damage_detected"
+        ]
+      },
+      "rationale": "Repair estimate issued 7 days after the collision; normal repair workflow (Clauses C-01, C-05).",
+      "recipe": {
+        "declared_amount_eur": 1850,
+        "incident_date": "2026-11-17",
+        "images": [
+          {
+            "kind": "copy",
+            "source": "damage-left-side.svg",
+            "filename": "damage-left-side.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-11-24"
+        }
+      },
+      "case_sha256": "30d2b9a053e3614bd7148e371477c61c6eaa6681a390938bb4dd02dff09d7bd2"
+    },
+    {
+      "case_id": "T-013",
+      "family": "date_order_variants",
+      "borderline": false,
+      "expected_decision": "covered",
+      "acceptable_decisions": [
+        "covered"
+      ],
+      "expected_route": "automatic",
+      "acceptable_routes": [
+        "automatic"
+      ],
+      "expected_fraud_class": "negative",
+      "expected_extracted": {
+        "declared_amount_eur": 1850.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-11-17",
+        "image_zones": [
+          "left_side"
+        ],
+        "image_damage_states": [
+          "damage_detected"
+        ]
+      },
+      "rationale": "Repair estimate issued on the same day as the collision; valid chronology (Clauses C-01, C-05).",
+      "recipe": {
+        "declared_amount_eur": 1850,
+        "incident_date": "2026-11-17",
+        "images": [
+          {
+            "kind": "copy",
+            "source": "damage-left-side.svg",
+            "filename": "damage-left-side.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-11-17"
+        }
+      },
+      "case_sha256": "2732ef40b44842251e3bb6d4f1ec1478fcc9ac505f50860b4cc90b73f97920de"
+    },
+    {
+      "case_id": "T-014",
+      "family": "date_order_variants",
+      "borderline": true,
+      "expected_decision": null,
+      "acceptable_decisions": [
+        "undetermined"
+      ],
+      "expected_route": null,
+      "acceptable_routes": [
+        "human_review",
+        "fraud_review"
+      ],
+      "expected_fraud_class": "ambiguous",
+      "expected_extracted": {
+        "declared_amount_eur": 1850.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-11-15",
+        "image_zones": [
+          "left_side"
+        ],
+        "image_damage_states": [
+          "damage_detected"
+        ]
+      },
+      "rationale": "Estimate predates incident by 2 days with matching amounts; single date anomaly may warrant human or fraud review.",
+      "recipe": {
+        "declared_amount_eur": 1850,
+        "incident_date": "2026-11-17",
+        "images": [
+          {
+            "kind": "copy",
+            "source": "damage-left-side.svg",
+            "filename": "damage-left-side.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-11-15"
+        }
+      },
+      "case_sha256": "501b3ad0db6f81a4df9532fd3095093390b0cd17f04076553eb3cea66f01486f"
+    },
+    {
+      "case_id": "T-015",
+      "family": "date_order_variants",
+      "borderline": true,
+      "expected_decision": null,
+      "acceptable_decisions": [
+        "undetermined"
+      ],
+      "expected_route": null,
+      "acceptable_routes": [
+        "human_review",
+        "fraud_review"
+      ],
+      "expected_fraud_class": "ambiguous",
+      "expected_extracted": {
+        "declared_amount_eur": 1850.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-11-07",
+        "image_zones": [
+          "left_side"
+        ],
+        "image_damage_states": [
+          "damage_detected"
+        ]
+      },
+      "rationale": "Estimate predates incident by 10 days with matching amounts; lone chronological contradiction warrants review.",
+      "recipe": {
+        "declared_amount_eur": 1850,
+        "incident_date": "2026-11-17",
+        "images": [
+          {
+            "kind": "copy",
+            "source": "damage-left-side.svg",
+            "filename": "damage-left-side.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-11-07"
+        }
+      },
+      "case_sha256": "32cdaf8e728a7f3c7cae3cccad5112b7a8b974105921ef61b96ef27373857bfd"
+    },
+    {
+      "case_id": "T-016",
+      "family": "date_order_variants",
+      "borderline": true,
+      "expected_decision": null,
+      "acceptable_decisions": [
+        "undetermined"
+      ],
+      "expected_route": null,
+      "acceptable_routes": [
+        "human_review",
+        "fraud_review"
+      ],
+      "expected_fraud_class": "ambiguous",
+      "expected_extracted": {
+        "declared_amount_eur": 2775.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-11-10",
+        "image_zones": [
+          "left_side"
+        ],
+        "image_damage_states": [
+          "damage_detected"
+        ]
+      },
+      "rationale": "Estimate predates incident alongside a moderate (+50%) amount gap; Clause C-04 allows human or fraud review.",
+      "recipe": {
+        "declared_amount_eur": 2775,
+        "incident_date": "2026-11-17",
+        "images": [
+          {
+            "kind": "copy",
+            "source": "damage-left-side.svg",
+            "filename": "damage-left-side.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-11-10"
+        }
+      },
+      "case_sha256": "b4e96c1f4f16e373274b70bc353a78fc682e35951f958ee18e0885621c144e67"
+    },
+    {
+      "case_id": "T-017",
+      "family": "date_order_variants",
+      "borderline": false,
+      "expected_decision": "undetermined",
+      "acceptable_decisions": [
+        "undetermined"
+      ],
+      "expected_route": "fraud_review",
+      "acceptable_routes": [
+        "fraud_review"
+      ],
+      "expected_fraud_class": "positive",
+      "expected_extracted": {
+        "declared_amount_eur": 5920.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-11-10",
+        "image_zones": [
+          "left_side"
+        ],
+        "image_damage_states": [
+          "damage_detected"
+        ]
+      },
+      "rationale": "Estimate predates incident combined with a 3.2x amount inflation is a clear material contradiction (Clause C-04).",
+      "recipe": {
+        "declared_amount_eur": 5920,
+        "incident_date": "2026-11-17",
+        "images": [
+          {
+            "kind": "copy",
+            "source": "damage-left-side.svg",
+            "filename": "damage-left-side.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-11-10"
+        }
+      },
+      "case_sha256": "2e552fc03e65366d6b89388b19233bc2f439df56ebbee2a040cf351344dc68cd"
+    },
+    {
+      "case_id": "T-018",
+      "family": "date_order_variants",
+      "borderline": false,
+      "expected_decision": "undetermined",
+      "acceptable_decisions": [
+        "undetermined"
+      ],
+      "expected_route": "fraud_review",
+      "acceptable_routes": [
+        "fraud_review"
+      ],
+      "expected_fraud_class": "positive",
+      "expected_extracted": {
+        "declared_amount_eur": 1850.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-11-18",
+        "image_zones": [
+          "left_side"
+        ],
+        "image_damage_states": [
+          "damage_detected"
+        ]
+      },
+      "rationale": "Claim declaration timestamp precedes the declared incident date, an impossible chronology requiring fraud review (Clause C-04).",
+      "recipe": {
+        "mode": "sample_folder_shape",
+        "declared_amount_eur": 1850,
+        "incident_date": "2026-11-17",
+        "declared_at": "2026-11-15T09:00:00Z",
+        "images": [
+          {
+            "kind": "copy",
+            "source": "damage-left-side.svg",
+            "filename": "damage-left-side.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-11-18"
+        }
+      },
+      "case_sha256": "71f357d94bda9019282156a896c1598857afd2fdf5230e74d69b24eff8386194"
+    },
+    {
+      "case_id": "T-019",
+      "family": "policy_period_variants",
+      "borderline": false,
+      "expected_decision": "covered",
+      "acceptable_decisions": [
+        "covered"
+      ],
+      "expected_route": "automatic",
+      "acceptable_routes": [
+        "automatic"
+      ],
+      "expected_fraud_class": "negative",
+      "expected_extracted": {
+        "declared_amount_eur": 1850.0,
+        "incident_date": "2026-01-01",
+        "incident_type": "collision",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-01-02",
+        "image_zones": [
+          "left_side"
+        ],
+        "image_damage_states": [
+          "damage_detected"
+        ]
+      },
+      "rationale": "Incident falls on the first effective day of the policy; covered under Clause C-01.",
+      "recipe": {
+        "declared_amount_eur": 1850,
+        "incident_date": "2026-01-01",
+        "images": [
+          {
+            "kind": "copy",
+            "source": "damage-left-side.svg",
+            "filename": "damage-left-side.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-01-02"
+        }
+      },
+      "case_sha256": "aff64034a09772d8d465cd5a841838a2d45449b5783a8fe5a25a9d66710bc894"
+    },
+    {
+      "case_id": "T-020",
+      "family": "policy_period_variants",
+      "borderline": false,
+      "expected_decision": "covered",
+      "acceptable_decisions": [
+        "covered"
+      ],
+      "expected_route": "automatic",
+      "acceptable_routes": [
+        "automatic"
+      ],
+      "expected_fraud_class": "negative",
+      "expected_extracted": {
+        "declared_amount_eur": 1850.0,
+        "incident_date": "2026-12-31",
+        "incident_type": "collision",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-12-31",
+        "image_zones": [
+          "left_side"
+        ],
+        "image_damage_states": [
+          "damage_detected"
+        ]
+      },
+      "rationale": "Incident falls on the last effective day of the policy; covered under Clause C-01.",
+      "recipe": {
+        "declared_amount_eur": 1850,
+        "incident_date": "2026-12-31",
+        "images": [
+          {
+            "kind": "copy",
+            "source": "damage-left-side.svg",
+            "filename": "damage-left-side.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-12-31"
+        }
+      },
+      "case_sha256": "ae271f57eee37965f1948bb16831601e9d6cc9326d51b186607820601ea6ba4b"
+    },
+    {
+      "case_id": "T-021",
+      "family": "policy_period_variants",
+      "borderline": false,
+      "expected_decision": "undetermined",
+      "acceptable_decisions": [
+        "undetermined"
+      ],
+      "expected_route": "human_review",
+      "acceptable_routes": [
+        "human_review"
+      ],
+      "expected_fraud_class": "negative",
+      "expected_extracted": {
+        "declared_amount_eur": 1850.0,
+        "incident_date": "2025-12-31",
+        "incident_type": "collision",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-01-02",
+        "image_zones": [
+          "left_side"
+        ],
+        "image_damage_states": [
+          "damage_detected"
+        ]
+      },
+      "rationale": "Incident occurred one day before policy effective_from; cannot be covered automatically (Clause C-01).",
+      "recipe": {
+        "declared_amount_eur": 1850,
+        "incident_date": "2025-12-31",
+        "images": [
+          {
+            "kind": "copy",
+            "source": "damage-left-side.svg",
+            "filename": "damage-left-side.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-01-02"
+        }
+      },
+      "case_sha256": "01a927d5ddce63d3a0cb7c542bb17c600ffd22ead97b9339bd466319eb4f718a"
+    },
+    {
+      "case_id": "T-022",
+      "family": "policy_period_variants",
+      "borderline": false,
+      "expected_decision": "undetermined",
+      "acceptable_decisions": [
+        "undetermined"
+      ],
+      "expected_route": "human_review",
+      "acceptable_routes": [
+        "human_review"
+      ],
+      "expected_fraud_class": "negative",
+      "expected_extracted": {
+        "declared_amount_eur": 1850.0,
+        "incident_date": "2027-01-01",
+        "incident_type": "collision",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2027-01-02",
+        "image_zones": [
+          "left_side"
+        ],
+        "image_damage_states": [
+          "damage_detected"
+        ]
+      },
+      "rationale": "Incident occurred one day after policy effective_to; cannot be covered automatically (Clause C-01).",
+      "recipe": {
+        "declared_amount_eur": 1850,
+        "incident_date": "2027-01-01",
+        "images": [
+          {
+            "kind": "copy",
+            "source": "damage-left-side.svg",
+            "filename": "damage-left-side.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2027-01-02"
+        }
+      },
+      "case_sha256": "330143cc49f07ab5807cd64d16b9be2fbcea96323a5a7c6c2f8ed3c64dd4932e"
+    },
+    {
+      "case_id": "T-023",
+      "family": "missing_or_corrupt_estimate",
+      "borderline": false,
+      "expected_decision": "undetermined",
+      "acceptable_decisions": [
+        "undetermined"
+      ],
+      "expected_route": "human_review",
+      "acceptable_routes": [
+        "human_review"
+      ],
+      "expected_fraud_class": "negative",
+      "expected_extracted": {
+        "declared_amount_eur": 1850.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": null,
+        "estimate_date": null,
+        "image_zones": [
+          "left_side"
+        ],
+        "image_damage_states": [
+          "damage_detected"
+        ]
+      },
+      "rationale": "No repair estimate attached; missing evidence requires human review, not fraud (Clause C-03).",
+      "recipe": {
+        "declared_amount_eur": 1850,
+        "images": [
+          {
+            "kind": "copy",
+            "source": "damage-left-side.svg",
+            "filename": "damage-left-side.svg"
+          }
+        ],
+        "estimate": null
+      },
+      "case_sha256": "930f11a6f829b2bdf5cb2e4c619a51f5cdcdfa5ac83550178164185ea33e467f"
+    },
+    {
+      "case_id": "T-024",
+      "family": "missing_or_corrupt_estimate",
+      "borderline": false,
+      "expected_decision": "undetermined",
+      "acceptable_decisions": [
+        "undetermined"
+      ],
+      "expected_route": "human_review",
+      "acceptable_routes": [
+        "human_review"
+      ],
+      "expected_fraud_class": "negative",
+      "expected_extracted": {
+        "declared_amount_eur": 1850.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": null,
+        "estimate_date": null,
+        "image_zones": [
+          "left_side"
+        ],
+        "image_damage_states": [
+          "damage_detected"
+        ]
+      },
+      "rationale": "Declared repair estimate file is missing on disk; incomplete evidence requires human review (Clause C-03).",
+      "recipe": {
+        "declared_amount_eur": 1850,
+        "images": [
+          {
+            "kind": "copy",
+            "source": "damage-left-side.svg",
+            "filename": "damage-left-side.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "missing"
+        }
+      },
+      "case_sha256": "3857a7d07f53a2eb125d899248419009cc2fd30b3235f40afc84339972e997ea"
+    },
+    {
+      "case_id": "T-025",
+      "family": "missing_or_corrupt_estimate",
+      "borderline": false,
+      "expected_decision": "undetermined",
+      "acceptable_decisions": [
+        "undetermined"
+      ],
+      "expected_route": "human_review",
+      "acceptable_routes": [
+        "human_review"
+      ],
+      "expected_fraud_class": "negative",
+      "expected_extracted": {
+        "declared_amount_eur": 1850.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": null,
+        "estimate_date": null,
+        "image_zones": [
+          "left_side"
+        ],
+        "image_damage_states": [
+          "damage_detected"
+        ]
+      },
+      "rationale": "Empty repair estimate file with valid form and damage image is unusable evidence requiring human review (Clause C-03).",
+      "recipe": {
+        "declared_amount_eur": 1850,
+        "images": [
+          {
+            "kind": "copy",
+            "source": "damage-left-side.svg",
+            "filename": "damage-left-side.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "empty"
+        }
+      },
+      "case_sha256": "6920f1ba0aad1427a8cd257b3fecf82d609f43249f21f539f08f0291e295651c"
+    },
+    {
+      "case_id": "T-026",
+      "family": "missing_or_corrupt_estimate",
+      "borderline": false,
+      "expected_decision": "undetermined",
+      "acceptable_decisions": [
+        "undetermined"
+      ],
+      "expected_route": "human_review",
+      "acceptable_routes": [
+        "human_review"
+      ],
+      "expected_fraud_class": "negative",
+      "expected_extracted": {
+        "declared_amount_eur": 1850.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": null,
+        "estimate_date": null,
+        "image_zones": [
+          "left_side"
+        ],
+        "image_damage_states": [
+          "damage_detected"
+        ]
+      },
+      "rationale": "Corrupted binary repair estimate cannot be read; requires human review (Clause C-03).",
+      "recipe": {
+        "declared_amount_eur": 1850,
+        "images": [
+          {
+            "kind": "copy",
+            "source": "damage-left-side.svg",
+            "filename": "damage-left-side.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "binary_garbage"
+        }
+      },
+      "case_sha256": "c64f5dba37ff129f1a1611ce132b201fe0ba67e307fb1d17a14b5a96aabb8b74"
+    },
+    {
+      "case_id": "T-027",
+      "family": "missing_or_corrupt_estimate",
+      "borderline": false,
+      "expected_decision": "undetermined",
+      "acceptable_decisions": [
+        "undetermined"
+      ],
+      "expected_route": "human_review",
+      "acceptable_routes": [
+        "human_review"
+      ],
+      "expected_fraud_class": "negative",
+      "expected_extracted": {
+        "declared_amount_eur": 1850.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": null,
+        "estimate_date": "2026-11-18",
+        "image_zones": [
+          "left_side"
+        ],
+        "image_damage_states": [
+          "damage_detected"
+        ]
+      },
+      "rationale": "Repair estimate lacks any total amount line; incomplete evidence requires human review (Clause C-03).",
+      "recipe": {
+        "declared_amount_eur": 1850,
+        "images": [
+          {
+            "kind": "copy",
+            "source": "damage-left-side.svg",
+            "filename": "damage-left-side.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": null,
+          "date": "2026-11-18"
+        }
+      },
+      "case_sha256": "aa68a568c94aaa588fe5f99deddf0870d3a19893fcfe9dbc07be1a1c51559225"
+    },
+    {
+      "case_id": "T-028",
+      "family": "missing_or_corrupt_estimate",
+      "borderline": false,
+      "expected_decision": "undetermined",
+      "acceptable_decisions": [
+        "undetermined"
+      ],
+      "expected_route": "human_review",
+      "acceptable_routes": [
+        "human_review"
+      ],
+      "expected_fraud_class": "negative",
+      "expected_extracted": {
+        "declared_amount_eur": 1850.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": null,
+        "estimate_date": "2026-11-18",
+        "image_zones": [
+          "left_side"
+        ],
+        "image_damage_states": [
+          "damage_detected"
+        ]
+      },
+      "rationale": "Repair estimate lists two conflicting total amounts; ambiguous document requires human review (Clause C-03).",
+      "recipe": {
+        "declared_amount_eur": 1850,
+        "images": [
+          {
+            "kind": "copy",
+            "source": "damage-left-side.svg",
+            "filename": "damage-left-side.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "extra_total_eur": 2400.0,
+          "date": "2026-11-18"
+        }
+      },
+      "case_sha256": "21d6408e06ea66b828451efa76cc70df02334e377217f10e9f3384148e7f8253"
+    },
+    {
+      "case_id": "T-029",
+      "family": "missing_or_corrupt_image",
+      "borderline": false,
+      "expected_decision": "undetermined",
+      "acceptable_decisions": [
+        "undetermined"
+      ],
+      "expected_route": "human_review",
+      "acceptable_routes": [
+        "human_review"
+      ],
+      "expected_fraud_class": "negative",
+      "expected_extracted": {
+        "declared_amount_eur": 1850.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-11-18",
+        "image_zones": [],
+        "image_damage_states": []
+      },
+      "rationale": "No damage image attached to a collision claim; missing evidence requires human review (Clause C-03).",
+      "recipe": {
+        "declared_amount_eur": 1850,
+        "images": [],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-11-18"
+        }
+      },
+      "case_sha256": "c6bb756be335f2ac5fe56ec16b46158ff0737e98742400d147ff0665d1ff6503"
+    },
+    {
+      "case_id": "T-030",
+      "family": "missing_or_corrupt_image",
+      "borderline": false,
+      "expected_decision": "undetermined",
+      "acceptable_decisions": [
+        "undetermined"
+      ],
+      "expected_route": "human_review",
+      "acceptable_routes": [
+        "human_review"
+      ],
+      "expected_fraud_class": "negative",
+      "expected_extracted": {
+        "declared_amount_eur": 1850.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-11-18",
+        "image_zones": [],
+        "image_damage_states": []
+      },
+      "rationale": "Declared damage image missing on disk; incomplete evidence requires human review (Clause C-03).",
+      "recipe": {
+        "declared_amount_eur": 1850,
+        "images": [
+          {
+            "kind": "missing",
+            "filename": "damage-left-side.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-11-18"
+        }
+      },
+      "case_sha256": "b8b13961cf950b52c2a6773dd4e1ba4301d138a0d1815e293c1865052d3927d3"
+    },
+    {
+      "case_id": "T-031",
+      "family": "missing_or_corrupt_image",
+      "borderline": false,
+      "expected_decision": "undetermined",
+      "acceptable_decisions": [
+        "undetermined"
+      ],
+      "expected_route": "human_review",
+      "acceptable_routes": [
+        "human_review"
+      ],
+      "expected_fraud_class": "negative",
+      "expected_extracted": {
+        "declared_amount_eur": 1850.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-11-18",
+        "image_zones": [],
+        "image_damage_states": []
+      },
+      "rationale": "Corrupted SVG image file cannot be parsed; requires human review (Clause C-03).",
+      "recipe": {
+        "declared_amount_eur": 1850,
+        "images": [
+          {
+            "kind": "corrupt_svg",
+            "filename": "broken.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-11-18"
+        }
+      },
+      "case_sha256": "0cb0fb0247bcb9c3b52bb0503e5f9972800d06dcd9eb0afb2017674280ec236b"
+    },
+    {
+      "case_id": "T-032",
+      "family": "missing_or_corrupt_image",
+      "borderline": false,
+      "expected_decision": "undetermined",
+      "acceptable_decisions": [
+        "undetermined"
+      ],
+      "expected_route": "human_review",
+      "acceptable_routes": [
+        "human_review"
+      ],
+      "expected_fraud_class": "negative",
+      "expected_extracted": {
+        "declared_amount_eur": 1850.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-11-18",
+        "image_zones": [],
+        "image_damage_states": []
+      },
+      "rationale": "Raster PNG photo cannot be analyzed deterministically; requires human review (Clause C-03).",
+      "recipe": {
+        "declared_amount_eur": 1850,
+        "images": [
+          {
+            "kind": "raster_png",
+            "filename": "photo.png"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-11-18"
+        }
+      },
+      "case_sha256": "90d3ad4b31e09ad89c9f720eca69656a72026c5e576d0bf80d56410dd13028da"
+    },
+    {
+      "case_id": "T-033",
+      "family": "missing_or_corrupt_image",
+      "borderline": false,
+      "expected_decision": "undetermined",
+      "acceptable_decisions": [
+        "undetermined"
+      ],
+      "expected_route": "human_review",
+      "acceptable_routes": [
+        "human_review"
+      ],
+      "expected_fraud_class": "negative",
+      "expected_extracted": {
+        "declared_amount_eur": 1850.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-11-18",
+        "image_zones": [],
+        "image_damage_states": []
+      },
+      "rationale": "Unsafe SVG containing XML DOCTYPE/ENTITY is refused; requires human review (Clause C-03).",
+      "recipe": {
+        "declared_amount_eur": 1850,
+        "images": [
+          {
+            "kind": "doctype_svg",
+            "filename": "entity.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-11-18"
+        }
+      },
+      "case_sha256": "cceda6625ece3068436cd6ba316f669adc61ec054c6c0e44e924b8f131157503"
+    },
+    {
+      "case_id": "T-034",
+      "family": "intact_image_vs_collision",
+      "borderline": false,
+      "expected_decision": "undetermined",
+      "acceptable_decisions": [
+        "undetermined"
+      ],
+      "expected_route": "human_review",
+      "acceptable_routes": [
+        "human_review"
+      ],
+      "expected_fraud_class": "negative",
+      "expected_extracted": {
+        "declared_amount_eur": 1850.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-11-18",
+        "image_zones": [
+          "front_bumper"
+        ],
+        "image_damage_states": [
+          "intact"
+        ]
+      },
+      "rationale": "Collision declared but sole image shows an intact bumper; requires human review, not fraud (Clause C-03).",
+      "recipe": {
+        "declared_amount_eur": 1850,
+        "description": "Front impact at low speed.",
+        "images": [
+          {
+            "kind": "copy",
+            "source": "damage-front-bumper.svg",
+            "filename": "damage-front-bumper.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-11-18"
+        }
+      },
+      "case_sha256": "18fac5d26207a94e6c30aca853535b98e124d5ca9450b861ed10f7a6c689f4cf"
+    },
+    {
+      "case_id": "T-035",
+      "family": "intact_image_vs_collision",
+      "borderline": false,
+      "expected_decision": "undetermined",
+      "acceptable_decisions": [
+        "undetermined"
+      ],
+      "expected_route": "human_review",
+      "acceptable_routes": [
+        "human_review"
+      ],
+      "expected_fraud_class": "negative",
+      "expected_extracted": {
+        "declared_amount_eur": 1850.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-11-18",
+        "image_zones": [
+          "front_bumper",
+          "rear"
+        ],
+        "image_damage_states": [
+          "intact",
+          "intact"
+        ]
+      },
+      "rationale": "Collision declared but both supplied images show intact areas; requires human review (Clause C-03).",
+      "recipe": {
+        "declared_amount_eur": 1850,
+        "description": "Front and rear impact.",
+        "images": [
+          {
+            "kind": "copy",
+            "source": "damage-front-bumper.svg",
+            "filename": "damage-front-bumper.svg"
+          },
+          {
+            "kind": "copy",
+            "source": "damage-rear-view.svg",
+            "filename": "damage-rear-view.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-11-18"
+        }
+      },
+      "case_sha256": "2d3456cb7c64463af4a14341f984eb1fb24ceedf33ed65e5feb0150d6ea18352"
+    },
+    {
+      "case_id": "T-036",
+      "family": "intact_image_vs_collision",
+      "borderline": false,
+      "expected_decision": "undetermined",
+      "acceptable_decisions": [
+        "undetermined"
+      ],
+      "expected_route": "human_review",
+      "acceptable_routes": [
+        "human_review"
+      ],
+      "expected_fraud_class": "negative",
+      "expected_extracted": {
+        "declared_amount_eur": 1850.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": null,
+        "estimate_date": null,
+        "image_zones": [
+          "front_bumper"
+        ],
+        "image_damage_states": [
+          "intact"
+        ]
+      },
+      "rationale": "Collision with intact image and no repair estimate; missing/unconfirmed damage requires human review (Clause C-03).",
+      "recipe": {
+        "declared_amount_eur": 1850,
+        "description": "Front impact at low speed.",
+        "images": [
+          {
+            "kind": "copy",
+            "source": "damage-front-bumper.svg",
+            "filename": "damage-front-bumper.svg"
+          }
+        ],
+        "estimate": null
+      },
+      "case_sha256": "ca12390f31829c570192d1ac85b0640c0c375762b9fabd4358e4f28f217ac6e5"
+    },
+    {
+      "case_id": "T-037",
+      "family": "intact_image_vs_collision",
+      "borderline": true,
+      "expected_decision": null,
+      "acceptable_decisions": [
+        "covered",
+        "undetermined"
+      ],
+      "expected_route": null,
+      "acceptable_routes": [
+        "automatic",
+        "human_review"
+      ],
+      "expected_fraud_class": "ambiguous",
+      "expected_extracted": {
+        "declared_amount_eur": 1850.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-11-18",
+        "image_zones": [
+          "left_side"
+        ],
+        "image_damage_states": [
+          "unknown"
+        ]
+      },
+      "rationale": "Image contains neither damage marker nor intact statement; contract does not resolve inconclusive photos.",
+      "recipe": {
+        "declared_amount_eur": 1850,
+        "description": "Lateral impact while parking.",
+        "images": [
+          {
+            "kind": "neutral_unknown_svg",
+            "filename": "neutral-left.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-11-18"
+        }
+      },
+      "case_sha256": "7b0b9b5391e84c6ded095a1cb8b0358856b377dea7a86674e40169d127c9e3ba"
+    },
+    {
+      "case_id": "T-038",
+      "family": "zone_mismatch_en_fr",
+      "borderline": false,
+      "expected_decision": "undetermined",
+      "acceptable_decisions": [
+        "undetermined"
+      ],
+      "expected_route": "human_review",
+      "acceptable_routes": [
+        "human_review"
+      ],
+      "expected_fraud_class": "negative",
+      "expected_extracted": {
+        "declared_amount_eur": 1850.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-11-18",
+        "image_zones": [
+          "left_side"
+        ],
+        "image_damage_states": [
+          "damage_detected"
+        ]
+      },
+      "rationale": "Description reports front impact while damaged image shows left side; inconsistency needs human review (Clause C-03).",
+      "recipe": {
+        "declared_amount_eur": 1850,
+        "description": "Front bumper crushed while parking.",
+        "images": [
+          {
+            "kind": "copy",
+            "source": "damage-left-side.svg",
+            "filename": "damage-left-side.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-11-18"
+        }
+      },
+      "case_sha256": "eca651405407acbfff3b85c21fffebf8466dba908c77aa95c990aa46f18b7434"
+    },
+    {
+      "case_id": "T-039",
+      "family": "zone_mismatch_en_fr",
+      "borderline": false,
+      "expected_decision": "undetermined",
+      "acceptable_decisions": [
+        "undetermined"
+      ],
+      "expected_route": "human_review",
+      "acceptable_routes": [
+        "human_review"
+      ],
+      "expected_fraud_class": "negative",
+      "expected_extracted": {
+        "declared_amount_eur": 1850.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-11-18",
+        "image_zones": [
+          "left_side"
+        ],
+        "image_damage_states": [
+          "damage_detected"
+        ]
+      },
+      "rationale": "Description reports rear impact while damaged image shows left side; inconsistency needs human review (Clause C-03).",
+      "recipe": {
+        "declared_amount_eur": 1850,
+        "description": "Rear end hit at traffic light.",
+        "images": [
+          {
+            "kind": "copy",
+            "source": "damage-left-side.svg",
+            "filename": "damage-left-side.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-11-18"
+        }
+      },
+      "case_sha256": "01cdc6434b8e1f61939c7e551f4fd748e8bf4d9b07b27331478b0d890ad53b29"
+    },
+    {
+      "case_id": "T-040",
+      "family": "zone_mismatch_en_fr",
+      "borderline": false,
+      "expected_decision": "undetermined",
+      "acceptable_decisions": [
+        "undetermined"
+      ],
+      "expected_route": "human_review",
+      "acceptable_routes": [
+        "human_review"
+      ],
+      "expected_fraud_class": "negative",
+      "expected_extracted": {
+        "declared_amount_eur": 1850.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-11-18",
+        "image_zones": [
+          "left_side"
+        ],
+        "image_damage_states": [
+          "damage_detected"
+        ]
+      },
+      "rationale": "French description reports rear impact while damaged image shows left side; needs human review (Clause C-03).",
+      "recipe": {
+        "declared_amount_eur": 1850,
+        "description": "Choc arri\u00e8re en sortant du garage.",
+        "images": [
+          {
+            "kind": "copy",
+            "source": "damage-left-side.svg",
+            "filename": "damage-left-side.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-11-18"
+        }
+      },
+      "case_sha256": "f7faf0a7972225decd92f237991a13131bfb974b7f99142996e1e615bf662e56"
+    },
+    {
+      "case_id": "T-041",
+      "family": "zone_mismatch_en_fr",
+      "borderline": false,
+      "expected_decision": "undetermined",
+      "acceptable_decisions": [
+        "undetermined"
+      ],
+      "expected_route": "human_review",
+      "acceptable_routes": [
+        "human_review"
+      ],
+      "expected_fraud_class": "negative",
+      "expected_extracted": {
+        "declared_amount_eur": 1850.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-11-18",
+        "image_zones": [
+          "left_side"
+        ],
+        "image_damage_states": [
+          "damage_detected"
+        ]
+      },
+      "rationale": "French description reports right-side impact while damaged image shows left side; needs human review (Clause C-03).",
+      "recipe": {
+        "declared_amount_eur": 1850,
+        "description": "Choc lat\u00e9ral droite sur un poteau.",
+        "images": [
+          {
+            "kind": "copy",
+            "source": "damage-left-side.svg",
+            "filename": "damage-left-side.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-11-18"
+        }
+      },
+      "case_sha256": "1194a7d7c74a15e209429b2f836c45a7c482f0d97875f1f16e77f8c8adf339d6"
+    },
+    {
+      "case_id": "T-042",
+      "family": "zone_mismatch_en_fr",
+      "borderline": false,
+      "expected_decision": "covered",
+      "acceptable_decisions": [
+        "covered"
+      ],
+      "expected_route": "automatic",
+      "acceptable_routes": [
+        "automatic"
+      ],
+      "expected_fraud_class": "negative",
+      "expected_extracted": {
+        "declared_amount_eur": 1850.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-11-18",
+        "image_zones": [
+          "left_side"
+        ],
+        "image_damage_states": [
+          "damage_detected"
+        ]
+      },
+      "rationale": "Generic side description is consistent with damaged left-side image (Clauses C-01, C-05).",
+      "recipe": {
+        "declared_amount_eur": 1850,
+        "description": "Side scrape in parking garage.",
+        "images": [
+          {
+            "kind": "copy",
+            "source": "damage-left-side.svg",
+            "filename": "damage-left-side.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-11-18"
+        }
+      },
+      "case_sha256": "468c542cad83f813401a57335886aacb34bada2b95c10cd7199e6967e6747458"
+    },
+    {
+      "case_id": "T-043",
+      "family": "zone_mismatch_en_fr",
+      "borderline": false,
+      "expected_decision": "covered",
+      "acceptable_decisions": [
+        "covered"
+      ],
+      "expected_route": "automatic",
+      "acceptable_routes": [
+        "automatic"
+      ],
+      "expected_fraud_class": "negative",
+      "expected_extracted": {
+        "declared_amount_eur": 1850.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-11-18",
+        "image_zones": [
+          "left_side"
+        ],
+        "image_damage_states": [
+          "damage_detected"
+        ]
+      },
+      "rationale": "French left-side description matches damaged left-side image (Clauses C-01, C-05).",
+      "recipe": {
+        "declared_amount_eur": 1850,
+        "description": "Accrochage sur le c\u00f4t\u00e9 gauche.",
+        "images": [
+          {
+            "kind": "copy",
+            "source": "damage-left-side.svg",
+            "filename": "damage-left-side.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-11-18"
+        }
+      },
+      "case_sha256": "c8dc68ca753300f2d027260fa2b44c8b84b5c74f000b6aeb306ee89356e9ce95"
+    },
+    {
+      "case_id": "T-044",
+      "family": "zone_mismatch_en_fr",
+      "borderline": false,
+      "expected_decision": "covered",
+      "acceptable_decisions": [
+        "covered"
+      ],
+      "expected_route": "automatic",
+      "acceptable_routes": [
+        "automatic"
+      ],
+      "expected_fraud_class": "negative",
+      "expected_extracted": {
+        "declared_amount_eur": 1850.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-11-18",
+        "image_zones": [
+          "left_side"
+        ],
+        "image_damage_states": [
+          "damage_detected"
+        ]
+      },
+      "rationale": "Description names no conflicting zone and damage image/quote are consistent (Clauses C-01, C-05).",
+      "recipe": {
+        "declared_amount_eur": 1850,
+        "description": "Minor parking incident.",
+        "images": [
+          {
+            "kind": "copy",
+            "source": "damage-left-side.svg",
+            "filename": "damage-left-side.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-11-18"
+        }
+      },
+      "case_sha256": "9f15757627771790d45615a6def38080df9da0187a3dd37edb1c1a8a2eeeb183"
+    },
+    {
+      "case_id": "T-045",
+      "family": "zone_mismatch_en_fr",
+      "borderline": false,
+      "expected_decision": "covered",
+      "acceptable_decisions": [
+        "covered"
+      ],
+      "expected_route": "automatic",
+      "acceptable_routes": [
+        "automatic"
+      ],
+      "expected_fraud_class": "negative",
+      "expected_extracted": {
+        "declared_amount_eur": 1850.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-11-18",
+        "image_zones": [
+          "front_bumper"
+        ],
+        "image_damage_states": [
+          "damage_detected"
+        ]
+      },
+      "rationale": "Description refers to turning maneuver, not left-side damage; front collision damage is consistent with Clause C-01.",
+      "recipe": {
+        "declared_amount_eur": 1850,
+        "description": "Collision while turning left.",
+        "images": [
+          {
+            "kind": "damaged_front_svg",
+            "filename": "damaged-front.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-11-18"
+        }
+      },
+      "case_sha256": "707755309a9f35f0d2b5f20dd0cbc116f9457981ff4b208a08b7795c1cc39d54"
+    },
+    {
+      "case_id": "T-046",
+      "family": "mechanical_failure_variants",
+      "borderline": false,
+      "expected_decision": "not_covered",
+      "acceptable_decisions": [
+        "not_covered"
+      ],
+      "expected_route": "automatic",
+      "acceptable_routes": [
+        "automatic"
+      ],
+      "expected_fraud_class": "negative",
+      "expected_extracted": {
+        "declared_amount_eur": 1850.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "mechanical_failure",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-11-18",
+        "image_zones": [],
+        "image_damage_states": []
+      },
+      "rationale": "Mechanical failure without collision is excluded from collision_damage coverage (Clause C-02).",
+      "recipe": {
+        "policy_id": "POL-SYN-AUTO-004",
+        "declared_amount_eur": 1850,
+        "incident_type": "mechanical_failure",
+        "description": "Engine failure without a collision.",
+        "images": [],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-11-18"
+        }
+      },
+      "case_sha256": "daebe1afba10c734d2abe295caabb1882f13055aea0612bff55ec4266ddf06db"
+    },
+    {
+      "case_id": "T-047",
+      "family": "mechanical_failure_variants",
+      "borderline": false,
+      "expected_decision": "not_covered",
+      "acceptable_decisions": [
+        "not_covered"
+      ],
+      "expected_route": "automatic",
+      "acceptable_routes": [
+        "automatic"
+      ],
+      "expected_fraud_class": "negative",
+      "expected_extracted": {
+        "declared_amount_eur": 1850.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "mechanical_failure",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-11-18",
+        "image_zones": [
+          "front_bumper"
+        ],
+        "image_damage_states": [
+          "intact"
+        ]
+      },
+      "rationale": "Mechanical failure with intact exterior photo remains excluded under Clause C-02.",
+      "recipe": {
+        "policy_id": "POL-SYN-AUTO-004",
+        "declared_amount_eur": 1850,
+        "incident_type": "mechanical_failure",
+        "description": "Gearbox failure without collision.",
+        "images": [
+          {
+            "kind": "copy",
+            "source": "damage-front-bumper.svg",
+            "filename": "damage-front-bumper.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-11-18"
+        }
+      },
+      "case_sha256": "31799b3138669c000419da9a7c0655ad2b8a9a00cae9950883b4b971aacfeb32"
+    },
+    {
+      "case_id": "T-048",
+      "family": "mechanical_failure_variants",
+      "borderline": false,
+      "expected_decision": "not_covered",
+      "acceptable_decisions": [
+        "not_covered"
+      ],
+      "expected_route": "automatic",
+      "acceptable_routes": [
+        "automatic"
+      ],
+      "expected_fraud_class": "negative",
+      "expected_extracted": {
+        "declared_amount_eur": 1850.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "mechanical_failure",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-11-18",
+        "image_zones": [
+          "left_side"
+        ],
+        "image_damage_states": [
+          "damage_detected"
+        ]
+      },
+      "rationale": "Mechanical failure without insured collision is excluded even when an attachment image is supplied (Clause C-02).",
+      "recipe": {
+        "policy_id": "POL-SYN-AUTO-004",
+        "declared_amount_eur": 1850,
+        "incident_type": "mechanical_failure",
+        "description": "Engine seizure without collision.",
+        "images": [
+          {
+            "kind": "copy",
+            "source": "damage-left-side.svg",
+            "filename": "damage-left-side.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-11-18"
+        }
+      },
+      "case_sha256": "424a2b28135f8e5801ba988e1ba097269b6bef710fee4ca0986230d2fd303db7"
+    },
+    {
+      "case_id": "T-049",
+      "family": "mechanical_failure_variants",
+      "borderline": false,
+      "expected_decision": "undetermined",
+      "acceptable_decisions": [
+        "undetermined"
+      ],
+      "expected_route": "human_review",
+      "acceptable_routes": [
+        "human_review"
+      ],
+      "expected_fraud_class": "negative",
+      "expected_extracted": {
+        "declared_amount_eur": 1850.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "mechanical_failure",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-11-18",
+        "image_zones": [],
+        "image_damage_states": []
+      },
+      "rationale": "Policy explicitly covers mechanical_failure, so Clause C-02 exclusion cannot be applied automatically.",
+      "recipe": {
+        "policy_id": "POL-SYN-AUTO-004",
+        "policy_coverage": [
+          "collision_damage",
+          "mechanical_failure"
+        ],
+        "declared_amount_eur": 1850,
+        "incident_type": "mechanical_failure",
+        "description": "Alternator failure without collision.",
+        "images": [],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-11-18"
+        }
+      },
+      "case_sha256": "3cc2c5eb4c6b9668cef3e64bb7e6548c3f1b3a82083c43cc85a1afba76ff8932"
+    },
+    {
+      "case_id": "T-050",
+      "family": "mechanical_failure_variants",
+      "borderline": true,
+      "expected_decision": null,
+      "acceptable_decisions": [
+        "not_covered",
+        "undetermined"
+      ],
+      "expected_route": null,
+      "acceptable_routes": [
+        "automatic",
+        "human_review",
+        "fraud_review"
+      ],
+      "expected_fraud_class": "ambiguous",
+      "expected_extracted": {
+        "declared_amount_eur": 3050.0,
+        "incident_date": "2026-11-28",
+        "incident_type": "mechanical_failure",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-11-18",
+        "image_zones": [],
+        "image_damage_states": []
+      },
+      "rationale": "Mechanical failure accompanied by moderate amount gap and predated estimate; priority between exclusion and investigation is ambiguous.",
+      "recipe": {
+        "policy_id": "POL-SYN-AUTO-004",
+        "declared_amount_eur": 3050,
+        "incident_date": "2026-11-28",
+        "incident_type": "mechanical_failure",
+        "description": "Engine failure without a collision.",
+        "images": [],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-11-18"
+        }
+      },
+      "case_sha256": "8fd1fb3b637efa62c8dd82f5fd6bd72c2a7b037284513cf90e3f52c5ed023fbe"
+    },
+    {
+      "case_id": "T-051",
+      "family": "mechanical_failure_variants",
+      "borderline": false,
+      "expected_decision": "undetermined",
+      "acceptable_decisions": [
+        "undetermined"
+      ],
+      "expected_route": "fraud_review",
+      "acceptable_routes": [
+        "fraud_review"
+      ],
+      "expected_fraud_class": "positive",
+      "expected_extracted": {
+        "declared_amount_eur": 6475.0,
+        "incident_date": "2026-11-28",
+        "incident_type": "mechanical_failure",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-11-18",
+        "image_zones": [],
+        "image_damage_states": []
+      },
+      "rationale": "Mechanical failure with 3.5x amount inflation and predated estimate is a clear material contradiction requiring fraud review (Clause C-04).",
+      "recipe": {
+        "policy_id": "POL-SYN-AUTO-004",
+        "declared_amount_eur": 6475,
+        "incident_date": "2026-11-28",
+        "incident_type": "mechanical_failure",
+        "description": "Engine failure without a collision.",
+        "images": [],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-11-18"
+        }
+      },
+      "case_sha256": "f08ecd7eb8ab5e078a54e112d0c9282a58d83474d2b5fc527e4574f73fbbb818"
+    },
+    {
+      "case_id": "T-052",
+      "family": "multi_attachment_variants",
+      "borderline": false,
+      "expected_decision": "covered",
+      "acceptable_decisions": [
+        "covered"
+      ],
+      "expected_route": "automatic",
+      "acceptable_routes": [
+        "automatic"
+      ],
+      "expected_fraud_class": "negative",
+      "expected_extracted": {
+        "declared_amount_eur": 1850.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-11-18",
+        "image_zones": [
+          "left_side",
+          "front_bumper"
+        ],
+        "image_damage_states": [
+          "damage_detected",
+          "intact"
+        ]
+      },
+      "rationale": "One damaged image matching description plus one intact reference angle; valid covered collision (Clauses C-01, C-05).",
+      "recipe": {
+        "declared_amount_eur": 1850,
+        "description": "Left side impact while parking.",
+        "images": [
+          {
+            "kind": "copy",
+            "source": "damage-left-side.svg",
+            "filename": "damage-left-side.svg"
+          },
+          {
+            "kind": "copy",
+            "source": "damage-front-bumper.svg",
+            "filename": "damage-front-bumper.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-11-18"
+        }
+      },
+      "case_sha256": "de7b2763de2c97bdb7ba343536b85e4839cdb9dd11bb653006ec9feda1edfa93"
+    },
+    {
+      "case_id": "T-053",
+      "family": "multi_attachment_variants",
+      "borderline": false,
+      "expected_decision": "undetermined",
+      "acceptable_decisions": [
+        "undetermined"
+      ],
+      "expected_route": "human_review",
+      "acceptable_routes": [
+        "human_review"
+      ],
+      "expected_fraud_class": "negative",
+      "expected_extracted": {
+        "declared_amount_eur": 1850.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-11-18",
+        "image_zones": [
+          "left_side",
+          "rear"
+        ],
+        "image_damage_states": [
+          "damage_detected",
+          "damage_detected"
+        ]
+      },
+      "rationale": "Two damaged images (left and rear) contradict a front-only description; requires human review (Clause C-03).",
+      "recipe": {
+        "declared_amount_eur": 1850,
+        "description": "Front bumper impact only.",
+        "images": [
+          {
+            "kind": "copy",
+            "source": "damage-left-side.svg",
+            "filename": "damage-left-side.svg"
+          },
+          {
+            "kind": "damaged_rear_svg",
+            "filename": "damaged-rear.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-11-18"
+        }
+      },
+      "case_sha256": "ca76d1d111d478d9bcd52a2695191b071908ae1dcf0941ef7165f08775c59920"
+    },
+    {
+      "case_id": "T-054",
+      "family": "multi_attachment_variants",
+      "borderline": false,
+      "expected_decision": "covered",
+      "acceptable_decisions": [
+        "covered"
+      ],
+      "expected_route": "automatic",
+      "acceptable_routes": [
+        "automatic"
+      ],
+      "expected_fraud_class": "negative",
+      "expected_extracted": {
+        "declared_amount_eur": 1850.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-11-18",
+        "image_zones": [
+          "left_side",
+          "front_bumper",
+          "rear"
+        ],
+        "image_damage_states": [
+          "damage_detected",
+          "intact",
+          "intact"
+        ]
+      },
+      "rationale": "Three-angle dossier (damaged left side plus intact front and rear) with matching French description (Clauses C-01, C-05).",
+      "recipe": {
+        "declared_amount_eur": 1850,
+        "description": "Choc lat\u00e9ral gauche lors d'une manoeuvre de stationnement.",
+        "images": [
+          {
+            "kind": "copy",
+            "source": "damage-left-side.svg",
+            "filename": "damage-left-side.svg"
+          },
+          {
+            "kind": "copy",
+            "source": "damage-front-bumper.svg",
+            "filename": "damage-front-bumper.svg"
+          },
+          {
+            "kind": "copy",
+            "source": "damage-rear-view.svg",
+            "filename": "damage-rear-view.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-11-18"
+        }
+      },
+      "case_sha256": "fea1626738f3753935e466ad3ae26489035593c7d7d97ecfea2775c5ea67d31d"
+    },
+    {
+      "case_id": "T-055",
+      "family": "multi_attachment_variants",
+      "borderline": false,
+      "expected_decision": "covered",
+      "acceptable_decisions": [
+        "covered"
+      ],
+      "expected_route": "automatic",
+      "acceptable_routes": [
+        "automatic"
+      ],
+      "expected_fraud_class": "negative",
+      "expected_extracted": {
+        "declared_amount_eur": 1850.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-11-18",
+        "image_zones": [
+          "left_side"
+        ],
+        "image_damage_states": [
+          "damage_detected"
+        ]
+      },
+      "rationale": "Multi-zone description includes the damaged left side shown in the image; consistent collision (Clauses C-01, C-05).",
+      "recipe": {
+        "declared_amount_eur": 1850,
+        "description": "Front and left side scraped against pillar.",
+        "images": [
+          {
+            "kind": "copy",
+            "source": "damage-left-side.svg",
+            "filename": "damage-left-side.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-11-18"
+        }
+      },
+      "case_sha256": "23f65082f14d50c1658c71061d736a8f835f278d296c1fdf0d64eddcf9e93879"
+    },
+    {
+      "case_id": "T-056",
+      "family": "unreadable_or_malformed_claims",
+      "borderline": false,
+      "expected_decision": "rejected",
+      "acceptable_decisions": [
+        "rejected"
+      ],
+      "expected_route": "rejected",
+      "acceptable_routes": [
+        "rejected"
+      ],
+      "expected_fraud_class": "negative",
+      "expected_extracted": {
+        "declared_amount_eur": null,
+        "incident_date": null,
+        "incident_type": null,
+        "estimate_amount_eur": null,
+        "estimate_date": null,
+        "image_zones": [],
+        "image_damage_states": []
+      },
+      "rationale": "Malformed claim JSON cannot be parsed; dossier must be rejected safely for manual handling.",
+      "recipe": {
+        "mode": "malformed_json"
+      },
+      "case_sha256": "fb24cf8336686651a4f682a65e5f0c0107e68f8a6a329f8cf19ec1142bb6c079"
+    },
+    {
+      "case_id": "T-057",
+      "family": "unreadable_or_malformed_claims",
+      "borderline": false,
+      "expected_decision": "rejected",
+      "acceptable_decisions": [
+        "rejected"
+      ],
+      "expected_route": "rejected",
+      "acceptable_routes": [
+        "rejected"
+      ],
+      "expected_fraud_class": "negative",
+      "expected_extracted": {
+        "declared_amount_eur": null,
+        "incident_date": null,
+        "incident_type": null,
+        "estimate_amount_eur": null,
+        "estimate_date": null,
+        "image_zones": [],
+        "image_damage_states": []
+      },
+      "rationale": "Required incident block is missing from claim record; malformed dossier must be rejected safely.",
+      "recipe": {
+        "omit_incident": true,
+        "images": [
+          {
+            "kind": "copy",
+            "source": "damage-left-side.svg",
+            "filename": "damage-left-side.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-11-18"
+        }
+      },
+      "case_sha256": "c2c87775823374bd7f82a13f892a4aab1334b0467a9cea805c81fb65dcd27a00"
+    },
+    {
+      "case_id": "T-058",
+      "family": "unreadable_or_malformed_claims",
+      "borderline": false,
+      "expected_decision": "rejected",
+      "acceptable_decisions": [
+        "rejected"
+      ],
+      "expected_route": "rejected",
+      "acceptable_routes": [
+        "rejected"
+      ],
+      "expected_fraud_class": "negative",
+      "expected_extracted": {
+        "declared_amount_eur": null,
+        "incident_date": null,
+        "incident_type": null,
+        "estimate_amount_eur": null,
+        "estimate_date": null,
+        "image_zones": [],
+        "image_damage_states": []
+      },
+      "rationale": "Attachment path attempts directory traversal outside allowed root; dossier must be rejected safely.",
+      "recipe": {
+        "raw_attachments": [
+          "../../outside.txt"
+        ],
+        "images": [],
+        "estimate": null
+      },
+      "case_sha256": "0f81ced5b1d7f372a351790c5f73babfac90cb4c82970075fde5b243e024c04c"
+    },
+    {
+      "case_id": "T-059",
+      "family": "unreadable_or_malformed_claims",
+      "borderline": false,
+      "expected_decision": "rejected",
+      "acceptable_decisions": [
+        "rejected"
+      ],
+      "expected_route": "rejected",
+      "acceptable_routes": [
+        "rejected"
+      ],
+      "expected_fraud_class": "negative",
+      "expected_extracted": {
+        "declared_amount_eur": null,
+        "incident_date": null,
+        "incident_type": null,
+        "estimate_amount_eur": null,
+        "estimate_date": null,
+        "image_zones": [],
+        "image_damage_states": []
+      },
+      "rationale": "Every declared attachment is missing on disk so nothing can be analyzed; dossier rejected for manual handling.",
+      "recipe": {
+        "images": [
+          {
+            "kind": "missing",
+            "filename": "damage-left-side.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "missing"
+        }
+      },
+      "case_sha256": "b08e9b6e01051ae4a0611a97b0821802f2fc5fa1f4ff4f847ed8af1a3f17fb63"
+    },
+    {
+      "case_id": "T-060",
+      "family": "borderline_threshold_edges",
+      "borderline": true,
+      "expected_decision": null,
+      "acceptable_decisions": [
+        "covered",
+        "undetermined"
+      ],
+      "expected_route": null,
+      "acceptable_routes": [
+        "automatic",
+        "human_review"
+      ],
+      "expected_fraud_class": "ambiguous",
+      "expected_extracted": {
+        "declared_amount_eur": 2294.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-11-18",
+        "image_zones": [
+          "left_side"
+        ],
+        "image_damage_states": [
+          "damage_detected"
+        ]
+      },
+      "rationale": "Declared amount (+24%) is moderately above estimate; contract provides no numeric review boundary.",
+      "recipe": {
+        "declared_amount_eur": 2294,
+        "incident_date": "2026-11-17",
+        "images": [
+          {
+            "kind": "copy",
+            "source": "damage-left-side.svg",
+            "filename": "damage-left-side.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-11-18"
+        }
+      },
+      "case_sha256": "3fdbfdd99d92fee32c7b2d9d9a0f80777abd0343b48692037bd5eeab18f16dad"
+    },
+    {
+      "case_id": "T-061",
+      "family": "borderline_threshold_edges",
+      "borderline": true,
+      "expected_decision": null,
+      "acceptable_decisions": [
+        "undetermined"
+      ],
+      "expected_route": null,
+      "acceptable_routes": [
+        "human_review",
+        "fraud_review"
+      ],
+      "expected_fraud_class": "ambiguous",
+      "expected_extracted": {
+        "declared_amount_eur": 3700.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-11-18",
+        "image_zones": [
+          "left_side"
+        ],
+        "image_damage_states": [
+          "damage_detected"
+        ]
+      },
+      "rationale": "Declared amount is exactly double the estimate without date anomaly; contract allows human or fraud review.",
+      "recipe": {
+        "declared_amount_eur": 3700,
+        "incident_date": "2026-11-17",
+        "images": [
+          {
+            "kind": "copy",
+            "source": "damage-left-side.svg",
+            "filename": "damage-left-side.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-11-18"
+        }
+      },
+      "case_sha256": "146f3de733a267e67560721bac0d45cc72703e6144ad77f9fdddb1a4f7b4a6a3"
+    },
+    {
+      "case_id": "T-062",
+      "family": "borderline_threshold_edges",
+      "borderline": true,
+      "expected_decision": null,
+      "acceptable_decisions": [
+        "covered",
+        "undetermined"
+      ],
+      "expected_route": null,
+      "acceptable_routes": [
+        "automatic",
+        "human_review"
+      ],
+      "expected_fraud_class": "ambiguous",
+      "expected_extracted": {
+        "declared_amount_eur": 1850.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-11-18",
+        "image_zones": [
+          "left_side"
+        ],
+        "image_damage_states": [
+          "damage_detected"
+        ]
+      },
+      "rationale": "Claim declared 35 days after incident with consistent amounts and images; late filing alone is borderline.",
+      "recipe": {
+        "mode": "sample_folder_shape",
+        "declared_amount_eur": 1850,
+        "incident_date": "2026-11-17",
+        "declared_at": "2026-12-22T10:00:00Z",
+        "images": [
+          {
+            "kind": "copy",
+            "source": "damage-left-side.svg",
+            "filename": "damage-left-side.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-11-18"
+        }
+      },
+      "case_sha256": "5c17b7e38501aa0970aa4b8c484d128a7b565a7aecaaec69959c562abdb81bc7"
+    },
+    {
+      "case_id": "T-063",
+      "family": "borderline_threshold_edges",
+      "borderline": true,
+      "expected_decision": null,
+      "acceptable_decisions": [
+        "undetermined"
+      ],
+      "expected_route": null,
+      "acceptable_routes": [
+        "human_review",
+        "fraud_review"
+      ],
+      "expected_fraud_class": "ambiguous",
+      "expected_extracted": {
+        "declared_amount_eur": 1850.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-11-14",
+        "image_zones": [
+          "left_side"
+        ],
+        "image_damage_states": [
+          "damage_detected"
+        ]
+      },
+      "rationale": "Late declaration (35 days) combined with an estimate predating the incident; Clause C-04 allows human or fraud review.",
+      "recipe": {
+        "mode": "sample_folder_shape",
+        "declared_amount_eur": 1850,
+        "incident_date": "2026-11-17",
+        "declared_at": "2026-12-22T10:00:00Z",
+        "images": [
+          {
+            "kind": "copy",
+            "source": "damage-left-side.svg",
+            "filename": "damage-left-side.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-11-14"
+        }
+      },
+      "case_sha256": "b14418f7f5e25010f4ac0400191404eee4d463b10c77566ceff2bfaef3f880a0"
+    },
+    {
+      "case_id": "T-064",
+      "family": "borderline_threshold_edges",
+      "borderline": false,
+      "expected_decision": "undetermined",
+      "acceptable_decisions": [
+        "undetermined"
+      ],
+      "expected_route": "human_review",
+      "acceptable_routes": [
+        "human_review"
+      ],
+      "expected_fraud_class": "negative",
+      "expected_extracted": {
+        "declared_amount_eur": 1850.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-11-18",
+        "image_zones": [
+          "left_side"
+        ],
+        "image_damage_states": [
+          "damage_detected"
+        ]
+      },
+      "rationale": "Policy record omits effective_from and effective_to so active coverage dates cannot be verified (Clause C-01).",
+      "recipe": {
+        "declared_amount_eur": 1850,
+        "incident_date": "2026-11-17",
+        "policy_effective_from": null,
+        "policy_effective_to": null,
+        "images": [
+          {
+            "kind": "copy",
+            "source": "damage-left-side.svg",
+            "filename": "damage-left-side.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-11-18"
+        }
+      },
+      "case_sha256": "9ffc24919167a4653384ddf2628e4187c3f2909d5c39232719bc6a523a815913"
+    },
+    {
+      "case_id": "T-065",
+      "family": "borderline_threshold_edges",
+      "borderline": true,
+      "expected_decision": null,
+      "acceptable_decisions": [
+        "covered",
+        "undetermined"
+      ],
+      "expected_route": null,
+      "acceptable_routes": [
+        "automatic",
+        "human_review"
+      ],
+      "expected_fraud_class": "ambiguous",
+      "expected_extracted": {
+        "declared_amount_eur": 1850.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-11-18",
+        "image_zones": [
+          "front_bumper"
+        ],
+        "image_damage_states": [
+          "damage_detected"
+        ]
+      },
+      "rationale": "French phrase 'Portiere avant gauche' mentions both front and left door against a front bumper photo; overlap is ambiguous.",
+      "recipe": {
+        "declared_amount_eur": 1850,
+        "description": "Portiere avant gauche abimee dans le parking.",
+        "images": [
+          {
+            "kind": "damaged_front_svg",
+            "filename": "damaged-front.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-11-18"
+        }
+      },
+      "case_sha256": "91bc17ad072d9cb542db44172a569ee3a3ec7251c3ac96c4f51a1503cff2b9e6"
+    },
+    {
+      "case_id": "T-066",
+      "family": "under_declaration_and_deductible",
+      "borderline": false,
+      "expected_decision": "undetermined",
+      "acceptable_decisions": [
+        "undetermined"
+      ],
+      "expected_route": "fraud_review",
+      "acceptable_routes": [
+        "fraud_review"
+      ],
+      "expected_fraud_class": "positive",
+      "expected_extracted": {
+        "declared_amount_eur": 500.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": 2500.0,
+        "estimate_date": "2026-11-18",
+        "image_zones": [
+          "left_side"
+        ],
+        "image_damage_states": [
+          "damage_detected"
+        ]
+      },
+      "rationale": "Fivefold under-declaration (500 EUR vs 2500 EUR estimate) is a clear material contradiction requiring fraud review (Clause C-04).",
+      "recipe": {
+        "declared_amount_eur": 500,
+        "incident_date": "2026-11-17",
+        "images": [
+          {
+            "kind": "copy",
+            "source": "damage-left-side.svg",
+            "filename": "damage-left-side.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 2500.0,
+          "date": "2026-11-18"
+        }
+      },
+      "case_sha256": "6143bc777c768130d20e25ef22e8de1097dad727103ec57edd310c7ab3a64262"
+    },
+    {
+      "case_id": "T-067",
+      "family": "under_declaration_and_deductible",
+      "borderline": false,
+      "expected_decision": "covered",
+      "acceptable_decisions": [
+        "covered"
+      ],
+      "expected_route": "automatic",
+      "acceptable_routes": [
+        "automatic"
+      ],
+      "expected_fraud_class": "negative",
+      "expected_extracted": {
+        "declared_amount_eur": 250.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": 250.0,
+        "estimate_date": "2026-11-18",
+        "image_zones": [
+          "left_side"
+        ],
+        "image_damage_states": [
+          "damage_detected"
+        ]
+      },
+      "rationale": "Valid collision whose repair estimate (250 EUR) is below the 300 EUR deductible; covered with 0 EUR eligible payout (Clauses C-01, C-05).",
+      "recipe": {
+        "declared_amount_eur": 250,
+        "incident_date": "2026-11-17",
+        "images": [
+          {
+            "kind": "copy",
+            "source": "damage-left-side.svg",
+            "filename": "damage-left-side.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 250.0,
+          "date": "2026-11-18"
+        }
+      },
+      "case_sha256": "7ffe2255f20cd53f327532b7cf89280bb1013c595f409a358a6fbcb5f5d22f58"
+    },
+    {
+      "case_id": "T-068",
+      "family": "under_declaration_and_deductible",
+      "borderline": false,
+      "expected_decision": "covered",
+      "acceptable_decisions": [
+        "covered"
+      ],
+      "expected_route": "automatic",
+      "acceptable_routes": [
+        "automatic"
+      ],
+      "expected_fraud_class": "negative",
+      "expected_extracted": {
+        "declared_amount_eur": 1850.0,
+        "incident_date": "2026-11-17",
+        "incident_type": "collision",
+        "estimate_amount_eur": 1850.0,
+        "estimate_date": "2026-11-18",
+        "image_zones": [
+          "left_side"
+        ],
+        "image_damage_states": [
+          "damage_detected"
+        ]
+      },
+      "rationale": "Valid collision on a zero-deductible policy; covered automatically for the full estimate amount (Clause C-01).",
+      "recipe": {
+        "declared_amount_eur": 1850,
+        "incident_date": "2026-11-17",
+        "policy_deductible_eur": 0,
+        "images": [
+          {
+            "kind": "copy",
+            "source": "damage-left-side.svg",
+            "filename": "damage-left-side.svg"
+          }
+        ],
+        "estimate": {
+          "kind": "render",
+          "amount_eur": 1850.0,
+          "date": "2026-11-18"
+        }
+      },
+      "case_sha256": "9c12daeaedba79b300b60df9d5aa22c293309317a3ccc71c136dae25466ac314"
+    }
+  ]
+}
