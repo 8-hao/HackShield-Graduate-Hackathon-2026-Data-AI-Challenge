@@ -36,7 +36,7 @@
     {
       "stage": "validate",
       "status": "degraded",
-      "duration_ms": 0.205,
+      "duration_ms": 0.203,
       "items_produced": 2,
       "messages": [
         "Declared attachment missing on disk: '../sample-claim/repair-estimate.txt'"
@@ -45,7 +45,7 @@
     {
       "stage": "specialist:form_agent",
       "status": "ok",
-      "duration_ms": 0.07,
+      "duration_ms": 0.075,
       "items_produced": 9,
       "messages": []
     },
@@ -59,16 +59,23 @@
       ]
     },
     {
+      "stage": "specialist:image_agent",
+      "status": "ok",
+      "duration_ms": 0.145,
+      "items_produced": 4,
+      "messages": []
+    },
+    {
       "stage": "build_store",
       "status": "ok",
-      "duration_ms": 0.011,
-      "items_produced": 9,
+      "duration_ms": 0.01,
+      "items_produced": 13,
       "messages": []
     },
     {
       "stage": "enrich",
       "status": "ok",
-      "duration_ms": 0.077,
+      "duration_ms": 0.089,
       "items_produced": 2,
       "messages": [
         "fraud_score=0.0000, consistency=ambiguous"
@@ -77,7 +84,7 @@
     {
       "stage": "retrieve_clauses",
       "status": "ok",
-      "duration_ms": 0.109,
+      "duration_ms": 0.111,
       "items_produced": 2,
       "messages": [
         "retrieved=['C-01', 'C-03']"
@@ -86,7 +93,7 @@
     {
       "stage": "arbitrate_gate",
       "status": "ok",
-      "duration_ms": 0.04,
+      "duration_ms": 0.043,
       "items_produced": 1,
       "messages": [
         "fired_rule=R4, accepted=True"

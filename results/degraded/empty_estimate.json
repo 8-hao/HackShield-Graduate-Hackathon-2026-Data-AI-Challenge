@@ -16,7 +16,7 @@
     {
       "stage": "validate",
       "status": "failed",
-      "duration_ms": 0.141,
+      "duration_ms": 0.147,
       "items_produced": 0,
       "messages": [
         "Attachment file is empty (0 bytes): '../sample-claim/repair-estimate.txt'"
@@ -33,6 +33,15 @@
     },
     {
       "stage": "specialist:document_agent",
+      "status": "skipped",
+      "duration_ms": 0.0,
+      "items_produced": 0,
+      "messages": [
+        "Skipped because input validation failed."
+      ]
+    },
+    {
+      "stage": "specialist:image_agent",
       "status": "skipped",
       "duration_ms": 0.0,
       "items_produced": 0,

@@ -35,6 +35,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from src.agents.document_agent import run_document_agent
 from src.agents.form_agent import run_form_agent
+from src.agents.image_agent import run_image_agent
 from src.agents.models import AgentResult
 from src.arbiter.gate import arbitrate_validated
 from src.citations import CitationCheckResult, Decision, Route
@@ -188,6 +189,7 @@ def _document_specialist(
 DEFAULT_SPECIALISTS: tuple[SpecialistSpec, ...] = (
     SpecialistSpec(name="form_agent", run=_form_specialist),
     SpecialistSpec(name="document_agent", run=_document_specialist),
+    SpecialistSpec(name="image_agent", run=run_image_agent),
 )
 
 

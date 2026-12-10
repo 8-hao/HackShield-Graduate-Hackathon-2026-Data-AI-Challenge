@@ -170,6 +170,7 @@
   "consistency": {
     "status": "ambiguous",
     "issues": [
+      "image_agent: extraction_failed - image file missing on disk: sample-claim/damage-left-side.svg [ev-form-attachments-declared, ev-form-incident-date]",
       "Declared attachment(s) missing on disk: ../sample-claim/damage-left-side.svg [ev-form-attachments-declared]"
     ]
   }

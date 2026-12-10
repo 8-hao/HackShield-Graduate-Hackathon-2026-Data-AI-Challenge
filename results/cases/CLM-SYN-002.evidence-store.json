@@ -106,6 +106,58 @@
         ],
         "missing_files": []
       }
+    },
+    {
+      "evidence_id": "ev-img-1-summary",
+      "source_type": "image",
+      "source_ref": "sample-claim/damage-front-bumper.svg",
+      "claim": "SVG image 1 summary: title='Vue avant synthetique sans dommage notable'; desc='Vehicule vu de face avec un pare-chocs intact.'.",
+      "confidence": 0.75,
+      "attributes": {
+        "title": "Vue avant synthetique sans dommage notable",
+        "description": "Vehicule vu de face avec un pare-chocs intact.",
+        "text_labels": [
+          "DONNEE SYNTHETIQUE - VUE AVANT",
+          "Pare-chocs avant : aucun dommage notable"
+        ]
+      }
+    },
+    {
+      "evidence_id": "ev-img-1-zone",
+      "source_type": "image",
+      "source_ref": "sample-claim/damage-front-bumper.svg",
+      "claim": "SVG image 1 depicts vehicle zone 'Pare-chocs avant' (canonical: front_bumper).",
+      "confidence": 0.75,
+      "attributes": {
+        "zone_label": "Pare-chocs avant",
+        "canonical_zone": "front_bumper"
+      }
+    },
+    {
+      "evidence_id": "ev-img-1-damage-state",
+      "source_type": "image",
+      "source_ref": "sample-claim/damage-front-bumper.svg",
+      "claim": "SVG image 1 indicates an intact area with no notable damage.",
+      "confidence": 0.7,
+      "attributes": {
+        "damage_state": "intact",
+        "damage_detected": false,
+        "has_red_marker": false
+      }
+    },
+    {
+      "evidence_id": "ev-img-inventory",
+      "source_type": "image",
+      "source_ref": "sample-claim/damage-front-bumper.svg",
+      "claim": "Parsed 1 of 1 image(s): 0 with damage marker, 1 intact, 0 unknown.",
+      "confidence": 0.75,
+      "attributes": {
+        "images_declared": 1,
+        "images_parsed": 1,
+        "images_with_damage": 0,
+        "images_intact": 1,
+        "images_unknown": 0
+      }
     }
   ],
   "fraud": {

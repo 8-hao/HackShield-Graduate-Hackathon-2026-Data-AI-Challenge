@@ -68,8 +68,8 @@ DEGRADED_EXPECTED: dict[str, dict[str, Any]] = {
     "deleted_image": {
         "status": "human_review",
         "route": "human_review",
-        "error_state": "needs_human_review",
-        "note": "expected error_state depends on no image specialist existing; re-derive when the image agent is added.",
+        "error_state": "extraction_failed",
+        "note": "Missing image triggers image_agent extraction_failed -> R4 human review.",
     },
     "estimate_date_after_incident": {
         "status": "decided",

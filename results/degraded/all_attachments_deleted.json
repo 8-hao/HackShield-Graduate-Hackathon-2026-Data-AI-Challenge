@@ -18,7 +18,7 @@
     {
       "stage": "validate",
       "status": "failed",
-      "duration_ms": 0.162,
+      "duration_ms": 0.144,
       "items_produced": 0,
       "messages": [
         "None of the declared attachments exist on disk; nothing to analyze.",
@@ -37,6 +37,15 @@
     },
     {
       "stage": "specialist:document_agent",
+      "status": "skipped",
+      "duration_ms": 0.0,
+      "items_produced": 0,
+      "messages": [
+        "Skipped because input validation failed."
+      ]
+    },
+    {
+      "stage": "specialist:image_agent",
       "status": "skipped",
       "duration_ms": 0.0,
       "items_produced": 0,

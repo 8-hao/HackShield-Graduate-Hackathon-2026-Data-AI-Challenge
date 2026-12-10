@@ -46,6 +46,7 @@ EXPECTED_FIXED_STAGES = [
     "validate",
     "specialist:form_agent",
     "specialist:document_agent",
+    "specialist:image_agent",
     "build_store",
     "enrich",
     "retrieve_clauses",

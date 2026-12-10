@@ -9,6 +9,7 @@ from pathlib import Path
 
 from src.agents.document_agent import run_document_agent
 from src.agents.form_agent import run_form_agent
+from src.agents.image_agent import run_image_agent
 from src.agents.models import AgentResult
 from src.evidence_store import (
     ConsistencyReport,
@@ -106,7 +107,13 @@ def extract_claim_to_store(
             base_dir=synthetic_dir,
             allowed_root=data_path,
         )
-        store = build_evidence_store(validation.claim, [form_result, doc_result])
+        img_result = run_image_agent(
+            validation.claim,
+            validation,
+            base_dir=synthetic_dir,
+            allowed_root=data_path,
+        )
+        store = build_evidence_store(validation.claim, [form_result, doc_result, img_result])
         return store, []
 
     folder = Path(target)
@@ -124,7 +131,13 @@ def extract_claim_to_store(
         base_dir=folder,
         allowed_root=folder,
     )
-    store = build_evidence_store(validation.claim, [form_result, doc_result])
+    img_result = run_image_agent(
+        validation.claim,
+        validation,
+        base_dir=folder,
+        allowed_root=folder,
+    )
+    store = build_evidence_store(validation.claim, [form_result, doc_result, img_result])
     return store, []
 
 

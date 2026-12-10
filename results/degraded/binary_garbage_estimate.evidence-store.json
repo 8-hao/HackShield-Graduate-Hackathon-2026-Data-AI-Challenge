@@ -108,6 +108,58 @@
         ],
         "missing_files": []
       }
+    },
+    {
+      "evidence_id": "ev-img-1-summary",
+      "source_type": "image",
+      "source_ref": "sample-claim/damage-left-side.svg",
+      "claim": "SVG image 1 summary: title='Illustration synthetique d'un dommage lateral'; desc='Vehicule vu de cote avec une zone rouge sur la portiere avant gauche.'.",
+      "confidence": 0.75,
+      "attributes": {
+        "title": "Illustration synthetique d'un dommage lateral",
+        "description": "Vehicule vu de cote avec une zone rouge sur la portiere avant gauche.",
+        "text_labels": [
+          "DONNEE SYNTHETIQUE - DOMMAGE LATERAL",
+          "Zone a analyser : portiere avant gauche"
+        ]
+      }
+    },
+    {
+      "evidence_id": "ev-img-1-zone",
+      "source_type": "image",
+      "source_ref": "sample-claim/damage-left-side.svg",
+      "claim": "SVG image 1 depicts vehicle zone 'portiere avant gauche' (canonical: left_side).",
+      "confidence": 0.75,
+      "attributes": {
+        "zone_label": "portiere avant gauche",
+        "canonical_zone": "left_side"
+      }
+    },
+    {
+      "evidence_id": "ev-img-1-damage-state",
+      "source_type": "image",
+      "source_ref": "sample-claim/damage-left-side.svg",
+      "claim": "SVG image 1 marks damage as present (red dashed highlight marker).",
+      "confidence": 0.7,
+      "attributes": {
+        "damage_state": "damage_detected",
+        "damage_detected": true,
+        "has_red_marker": true
+      }
+    },
+    {
+      "evidence_id": "ev-img-inventory",
+      "source_type": "image",
+      "source_ref": "sample-claim/damage-left-side.svg",
+      "claim": "Parsed 1 of 1 image(s): 1 with damage marker, 0 intact, 0 unknown.",
+      "confidence": 0.75,
+      "attributes": {
+        "images_declared": 1,
+        "images_parsed": 1,
+        "images_with_damage": 1,
+        "images_intact": 0,
+        "images_unknown": 0
+      }
     }
   ],
   "fraud": {
