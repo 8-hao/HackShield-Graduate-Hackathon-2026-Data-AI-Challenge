@@ -13,11 +13,13 @@
     "fraud_signals": [],
     "citations": [
       "ev-form-attachments-declared",
+      "ev-img-1-damage-state",
+      "ev-form-incident-type",
       "C-03"
     ],
-    "confidence": 1.0,
+    "confidence": 0.7,
     "needs_human_review": true,
-    "explanation": "Missing or low-quality evidence requires human review under Clause C-03: No repair estimate (pdf) attachment declared; amount/date checks not evaluated [ev-form-attachments-declared]"
+    "explanation": "Missing or low-quality evidence requires human review under Clause C-03: No repair estimate (pdf) attachment declared; amount/date checks not evaluated [ev-form-attachments-declared]; X1_INTACT_VS_COLLISION: Declared collision has only intact image(s) with no visible damage marker; human review required [ev-img-1-damage-state, ev-form-incident-type]"
   },
   "citation_check": {
     "ok": true,
@@ -35,21 +37,21 @@
     {
       "stage": "validate",
       "status": "ok",
-      "duration_ms": 0.114,
+      "duration_ms": 0.111,
       "items_produced": 1,
       "messages": []
     },
     {
       "stage": "specialist:form_agent",
       "status": "ok",
-      "duration_ms": 0.037,
+      "duration_ms": 0.035,
       "items_produced": 9,
       "messages": []
     },
     {
       "stage": "specialist:document_agent",
       "status": "ok",
-      "duration_ms": 0.012,
+      "duration_ms": 0.013,
       "items_produced": 0,
       "messages": [
         "no repair estimate document attached to claim"
@@ -58,7 +60,7 @@
     {
       "stage": "specialist:image_agent",
       "status": "ok",
-      "duration_ms": 0.118,
+      "duration_ms": 0.111,
       "items_produced": 4,
       "messages": []
     },
@@ -72,8 +74,8 @@
     {
       "stage": "enrich",
       "status": "ok",
-      "duration_ms": 0.069,
-      "items_produced": 1,
+      "duration_ms": 0.36,
+      "items_produced": 2,
       "messages": [
         "fraud_score=0.0000, consistency=ambiguous"
       ]
@@ -81,7 +83,7 @@
     {
       "stage": "retrieve_clauses",
       "status": "ok",
-      "duration_ms": 0.092,
+      "duration_ms": 0.117,
       "items_produced": 2,
       "messages": [
         "retrieved=['C-01', 'C-03']"
@@ -90,7 +92,7 @@
     {
       "stage": "arbitrate_gate",
       "status": "ok",
-      "duration_ms": 0.031,
+      "duration_ms": 0.034,
       "items_produced": 1,
       "messages": [
         "fired_rule=R4, accepted=True"

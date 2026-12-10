@@ -16,7 +16,7 @@
     {
       "stage": "validate",
       "status": "failed",
-      "duration_ms": 0.147,
+      "duration_ms": 0.153,
       "items_produced": 0,
       "messages": [
         "Attachment file is empty (0 bytes): '../sample-claim/repair-estimate.txt'"

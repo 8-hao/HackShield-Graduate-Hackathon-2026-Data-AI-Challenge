@@ -47,35 +47,35 @@
     {
       "stage": "specialist:form_agent",
       "status": "ok",
-      "duration_ms": 0.069,
+      "duration_ms": 0.078,
       "items_produced": 9,
       "messages": []
     },
     {
       "stage": "specialist:document_agent",
       "status": "ok",
-      "duration_ms": 0.082,
+      "duration_ms": 0.083,
       "items_produced": 5,
       "messages": []
     },
     {
       "stage": "specialist:image_agent",
       "status": "ok",
-      "duration_ms": 0.144,
+      "duration_ms": 0.145,
       "items_produced": 4,
       "messages": []
     },
     {
       "stage": "build_store",
       "status": "ok",
-      "duration_ms": 0.009,
+      "duration_ms": 0.011,
       "items_produced": 18,
       "messages": []
     },
     {
       "stage": "enrich",
       "status": "ok",
-      "duration_ms": 0.108,
+      "duration_ms": 0.945,
       "items_produced": 0,
       "messages": [
         "fraud_score=0.0000, consistency=consistent"
@@ -84,7 +84,7 @@
     {
       "stage": "retrieve_clauses",
       "status": "ok",
-      "duration_ms": 0.103,
+      "duration_ms": 0.113,
       "items_produced": 2,
       "messages": [
         "retrieved=['C-01', 'C-05']"
@@ -93,7 +93,7 @@
     {
       "stage": "arbitrate_gate",
       "status": "ok",
-      "duration_ms": 0.055,
+      "duration_ms": 0.056,
       "items_produced": 1,
       "messages": [
         "fired_rule=R5, accepted=True"

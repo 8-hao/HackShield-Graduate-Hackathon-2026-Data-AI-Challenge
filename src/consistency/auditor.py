@@ -2,10 +2,16 @@
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 import datetime
 import re
 from typing import Any
 
+from src.consistency.zones import (
+    description_indicates_collision,
+    extract_described_zones,
+    zones_are_compatible,
+)
 from src.evidence_store import (
     ConsistencyReport,
     ConsistencyStatus,
@@ -20,7 +26,71 @@ from src.fraud.aggregator import (
 )
 
 BUILDER_PLACEHOLDER_ISSUE = "Consistency checks not run yet."
+X1_ISSUE_PREFIX = "X1_INTACT_VS_COLLISION:"
+X2_ISSUE_PREFIX = "X2_ZONE_MISMATCH:"
+CROSS_MODAL_ISSUE_PREFIXES: tuple[str, ...] = (X1_ISSUE_PREFIX, X2_ISSUE_PREFIX)
+
 _BRACKET_EVIDENCE_RE = re.compile(r"\[ev-[a-z0-9-]+(?:,\s*ev-[a-z0-9-]+)*\]")
+_IMG_DAMAGE_STATE_RE = re.compile(r"^ev-img-(\d+)-damage-state$")
+
+
+@dataclass(frozen=True)
+class _ParsedImageCard:
+    index: int
+    damage_state_ev_id: str
+    damage_state: str
+    zone_ev_id: str | None
+    canonical_zone: str | None
+
+
+def _collect_image_cards(by_id: dict[str, Evidence]) -> list[_ParsedImageCard]:
+    """Pair ev-img-{n}-damage-state and ev-img-{n}-zone cards strictly from store."""
+    cards: list[_ParsedImageCard] = []
+    for ev_id, ev in by_id.items():
+        match = _IMG_DAMAGE_STATE_RE.match(ev_id)
+        if not match:
+            continue
+        idx = int(match.group(1))
+        state = str((ev.attributes or {}).get("damage_state", "")).strip().lower()
+        zone_ev_id = f"ev-img-{idx}-zone"
+        zone_ev = by_id.get(zone_ev_id)
+        canonical_zone: str | None = None
+        if zone_ev is not None and zone_ev.attributes:
+            raw_zone = zone_ev.attributes.get("canonical_zone")
+            if isinstance(raw_zone, str) and raw_zone.strip():
+                canonical_zone = raw_zone.strip().lower()
+        cards.append(
+            _ParsedImageCard(
+                index=idx,
+                damage_state_ev_id=ev_id,
+                damage_state=state,
+                zone_ev_id=zone_ev_id if zone_ev is not None else None,
+                canonical_zone=canonical_zone,
+            )
+        )
+    cards.sort(key=lambda item: item.index)
+    return cards
+
+
+def _is_declared_collision(by_id: dict[str, Evidence]) -> tuple[bool, str | None]:
+    """Determine if the claim declares a collision strictly from form evidences.
+
+    Uses ev-form-incident-type when present; falls back to negation-aware
+    collision wording in ev-form-incident-description ONLY when
+    ev-form-incident-type is absent.
+    """
+    incident_type_ev = by_id.get("ev-form-incident-type")
+    if incident_type_ev is not None and incident_type_ev.attributes:
+        incident_type = str(incident_type_ev.attributes.get("incident_type", "")).strip().lower()
+        return (incident_type == "collision", "ev-form-incident-type")
+
+    desc_ev = by_id.get("ev-form-incident-description")
+    if desc_ev is not None and desc_ev.attributes:
+        desc_text = desc_ev.attributes.get("description")
+        if description_indicates_collision(desc_text if isinstance(desc_text, str) else None):
+            return (True, "ev-form-incident-description")
+
+    return (False, None)
 
 
 def _parse_iso_date(raw: Any) -> datetime.date | None:
@@ -55,6 +125,17 @@ def audit_consistency(
 
     Preserves readable agent failure issues already recorded in
     `store.consistency.issues` (filtering out only the builder placeholder).
+
+    Cross-modal rules (X1 and X2):
+        - Produce consistency issues only (never fraud signals) and set status
+          to `ambiguous` when no inconsistency is present.
+        - Cross-modal issues NEVER downgrade an `inconsistent` status: when a
+          material contradiction or out-of-period date is also present, status
+          remains `inconsistent` while X1/X2 issues are still listed.
+        - Images with `damage_state == "unknown"` (confidence 0.50) produce no
+          X1 or X2 issue.
+        - Rule X2 compares only images with `damage_state == "damage_detected"`;
+          intact images in other zones are never flagged as mismatches.
 
     TODO(tasks 10/11): An `inconsistent` consistency status must route to
     human_review or fraud_review even when `fraud.score < FRAUD_REVIEW_THRESHOLD`
@@ -143,6 +224,52 @@ def audit_consistency(
             issues.append(
                 f"Repair estimate amount could not be extracted from declared pdf {inv_tag}".strip()
             )
+
+    # 5. Cross-modal image vs. form consistency checks (X1, X2 -> ambiguous only;
+    # never emit fraud signals and never downgrade an inconsistent status)
+    image_cards = _collect_image_cards(by_id)
+
+    # X1: declared collision with only intact image(s)
+    is_collision, collision_ev_id = _is_declared_collision(by_id)
+    if (
+        is_collision
+        and collision_ev_id is not None
+        and image_cards
+        and all(card.damage_state == "intact" for card in image_cards)
+    ):
+        has_ambiguity = True
+        x1_ids = [card.damage_state_ev_id for card in image_cards] + [collision_ev_id]
+        x1_tag = _format_cited_ids(store, x1_ids)
+        issues.append(
+            f"{X1_ISSUE_PREFIX} Declared collision has only intact image(s) with no "
+            f"visible damage marker; human review required {x1_tag}".strip()
+        )
+
+    # X2: damaged image zone incompatible with every zone named in incident description
+    desc_ev = by_id.get("ev-form-incident-description")
+    desc_text = (
+        desc_ev.attributes.get("description")
+        if desc_ev is not None and desc_ev.attributes
+        else None
+    )
+    described_zones = extract_described_zones(desc_text if isinstance(desc_text, str) else None)
+    if described_zones:
+        desc_sorted = ", ".join(sorted(described_zones))
+        for card in image_cards:
+            if card.damage_state != "damage_detected" or card.zone_ev_id is None:
+                continue
+            compatible = zones_are_compatible(described_zones, card.canonical_zone)
+            if compatible is False:
+                has_ambiguity = True
+                x2_tag = _format_cited_ids(
+                    store,
+                    [card.zone_ev_id, "ev-form-incident-description"],
+                )
+                issues.append(
+                    f"{X2_ISSUE_PREFIX} Damaged image shows zone '{card.canonical_zone}' "
+                    f"while incident description mentions '{desc_sorted}'; "
+                    f"human review required {x2_tag}".strip()
+                )
 
     if has_inconsistency:
         status = ConsistencyStatus.INCONSISTENT

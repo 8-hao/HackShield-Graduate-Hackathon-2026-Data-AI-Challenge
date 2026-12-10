@@ -167,7 +167,8 @@
   "consistency": {
     "status": "ambiguous",
     "issues": [
-      "No repair estimate (pdf) attachment declared; amount/date checks not evaluated [ev-form-attachments-declared]"
+      "No repair estimate (pdf) attachment declared; amount/date checks not evaluated [ev-form-attachments-declared]",
+      "X1_INTACT_VS_COLLISION: Declared collision has only intact image(s) with no visible damage marker; human review required [ev-img-1-damage-state, ev-form-incident-type]"
     ]
   }
 }

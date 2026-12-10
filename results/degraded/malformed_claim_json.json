@@ -17,7 +17,7 @@
     {
       "stage": "validate",
       "status": "failed",
-      "duration_ms": 0.064,
+      "duration_ms": 0.054,
       "items_produced": 0,
       "messages": [
         "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"

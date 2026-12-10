@@ -18,7 +18,7 @@
     {
       "stage": "validate",
       "status": "failed",
-      "duration_ms": 0.144,
+      "duration_ms": 0.141,
       "items_produced": 0,
       "messages": [
         "None of the declared attachments exist on disk; nothing to analyze.",

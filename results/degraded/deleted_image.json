@@ -36,7 +36,7 @@
     {
       "stage": "validate",
       "status": "degraded",
-      "duration_ms": 0.141,
+      "duration_ms": 0.146,
       "items_produced": 2,
       "messages": [
         "Declared attachment missing on disk: '../sample-claim/damage-left-side.svg'"
@@ -45,21 +45,21 @@
     {
       "stage": "specialist:form_agent",
       "status": "ok",
-      "duration_ms": 0.035,
+      "duration_ms": 0.034,
       "items_produced": 9,
       "messages": []
     },
     {
       "stage": "specialist:document_agent",
       "status": "ok",
-      "duration_ms": 0.077,
+      "duration_ms": 0.076,
       "items_produced": 5,
       "messages": []
     },
     {
       "stage": "specialist:image_agent",
       "status": "degraded",
-      "duration_ms": 0.041,
+      "duration_ms": 0.045,
       "items_produced": 0,
       "messages": [
         "extraction_failed: image file missing on disk: sample-claim/damage-left-side.svg"
@@ -75,7 +75,7 @@
     {
       "stage": "enrich",
       "status": "ok",
-      "duration_ms": 0.083,
+      "duration_ms": 0.121,
       "items_produced": 2,
       "messages": [
         "fraud_score=0.0000, consistency=ambiguous"
@@ -84,7 +84,7 @@
     {
       "stage": "retrieve_clauses",
       "status": "ok",
-      "duration_ms": 0.093,
+      "duration_ms": 0.092,
       "items_produced": 3,
       "messages": [
         "retrieved=['C-01', 'C-03', 'C-05']"

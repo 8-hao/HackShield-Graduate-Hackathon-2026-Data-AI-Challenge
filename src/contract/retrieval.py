@@ -10,6 +10,7 @@ from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from src.consistency.auditor import CROSS_MODAL_ISSUE_PREFIXES
 from src.contract.clauses import (
     DEFAULT_SYNTHETIC_CONTRACT_PATH,
     Clause,
@@ -183,6 +184,18 @@ def retrieve_clauses(
                     ["ev-form-attachments-declared", "ev-form-incident-date"],
                 )
             )
+
+        for issue in store.consistency.issues:
+            if issue.startswith(CROSS_MODAL_ISSUE_PREFIXES):
+                prefix = issue.split(":", 1)[0]
+                issue_ev_ids = [
+                    ev_id
+                    for ev_id in _EVIDENCE_ID_MENTION_RE.findall(issue)
+                    if ev_id in by_id
+                ]
+                if issue_ev_ids:
+                    c03_reasons.append(f"cross-modal consistency check flagged {prefix}")
+                    c03_triggers.extend(issue_ev_ids)
 
         unique_c03_triggers = _existing_ids(by_id, c03_triggers)
         if c03_reasons and unique_c03_triggers:

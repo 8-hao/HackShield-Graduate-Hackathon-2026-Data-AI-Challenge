@@ -16,28 +16,28 @@
     {
       "stage": "validate",
       "status": "ok",
-      "duration_ms": 0.144,
+      "duration_ms": 0.138,
       "items_produced": 2,
       "messages": []
     },
     {
       "stage": "specialist:form_agent",
       "status": "ok",
-      "duration_ms": 0.034,
+      "duration_ms": 0.033,
       "items_produced": 9,
       "messages": []
     },
     {
       "stage": "specialist:document_agent",
       "status": "ok",
-      "duration_ms": 0.07,
+      "duration_ms": 0.067,
       "items_produced": 5,
       "messages": []
     },
     {
       "stage": "specialist:image_agent",
       "status": "ok",
-      "duration_ms": 0.118,
+      "duration_ms": 0.113,
       "items_produced": 4,
       "messages": []
     },
@@ -51,7 +51,7 @@
     {
       "stage": "build_store",
       "status": "failed",
-      "duration_ms": 0.005,
+      "duration_ms": 0.004,
       "items_produced": 0,
       "messages": [
         "build_store failed (ValueError): Duplicate evidence_id detected: ev-form-incident-date"

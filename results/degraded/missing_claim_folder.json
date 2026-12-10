@@ -17,7 +17,7 @@
     {
       "stage": "validate",
       "status": "failed",
-      "duration_ms": 0.01,
+      "duration_ms": 0.009,
       "items_produced": 0,
       "messages": [
         "Claim folder does not exist: '<temp>/missing-claim-folder'"
