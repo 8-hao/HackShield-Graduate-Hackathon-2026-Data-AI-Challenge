@@ -2,9 +2,9 @@
 
 VeriClaim is a deterministic, auditable automobile insurance claim triage prototype that turns a multimodal claim dossier (structured form, repair estimate document, and synthetic SVG damage illustrations) into a verifiable coverage decision, a fraud-risk review score with explicit signals, or a safe human-review handoff. Every claim fact is extracted into a schema-validated `EvidenceStore` with stable `ev-*` identifiers, the decision arbiter is strictly blind to raw files, and a citation gate rejects any decision that cites a missing evidence ID or contract clause.
 
-- **Team**: `TEAM_NAME` *(replace before submission)*
-- **Members**: `MEMBER_1`, `MEMBER_2`, `MEMBER_3` *(replace before submission)*
-- **Delivery branch**: `BRANCH_<Squad-Name>` (via fork)
+- **Team**: `OR Twins`
+- **Members**: `REdouane hssayn`, `Oumaima bakri`, `MEMBER_3`
+- **Delivery branch**: `BRANCH_ORTwins`
 
 ---
 
