@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>VeriClaim — Animated Explainer (04:50)</title>
+<style>
+  :root {
+    --bg: #0b1220;
+    --stage: #f8fafc;
+    --ink: #0f172a;
+    --muted: #475569;
+    --teal: #0f766e;
+    --amber: #d97706;
+    --red: #dc2626;
+    --blue: #2563eb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 12px;
+  }
+  .player {
+    width: min(1280px, 98vw);
+    aspect-ratio: 16 / 9;
+    background: var(--stage);
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+    display: flex;
+    flex-direction: column;
+  }
+  .stage {
+    flex: 1;
+    position: relative;
+    padding: 28px 44px 128px 44px;
+    overflow: hidden;
+  }
+  .slide {
+    position: absolute;
+    inset: 24px 44px 120px 44px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(14px);
+    transition: opacity 0.45s ease, transform 0.45s ease;
+    display: flex;
+    flex-direction: column;
+  }
+  .slide.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+  .slide-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .scene-pill {
+    background: #0f766e;
+    color: #fff;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .scene-time {
+    font-family: ui-monospace, monospace;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .slide-title {
+    margin: 4px 0 18px 0;
+    font-size: clamp(22px, 2.5vw, 34px);
+    color: var(--ink);
+  }
+  .slide-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .split-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .card {
+    background: #fff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  }
+  .card h3 { margin: 0 0 8px 0; font-size: 18px; }
+  .card p, .card li { margin: 4px 0; font-size: 15px; line-height: 1.45; color: #334155; }
+  .card ul { padding-left: 20px; margin: 6px 0; }
+  .card.accent-teal { border-top: 5px solid var(--teal); }
+  .card.accent-blue { border-top: 5px solid var(--blue); }
+  .card.accent-amber { border-top: 5px solid var(--amber); }
+  .card.accent-red { border-top: 5px solid var(--red); }
+  .card.planned { background: #fffbeb; border: 2px dashed var(--amber); }
+  .pill-plan {
+    background: #fef3c7;
+    color: #92400e;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    vertical-align: middle;
+  }
+  .icon-badge { font-size: 32px; margin-bottom: 6px; }
+  .callout {
+    background: #ecfeff;
+    border-left: 5px solid var(--teal);
+    padding: 14px 18px;
+    border-radius: 8px;
+    font-size: 16px;
+  }
+  .svg-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+  }
+  .svg-wrap svg {
+    max-width: 100%;
+    max-height: 410px;
+    height: auto;
+    width: auto;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+  }
+  .mono { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 14px; color: #0f172a; font-weight: 700; }
+  .quote-box {
+    background: #f1f5f9;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-style: italic;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, monospace;
+    background: #f1f5f9;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 0.92em;
+  }
+  .stamp-host { position: relative; }
+  .stamp-rejected {
+    margin-top: 14px;
+    display: inline-block;
+    border: 3px solid var(--red);
+    color: var(--red);
+    font-weight: 800;
+    font-size: 16px;
+    padding: 6px 14px;
+    border-radius: 8px;
+    transform: rotate(-3deg);
+    animation: stampPop 0.7s ease both;
+  }
+  .stamp-ok {
+    margin-top: 14px;
+    display: inline-block;
+    background: #dcfce7;
+    border: 2px solid #16a34a;
+    color: #166534;
+    font-weight: 800;
+    font-size: 16px;
+    padding: 6px 14px;
+    border-radius: 8px;
+  }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .kpi {
+    background: #0f172a;
+    color: #fff;
+    border-radius: 12px;
+    padding: 14px 18px;
+    text-align: center;
+  }
+  .kpi-val { font-size: 26px; font-weight: 800; color: #5eead4; }
+  .kpi-lbl { font-size: 13px; color: #cbd5e1; margin-top: 4px; }
+  .mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    font-size: 14px;
+  }
+  .mini-table th, .mini-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+  }
+  .mini-table th { background: #e2e8f0; color: #0f172a; font-weight: 700; }
+  .recap-box { display: flex; flex-direction: column; gap: 14px; }
+  .recap-item {
+    background: #fff;
+    border-left: 6px solid var(--teal);
+    padding: 16px 20px;
+    border-radius: 10px;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  }
+  .recap-item span {
+    background: var(--teal);
+    color: #fff;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  /* Burned-in subtitle bar */
+  .subtitle-bar {
+    position: absolute;
+    left: 28px;
+    right: 28px;
+    bottom: 58px;
+    background: rgba(15, 23, 42, 0.92);
+    color: #f8fafc;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: clamp(14px, 1.35vw, 18px);
+    line-height: 1.4;
+    text-align: center;
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .subtitle-bar.hidden { display: none; }
+  /* Controls */
+  .controls {
+    height: 48px;
+    background: #0f172a;
+    color: #e2e8f0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 18px;
+    font-size: 13px;
+  }
+  .controls button {
+    background: #1e293b;
+    color: #f8fafc;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .controls button:hover { background: #334155; }
+  .progress-wrap {
+    flex: 1;
+    height: 8px;
+    background: #334155;
+    border-radius: 999px;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #14b8a6;
+    transition: width 0.2s linear;
+  }
+  .clock { font-family: ui-monospace, monospace; min-width: 96px; text-align: right; }
+  @keyframes stampPop {
+    0% { transform: scale(1.6) rotate(-10deg); opacity: 0; }
+    100% { transform: scale(1) rotate(-3deg); opacity: 1; }
+  }
+  .slide.active .anim-stagger > * {
+    animation: riseIn 0.55s ease both;
+  }
+  .slide.active .anim-stagger > *:nth-child(2) { animation-delay: 0.12s; }
+  .slide.active .anim-stagger > *:nth-child(3) { animation-delay: 0.24s; }
+  .slide.active .anim-stagger > *:nth-child(4) { animation-delay: 0.36s; }
+  .slide.active .anim-stagger > *:nth-child(5) { animation-delay: 0.48s; }
+  .slide.active .anim-stagger > *:nth-child(6) { animation-delay: 0.60s; }
+  @keyframes riseIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+<div class="player" id="player">
+  <div class="stage">
+
+    <section class="slide active" data-index="0">
+      <div class="slide-header">
+        <span class="scene-pill">Scene 1 / 11</span>
+        <span class="scene-time">00:00 – 00:22</span>
+      </div>
+      <h1 class="slide-title">The Problem: Decisions You Can Prove</h1>
+      <div class="slide-body">
+        <div class="grid-3 anim-stagger">
+          <div class="card accent-teal">
+            <div class="icon-badge">📋</div>
+            <h3>Claim Form</h3>
+            <p>Dates, policy ID, description, and declared repair amount.</p>
+          </div>
+          <div class="card accent-blue">
+            <div class="icon-badge">📷</div>
+            <h3>Damage Photos</h3>
+            <p>Vehicle angles showing where impact happened (or did not).</p>
+          </div>
+          <div class="card accent-amber">
+            <div class="icon-badge">🧾</div>
+            <h3>Repair Quote</h3>
+            <p>Garage total TTC, quote date, reference, and affected zone.</p>
+          </div>
+        </div>
+        <div class="callout anim-fade">
+          <strong>Goal for the Jury:</strong> Fast claim triage where <em>every single conclusion can be proved</em> from real evidence and real policy clauses — never a black-box guess.
+        </div>
+        </div>
+    </section>
+
+    <section class="slide" data-index="1">
+      <div class="slide-header">
+        <span class="scene-pill">Scene 2 / 11</span>
+        <span class="scene-time">00:22 – 00:46</span>
+      </div>
+      <h1 class="slide-title">The Courthouse Analogy</h1>
+      <div class="slide-body">
+        <div class="grid-3 anim-stagger">
+          <div class="card"><h3>🚪 1. Receptionist</h3><p>Checks safety, JSON format, and missing files at the door.</p></div>
+          <div class="card"><h3>🗂️ 2. Specialist Clerks</h3><p>Only ones allowed to open raw papers; write numbered evidence cards.</p></div>
+          <div class="card"><h3>📦 3. Evidence Box</h3><p>Locked <code>EvidenceStore</code> holding only verified cards.</p></div>
+          <div class="card"><h3>📚 4. Law Library</h3><p>Finds candidate contract clauses (<code>C-01</code>–<code>C-05</code>) triggered by cards.</p></div>
+          <div class="card planned"><h3>⚖️ 5. Blind Judge <span class="pill-plan">Planned</span></h3><p>Sees only cards + law, never original papers.</p></div>
+          <div class="card"><h3>✅ 6. Citation Auditor</h3><p>Rejects any verdict citing a card or clause that does not exist.</p></div>
+        </div>
+        </div>
+    </section>
+
+    <section class="slide" data-index="2">
+      <div class="slide-header">
+        <span class="scene-pill">Scene 3 / 11</span>
+        <span class="scene-time">00:46 – 01:20</span>
+      </div>
+      <h1 class="slide-title">The Pipeline, Step by Step</h1>
+      <div class="slide-body"><div class="svg-wrap anim-fade"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 420" width="1120" height="420" role="img" aria-label="VeriClaim Courthouse Pipeline">
+  <defs>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="420" rx="16" fill="#f8fafc"/>
+
+  <!-- Header & Legend -->
+  <text x="32" y="38" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" fill="#0f172a">VeriClaim Courthouse Pipeline</text>
+  <rect x="690" y="18" width="18" height="18" rx="4" fill="#0f766e"/>
+  <text x="716" y="32" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#334155">Built Today (96 tests)</text>
+  <rect x="910" y="18" width="18" height="18" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="2" stroke-dasharray="5 3"/>
+  <text x="936" y="32" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#92400e">Planned (Next)</text>
+
+  <!-- Zone backgrounds -->
+  <rect x="24" y="60" width="385" height="335" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="40" y="84" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">RAW PAPERWORK SIDE (File I/O Allowed)</text>
+
+  <rect x="438" y="60" width="658" height="335" rx="12" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.5"/>
+  <text x="456" y="84" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f766e">BLIND COURTROOM SIDE (EvidenceStore + Law Only — Zero Raw File I/O)</text>
+
+  <!-- Blindness Wall -->
+  <line x1="423" y1="62" x2="423" y2="394" stroke="#dc2626" stroke-width="4" stroke-dasharray="10 6"/>
+  <rect x="378" y="346" width="90" height="34" rx="6" fill="#dc2626"/>
+  <text x="423" y="368" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#ffffff">BLIND WALL</text>
+
+  <!-- 1. Reception -->
+  <rect x="40" y="155" width="150" height="94" rx="10" fill="#0f766e"/>
+  <text x="115" y="184" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#ffffff">1. Reception</text>
+  <text x="115" y="206" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#ccfbf1">Input Validator</text>
+  <text x="115" y="226" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#99f6e4">path &amp; schema safety</text>
+
+  <!-- 2. Clerks -->
+  <rect x="228" y="102" width="164" height="68" rx="10" fill="#0f766e"/>
+  <text x="310" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#ffffff">2a. Form Clerk</text>
+  <text x="310" y="150" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#ccfbf1">JSON facts + inventory</text>
+
+  <rect x="228" y="186" width="164" height="68" rx="10" fill="#0f766e"/>
+  <text x="310" y="212" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#ffffff">2b. Document Clerk</text>
+  <text x="310" y="234" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#ccfbf1">Quote regex extraction</text>
+
+  <rect x="228" y="270" width="164" height="62" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="310" y="296" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#92400e">2c. Image Clerk</text>
+  <text x="310" y="316" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#b45309">Planned (Next)</text>
+
+  <!-- Arrows Reception -> Clerks -->
+  <path d="M 190 185 L 224 138" stroke="#334155" stroke-width="2" fill="none" marker-end="url(#arrow-dark)"/>
+  <path d="M 190 205 L 224 218" stroke="#334155" stroke-width="2" fill="none" marker-end="url(#arrow-dark)"/>
+  <path d="M 190 225 L 224 298" stroke="#b45309" stroke-width="2" stroke-dasharray="4 3" fill="none" marker-end="url(#arrow-amber)"/>
+
+  <!-- 3. Evidence Box -->
+  <rect x="454" y="155" width="160" height="96" rx="10" fill="#0f172a"/>
+  <text x="534" y="184" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#ffffff">3. Evidence Box</text>
+  <text x="534" y="206" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#cbd5e1">EvidenceStore</text>
+  <text x="534" y="228" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#94a3b8">numbered cards only</text>
+
+  <!-- Arrows Clerks -> Evidence Box -->
+  <path d="M 392 136 L 450 184" stroke="#334155" stroke-width="2" fill="none" marker-end="url(#arrow-dark)"/>
+  <path d="M 392 220 L 450 205" stroke="#334155" stroke-width="2" fill="none" marker-end="url(#arrow-dark)"/>
+  <path d="M 392 300 L 450 226" stroke="#b45309" stroke-width="2" stroke-dasharray="4 3" fill="none" marker-end="url(#arrow-amber)"/>
+
+  <!-- 4. Blind Checks & Law Library -->
+  <rect x="652" y="102" width="186" height="72" rx="10" fill="#0f766e"/>
+  <text x="745" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#ffffff">4a. Fraud &amp; Consistency</text>
+  <text x="745" y="150" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#ccfbf1">Noisy-OR + period audit</text>
+
+  <rect x="652" y="198" width="186" height="72" rx="10" fill="#0f766e"/>
+  <text x="745" y="224" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#ffffff">4b. Law Library</text>
+  <text x="745" y="246" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#ccfbf1">Clauses C-01..C-05 retrieval</text>
+
+  <!-- 5. Blind Judge (Planned) -->
+  <rect x="880" y="102" width="196" height="72" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="978" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#92400e">5. Blind Judge &amp; Router</text>
+  <text x="978" y="150" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#b45309">Planned (Arbiter + Letter)</text>
+
+  <!-- 6. Citation Auditor (Built) -->
+  <rect x="880" y="198" width="196" height="72" rx="10" fill="#0f766e"/>
+  <text x="978" y="224" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#ffffff">6. Citation Auditor</text>
+  <text x="978" y="246" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#ccfbf1">Rejects fake IDs / clauses</text>
+
+  <!-- Arrows inside Blind Courtroom -->
+  <path d="M 614 185 L 648 142" stroke="#334155" stroke-width="2" fill="none" marker-end="url(#arrow-dark)"/>
+  <path d="M 614 218 L 648 232" stroke="#334155" stroke-width="2" fill="none" marker-end="url(#arrow-dark)"/>
+  <path d="M 745 174 L 745 194" stroke="#334155" stroke-width="2" fill="none" marker-end="url(#arrow-dark)"/>
+  <path d="M 838 138 L 876 138" stroke="#b45309" stroke-width="2" stroke-dasharray="4 3" fill="none" marker-end="url(#arrow-amber)"/>
+  <path d="M 838 232 L 876 154" stroke="#b45309" stroke-width="2" stroke-dasharray="4 3" fill="none" marker-end="url(#arrow-amber)"/>
+  <path d="M 978 174 L 978 194" stroke="#334155" stroke-width="2" fill="none" marker-end="url(#arrow-dark)"/>
+
+  <!-- Bottom note -->
+  <rect x="652" y="294" width="424" height="82" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="670" y="320" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Output Gate: Human Review vs. Automatic</text>
+  <text x="670" y="342" font-family="system-ui, sans-serif" font-size="12" fill="#475569">- Decision model &amp; citation validator are built and tested today.</text>
+  <text x="670" y="362" font-family="system-ui, sans-serif" font-size="12" fill="#475569">- Full Arbiter, Orchestrator, and Letter Writer are next steps.</text>
+</svg>
+</div></div>
+    </section>
+
+    <section class="slide" data-index="3">
+      <div class="slide-header">
+        <span class="scene-pill">Scene 4 / 11</span>
+        <span class="scene-time">01:20 – 01:46</span>
+      </div>
+      <h1 class="slide-title">Inside an Evidence Card</h1>
+      <div class="slide-body"><div class="svg-wrap anim-pop"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 340" width="920" height="340" role="img" aria-label="Real VeriClaim Evidence Card">
+  <rect width="920" height="340" rx="16" fill="#f8fafc"/>
+  <rect x="28" y="24" width="864" height="292" rx="14" fill="#ffffff" stroke="#0f766e" stroke-width="2.5"/>
+
+  <!-- Card top header bar -->
+  <rect x="28" y="24" width="864" height="58" rx="14" fill="#0f766e"/>
+  <rect x="28" y="62" width="864" height="20" fill="#0f766e"/>
+  <text x="54" y="60" font-family="ui-monospace, SFMono-Regular, monospace" font-size="22" font-weight="700" fill="#ffffff">ev-pdf-estimate-amount</text>
+  <rect x="650" y="38" width="110" height="30" rx="15" fill="#134e4a"/>
+  <text x="705" y="58" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#99f6e4">type: pdf</text>
+  <rect x="772" y="38" width="102" height="30" rx="15" fill="#ccfbf1"/>
+  <text x="823" y="58" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f766e">CLM-SYN-003</text>
+
+  <!-- Row 1: Plain-English claim -->
+  <text x="54" y="114" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#64748b">CLAIM (PLAIN SENTENCE FOR HUMANS &amp; JUDGE)</text>
+  <rect x="54" y="124" width="812" height="44" rx="8" fill="#f1f5f9"/>
+  <text x="70" y="152" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#0f172a">"Repair estimate total amount is 1850 EUR."</text>
+
+  <!-- Row 2: Attributes & Source Ref -->
+  <text x="54" y="198" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#64748b">TYPED ATTRIBUTES (FOR RULES)</text>
+  <rect x="54" y="208" width="410" height="40" rx="8" fill="#ecfeff" stroke="#a5f3fc"/>
+  <text x="70" y="233" font-family="ui-monospace, monospace" font-size="15" font-weight="600" fill="#155e75">{&quot;amount&quot;: 1850.0, &quot;currency&quot;: &quot;EUR&quot;}</text>
+
+  <text x="490" y="198" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#64748b">SOURCE REFERENCE (RELATIVE PATH ONLY)</text>
+  <rect x="490" y="208" width="376" height="40" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="506" y="233" font-family="ui-monospace, monospace" font-size="14" fill="#334155">sample-claim/repair-estimate.txt</text>
+
+  <!-- Row 3: Confidence bar -->
+  <text x="54" y="282" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#64748b">CONFIDENCE (REGEX EXTRACTION &lt; 1.00)</text>
+  <rect x="330" y="268" width="260" height="20" rx="10" fill="#e2e8f0"/>
+  <rect x="330" y="268" width="234" height="20" rx="10" fill="#0f766e"/>
+  <text x="608" y="284" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#0f172a">0.90 (90%)</text>
+  <text x="716" y="284" font-family="system-ui, sans-serif" font-size="12" fill="#64748b">Form JSON = 1.00</text>
+</svg>
+</div></div>
+    </section>
+
+    <section class="slide" data-index="4">
+      <div class="slide-header">
+        <span class="scene-pill">Scene 5 / 11</span>
+        <span class="scene-time">01:46 – 02:12</span>
+      </div>
+      <h1 class="slide-title">Why the Judge Is Blind — And How We Prove It</h1>
+      <div class="slide-body">
+        <div class="split-2">
+          <div class="card accent-red">
+            <h3>🚫 Raw Papers Stay Outside</h3>
+            <p>Only 3 locations may touch disk:</p>
+            <ul>
+              <li><code>src/agents/*</code> (Specialist Clerks)</li>
+              <li><code>src/input_validation.py</code> (Reception)</li>
+              <li><code>src/contract/clauses.py</code> (Static Law Book)</li>
+            </ul>
+          </div>
+          <div class="card accent-teal">
+            <h3>🛡️ Two Automated Proofs</h3>
+            <ul>
+              <li><strong>Code scan test</strong>: greps all other <code>src/*.py</code> files to confirm zero <code>open(</code>, <code>read_text</code>, or <code>read_bytes</code> calls.</li>
+              <li><strong>Disk-off test</strong>: blocks all file I/O with <code>PermissionError</code> and proves fraud, consistency, retrieval, and citation checks still pass.</li>
+            </ul>
+          </div>
+        </div>
+        </div>
+    </section>
+
+    <section class="slide" data-index="5">
+      <div class="slide-header">
+        <span class="scene-pill">Scene 6 / 11</span>
+        <span class="scene-time">02:12 – 02:46</span>
+      </div>
+      <h1 class="slide-title">Combining Risk Signals with Noisy-OR</h1>
+      <div class="slide-body"><div class="svg-wrap anim-fade"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 400" width="1020" height="400" role="img" aria-label="Noisy-OR Fraud Score Combination on CLM-SYN-003">
+  <rect width="1020" height="400" rx="16" fill="#f8fafc"/>
+  <text x="34" y="38" font-family="system-ui, sans-serif" font-size="21" font-weight="700" fill="#0f172a">How VeriClaim Combines Risk Signals (Noisy-OR on CLM-SYN-003)</text>
+
+  <!-- Signal 1 box -->
+  <rect x="34" y="60" width="295" height="114" rx="12" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
+  <text x="52" y="86" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="#c2410c">AMOUNT_MISMATCH</text>
+  <text x="52" y="110" font-family="system-ui, sans-serif" font-size="13" fill="#334155">Declared 9800 EUR vs quote 1850 EUR</text>
+  <text x="52" y="130" font-family="system-ui, sans-serif" font-size="13" fill="#334155">Ratio: 5.30x (strong gap)</text>
+  <rect x="52" y="142" width="120" height="22" rx="6" fill="#ffedd5"/>
+  <text x="112" y="157" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#9a3412">Weight = 0.75</text>
+
+  <!-- Plus sign -->
+  <text x="352" y="124" text-anchor="middle" font-family="system-ui, sans-serif" font-size="28" font-weight="700" fill="#475569">+</text>
+
+  <!-- Signal 2 box -->
+  <rect x="376" y="60" width="295" height="114" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+  <text x="394" y="86" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="#b45309">ESTIMATE_BEFORE_INCIDENT</text>
+  <text x="394" y="110" font-family="system-ui, sans-serif" font-size="13" fill="#334155">Quote dated 2026-11-18</text>
+  <text x="394" y="130" font-family="system-ui, sans-serif" font-size="13" fill="#334155">Incident dated 2026-11-25 (7 days later)</text>
+  <rect x="394" y="142" width="120" height="22" rx="6" fill="#fef3c7"/>
+  <text x="454" y="157" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#92400e">Weight = 0.35</text>
+
+  <!-- Equals sign -->
+  <text x="694" y="124" text-anchor="middle" font-family="system-ui, sans-serif" font-size="28" font-weight="700" fill="#475569">=</text>
+
+  <!-- Formula Result Box -->
+  <rect x="716" y="60" width="270" height="114" rx="12" fill="#0f172a"/>
+  <text x="734" y="86" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#94a3b8">NOISY-OR FORMULA</text>
+  <text x="734" y="110" font-family="ui-monospace, monospace" font-size="13" fill="#e2e8f0">1 - (1 - 0.75) x (1 - 0.35)</text>
+  <text x="734" y="132" font-family="ui-monospace, monospace" font-size="13" fill="#cbd5e1">= 1 - (0.25 x 0.65)</text>
+  <text x="734" y="160" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#fb923c">Score = 0.8375</text>
+
+  <!-- Score Gauge -->
+  <text x="70" y="218" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Risk Scale (0.00 to 1.00 — signal for human review, never proof of fraud)</text>
+  <!-- Low band -->
+  <rect x="70" y="236" width="176" height="32" rx="6" fill="#bbf7d0"/>
+  <!-- Watch band -->
+  <rect x="246" y="236" width="264" height="32" fill="#fde68a"/>
+  <!-- High / Review band -->
+  <rect x="510" y="236" width="440" height="32" rx="6" fill="#fecaca"/>
+
+  <text x="158" y="257" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#166534">LOW (&lt; 0.20)</text>
+  <text x="378" y="257" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#92400e">WATCH (0.20–0.50)</text>
+  <text x="730" y="257" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#991b1b">FRAUD REVIEW (&gt;= 0.50)</text>
+
+  <!-- Threshold ticks -->
+  <line x1="246" y1="230" x2="246" y2="278" stroke="#92400e" stroke-width="2"/>
+  <text x="246" y="294" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" fill="#92400e">0.20</text>
+
+  <line x1="510" y1="226" x2="510" y2="282" stroke="#dc2626" stroke-width="3"/>
+  <text x="510" y="298" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#dc2626">0.50 threshold</text>
+
+  <!-- Marker: CLM-SYN-004 -->
+  <circle cx="492" cy="252" r="8" fill="#d97706" stroke="#ffffff" stroke-width="2"/>
+  <line x1="492" y1="262" x2="492" y2="332" stroke="#d97706" stroke-width="2"/>
+  <rect x="327" y="332" width="220" height="44" rx="8" fill="#fffbeb" stroke="#d97706"/>
+  <text x="437" y="351" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#92400e">CLM-SYN-004: 0.48 (watch)</text>
+  <text x="437" y="368" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#b45309">Thin margin: +0.02 below 0.50</text>
+
+  <!-- Marker: CLM-SYN-003 -->
+  <circle cx="807" cy="252" r="9" fill="#dc2626" stroke="#ffffff" stroke-width="2"/>
+  <line x1="807" y1="262" x2="807" y2="332" stroke="#dc2626" stroke-width="2"/>
+  <rect x="687" y="332" width="235" height="44" rx="8" fill="#fef2f2" stroke="#dc2626"/>
+  <text x="805" y="351" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#991b1b">CLM-SYN-003: 0.8375 (high)</text>
+  <text x="805" y="368" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#b91c1c">Triggers Clause C-04 + human review</text>
+</svg>
+</div></div>
+    </section>
+
+    <section class="slide" data-index="6">
+      <div class="slide-header">
+        <span class="scene-pill">Scene 7 / 11</span>
+        <span class="scene-time">02:46 – 03:10</span>
+      </div>
+      <h1 class="slide-title">Missing Paperwork Is Not Fraud (CLM-SYN-002)</h1>
+      <div class="slide-body">
+        <div class="split-2">
+          <div class="card accent-amber">
+            <h3>📄 CLM-SYN-002 Inventory Card</h3>
+            <p class="mono">ev-form-attachments-declared</p>
+            <p class="quote-box">"Declared attachments: 1 image; no pdf. Missing on disk: none."</p>
+            <p>Fraud score: <strong>0.0000</strong> (band: <code>unknown</code>)</p>
+            <p>Amount &amp; date signals: <code>not evaluated</code> (never penalized!)</p>
+          </div>
+          <div class="card accent-teal">
+            <h3>📖 Clause C-03 — Evidence Requirement</h3>
+            <p class="quote-box">"Missing evidence does not prove fraud; it requires human review."</p>
+            <p>Consistency: <code>ambiguous</code></p>
+            <p>Retrieved clauses: <code>C-01, C-03</code> → <strong>Human Review</strong></p>
+          </div>
+        </div>
+        </div>
+    </section>
+
+    <section class="slide" data-index="7">
+      <div class="slide-header">
+        <span class="scene-pill">Scene 8 / 11</span>
+        <span class="scene-time">03:10 – 03:36</span>
+      </div>
+      <h1 class="slide-title">The Citation Auditor in Action</h1>
+      <div class="slide-body">
+        <div class="split-2">
+          <div class="card accent-red stamp-host">
+            <h3>❌ Invented Citations</h3>
+            <p class="mono">citations = ["ev-form-fake", "C-99"]</p>
+            <ul>
+              <li><code>unknown_evidence_ids</code>: <code>["ev-form-fake"]</code></li>
+              <li><code>unknown_clause_ids</code>: <code>["C-99"]</code></li>
+            </ul>
+            <div class="stamp-rejected">REJECTED · citation_invalid</div>
+          </div>
+          <div class="card accent-teal">
+            <h3>✅ Verified Citations (CLM-SYN-001)</h3>
+            <p class="mono">["ev-form-incident-date", "ev-pdf-estimate-amount", "C-01", "C-05"]</p>
+            <ul>
+              <li>Every evidence ID exists in the Evidence Box</li>
+              <li>Every clause exists &amp; was retrieved for this store</li>
+              <li>Decision shape satisfied (evidence + clause)</li>
+            </ul>
+            <div class="stamp-ok">PASSED · ok = True</div>
+          </div>
+        </div>
+        </div>
+    </section>
+
+    <section class="slide" data-index="8">
+      <div class="slide-header">
+        <span class="scene-pill">Scene 9 / 11</span>
+        <span class="scene-time">03:36 – 04:06</span>
+      </div>
+      <h1 class="slide-title">Real Results &amp; Measured Metrics</h1>
+      <div class="slide-body">
+        <div class="kpi-row anim-stagger">
+          <div class="kpi"><div class="kpi-val">96/96</div><div class="kpi-lbl">Tests Passing (0.19s)</div></div>
+          <div class="kpi"><div class="kpi-val">1.00 / 0.67</div><div class="kpi-lbl">Clause Recall / Precision</div></div>
+          <div class="kpi"><div class="kpi-val">F1 = 1.00</div><div class="kpi-lbl">10 Held-Out Cases (TP=3, FP=0, TN=7, FN=0)</div></div>
+        </div>
+        <table class="mini-table">
+          <thead><tr><th>Case</th><th>Fraud Score</th><th>Band</th><th>Consistency</th><th>Enriched Clauses</th><th>Expected Route</th></tr></thead>
+          <tbody>
+            <tr><td><code>CLM-SYN-001</code></td><td>0.0000</td><td>low</td><td>consistent</td><td><code>C-01, C-05</code></td><td>automatic</td></tr>
+            <tr><td><code>CLM-SYN-002</code></td><td>0.0000</td><td>unknown</td><td>ambiguous</td><td><code>C-01, C-03</code></td><td>human_review</td></tr>
+            <tr><td><code>CLM-SYN-003</code></td><td>0.8375</td><td>high</td><td>inconsistent</td><td><code>C-01, C-04, C-05</code></td><td>fraud_review</td></tr>
+            <tr><td><code>CLM-SYN-004</code></td><td>0.4800</td><td>watch</td><td>ambiguous</td><td><code>C-02, C-03</code></td><td>automatic (excluded)</td></tr>
+          </tbody>
+        </table>
+        </div>
+    </section>
+
+    <section class="slide" data-index="9">
+      <div class="slide-header">
+        <span class="scene-pill">Scene 10 / 11</span>
+        <span class="scene-time">04:06 – 04:34</span>
+      </div>
+      <h1 class="slide-title">Honest Limits &amp; What Is Next</h1>
+      <div class="slide-body">
+        <div class="split-2">
+          <div class="card accent-amber">
+            <h3>⚠️ Honest Limits Today</h3>
+            <ul>
+              <li>Fraud weights are <strong>expert priors</strong>, not trained on historical data.</li>
+              <li><code>CLM-SYN-004</code> scores <strong>0.48</strong> — only <strong>+0.02</strong> below 0.50 (valid date-weight range: <code>[0.00, 0.35]</code>).</li>
+              <li>Held-out set is small (10 cases); <code>HO-04-x1.5</code> lands on the <code>0.20</code> watch edge.</li>
+              <li>No latency or LLM cost claims — zero LLMs wired yet.</li>
+            </ul>
+          </div>
+          <div class="card accent-blue">
+            <h3>🗺️ Next Steps (Planned)</h3>
+            <ul>
+              <li><strong>Image Clerk</strong>: extract damage cards from photos (VehiDE).</li>
+              <li><strong>Blind Judge (Arbiter)</strong>: produce <code>Decision</code> + payout math from EvidenceStore only.</li>
+              <li><strong>Orchestrator &amp; Router</strong>: wire full chain + route <code>inconsistent</code> to review.</li>
+              <li><strong>Output Letter</strong>: draft clear policyholder notification.</li>
+            </ul>
+          </div>
+        </div>
+        </div>
+    </section>
+
+    <section class="slide" data-index="10">
+      <div class="slide-header">
+        <span class="scene-pill">Scene 11 / 11</span>
+        <span class="scene-time">04:34 – 04:50</span>
+      </div>
+      <h1 class="slide-title">Closing Recap</h1>
+      <div class="slide-body">
+    <div class="recap-box anim-stagger">
+      <div class="recap-item"><span>1</span><strong>Structured Evidence:</strong> Clerks turn raw claim files into strict, numbered evidence cards.</div>
+      <div class="recap-item"><span>2</span><strong>Blind &amp; Verifiable:</strong> Fraud, consistency, clause lookup, and citation checks never see raw files and block invented citations.</div>
+      <div class="recap-item"><span>3</span><strong>Human in the Loop:</strong> Missing paperwork and high-risk contradictions go to a human reviewer — never unproven accusations.</div>
+    </div>
+    </div>
+    </section>
+  </div>
+  <div class="subtitle-bar" id="subtitleBar"></div>
+  <div class="controls">
+    <button id="btnPlay" title="Play / Pause (Space)">⏸ Pause</button>
+    <button id="btnPrev" title="Previous scene (←)">◀ Prev</button>
+    <button id="btnNext" title="Next scene (→)">Next ▶</button>
+    <div class="progress-wrap" id="progressWrap" title="Click to seek">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <span class="clock" id="clock">00:00 / 04:50</span>
+    <button id="btnSubs" title="Toggle subtitles">CC: ON</button>
+    <button id="btnVoice" title="Optional browser speech synthesis">Voice: OFF</button>
+    <button id="btnFs" title="Fullscreen (F)">⛶</button>
+  </div>
+</div>
+
+<script>
+const SCENES = [{"num": 1, "title": "The Problem: Decisions You Can Prove", "duration": 22, "start": 0, "captions": ["Every day, car insurance claims arrive as a messy folder: a form, damage photos, and a garage repair quote.", "Processing them by hand is slow \u2014 but a black-box AI that just says 'yes' or 'no' cannot be trusted by a jury or a customer.", "VeriClaim solves this by turning every claim into a traceable decision where every statement points to real evidence."]}, {"num": 2, "title": "The Courthouse Analogy", "duration": 24, "start": 22, "captions": ["Think of VeriClaim like a well-run courthouse.", "A receptionist checks that the folder is safe and readable. Specialist clerks read the papers and write numbered evidence cards.", "The judge only ever sees the numbered cards and the law book \u2014 never the original papers \u2014 and an auditor rejects any verdict with a fake citation."]}, {"num": 3, "title": "The Pipeline, Step by Step", "duration": 34, "start": 46, "captions": ["Here is what runs today: Reception validates the folder; Form and Document clerks extract facts into the Evidence Box (EvidenceStore).", "Across the red Blind Wall, blind modules run fraud scoring, consistency auditing, contract clause lookup, and citation checks.", "We stay completely honest about scope: the Image clerk, the Blind Judge, the Orchestrator router, and the Output Letter are marked Planned for the next sprint."]}, {"num": 4, "title": "Inside an Evidence Card", "duration": 26, "start": 80, "captions": ["Clerks never pass raw documents forward. They write strict, numbered cards like this real card from CLM-SYN-003.", "Its ID is ev-pdf-estimate-amount, its sentence says 'Repair estimate total amount is 1850 EUR.', and its typed value is 1850 EUR.", "Confidence is 0.90 because it came from text parsing, whereas structured JSON form cards have confidence 1.00."]}, {"num": 5, "title": "Why the Judge Is Blind \u2014 And How We Prove It", "duration": 26, "start": 106, "captions": ["If a judge could peek at raw files, it might rely on unverified details or hidden text that nobody can audit.", "So VeriClaim builds a hard boundary: only clerks, the input validator, and the static contract loader are allowed to read files.", "We prove this two ways: a code scan checks that no other module calls file-reading functions, and blindness tests run retrieval, fraud, and citation checks with disk I/O blocked."]}, {"num": 6, "title": "Combining Risk Signals with Noisy-OR", "duration": 34, "start": 132, "captions": ["Take CLM-SYN-003: the form declares 9800 EUR on 2026-11-25, while the quote says 1850 EUR dated 2026-11-18 \u2014 7 days earlier.", "Two signals fire: AMOUNT_MISMATCH (weight 0.75) and ESTIMATE_BEFORE_INCIDENT (weight 0.35).", "Noisy-OR combines them transparently: 1 minus (0.25 times 0.65) equals 0.8375 \u2014 above the 0.50 review threshold, triggering Clause C-04 for human fraud review, never 'proven fraud'."]}, {"num": 7, "title": "Missing Paperwork Is Not Fraud (CLM-SYN-002)", "duration": 24, "start": 166, "captions": ["What if a driver forgets to attach a repair quote, like in CLM-SYN-002?", "The Form clerk records 'Declared attachments: 1 image; no pdf. Missing on disk: none.' on card ev-form-attachments-declared.", "Amount and date checks are marked 'not evaluated', the fraud score stays 0.00 (unknown), consistency is ambiguous, and Clause C-03 routes the claim to a human reviewer."]}, {"num": 8, "title": "The Citation Auditor in Action", "duration": 26, "start": 190, "captions": ["Even if a future AI judge writes a persuasive explanation, the Citation Auditor checks every single reference before anything leaves the courtroom.", "If a decision invents evidence ev-form-fake or clause C-99, or claims 'covered' without citing both an evidence card and a law clause, it is rejected immediately as citation_invalid.", "Only decisions backed by real cards in the Evidence Box and retrieved clauses from the contract pass the gate."]}, {"num": 9, "title": "Real Results & Measured Metrics", "duration": 30, "start": 216, "captions": ["Every number here comes from live commands: 96 automated tests pass in 0.19s.", "Across the 4 synthetic cases, enriched clause retrieval achieves 1.00 recall and 0.67 precision.", "On 10 held-out claim variants, binary fraud-review routing reaches precision 1.00, recall 1.00, and F1 1.00 (TP=3, FP=0, TN=7, FN=0)."]}, {"num": 10, "title": "Honest Limits & What Is Next", "duration": 28, "start": 246, "captions": ["We report our limits openly: the fraud weights are expert priors, not learned from historical claims, and CLM-SYN-004 scores 0.48 \u2014 only +0.02 below the 0.50 line.", "Our sensitivity sweep shows all 4 synthetic cases stay on their expected side only for date-anomaly weights up to 0.35, and held-out case HO-04 (1.5x gap) lands on the 0.20 watch boundary.", "Next steps: build the Image clerk, the Blind Judge (Arbiter), the deterministic Orchestrator/Router, and the Output Letter generator."]}, {"num": 11, "title": "Closing Recap", "duration": 16, "start": 274, "captions": ["First: specialist clerks turn raw paperwork into strict, numbered evidence cards.", "Second: blind, deterministic rules score risk, retrieve clauses, and block any invented citation.", "Third: uncertain or high-risk claims always go to a human \u2014 making VeriClaim fast, transparent, and provable."]}];
+const TOTAL_SEC = 290;
+const slides = Array.from(document.querySelectorAll('.slide'));
+const subtitleBar = document.getElementById('subtitleBar');
+const progressFill = document.getElementById('progressFill');
+const progressWrap = document.getElementById('progressWrap');
+const clock = document.getElementById('clock');
+const btnPlay = document.getElementById('btnPlay');
+const btnPrev = document.getElementById('btnPrev');
+const btnNext = document.getElementById('btnNext');
+const btnSubs = document.getElementById('btnSubs');
+const btnVoice = document.getElementById('btnVoice');
+const btnFs = document.getElementById('btnFs');
+
+let elapsed = 0;
+let playing = true;
+let subsOn = true;
+let voiceOn = false;
+let lastSpokenKey = "";
+
+function fmt(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+}
+
+function currentSceneIndex(t) {
+  for (let i = SCENES.length - 1; i >= 0; i--) {
+    if (t >= SCENES[i].start) return i;
+  }
+  return 0;
+}
+
+function render() {
+  const idx = currentSceneIndex(elapsed);
+  const scene = SCENES[idx];
+  slides.forEach((el, i) => el.classList.toggle('active', i === idx));
+
+  const localT = Math.max(0, elapsed - scene.start);
+  const capCount = scene.captions.length;
+  const capIdx = Math.min(capCount - 1, Math.floor((localT / scene.duration) * capCount));
+  const captionText = scene.captions[capIdx];
+  subtitleBar.textContent = captionText;
+  subtitleBar.classList.toggle('hidden', !subsOn);
+
+  progressFill.style.width = Math.min(100, (elapsed / TOTAL_SEC) * 100) + '%';
+  clock.textContent = fmt(elapsed) + ' / ' + fmt(TOTAL_SEC);
+
+  const spokenKey = idx + ':' + capIdx;
+  if (voiceOn && playing && spokenKey !== lastSpokenKey && 'speechSynthesis' in window) {
+    lastSpokenKey = spokenKey;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(captionText);
+    u.lang = 'en-US';
+    window.speechSynthesis.speak(u);
+  }
+}
+
+let lastTick = performance.now();
+function loop(now) {
+  const dt = (now - lastTick) / 1000;
+  lastTick = now;
+  if (playing) {
+    elapsed += dt;
+    if (elapsed >= TOTAL_SEC) {
+      elapsed = TOTAL_SEC;
+      playing = false;
+      btnPlay.textContent = '▶ Replay';
+    }
+  }
+  render();
+  requestAnimationFrame(loop);
+}
+
+btnPlay.onclick = () => {
+  if (elapsed >= TOTAL_SEC) elapsed = 0;
+  playing = !playing;
+  btnPlay.textContent = playing ? '⏸ Pause' : '▶ Play';
+  if (!playing && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+};
+
+btnPrev.onclick = () => {
+  const idx = Math.max(0, currentSceneIndex(elapsed) - 1);
+  elapsed = SCENES[idx].start;
+  lastSpokenKey = "";
+  render();
+};
+
+btnNext.onclick = () => {
+  const idx = Math.min(SCENES.length - 1, currentSceneIndex(elapsed) + 1);
+  elapsed = SCENES[idx].start;
+  lastSpokenKey = "";
+  render();
+};
+
+progressWrap.onclick = (e) => {
+  const rect = progressWrap.getBoundingClientRect();
+  elapsed = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width)) * TOTAL_SEC;
+  lastSpokenKey = "";
+  render();
+};
+
+btnSubs.onclick = () => {
+  subsOn = !subsOn;
+  btnSubs.textContent = subsOn ? 'CC: ON' : 'CC: OFF';
+  render();
+};
+
+btnVoice.onclick = () => {
+  voiceOn = !voiceOn;
+  btnVoice.textContent = voiceOn ? 'Voice: ON' : 'Voice: OFF';
+  lastSpokenKey = "";
+  if (!voiceOn && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+};
+
+btnFs.onclick = () => {
+  const p = document.getElementById('player');
+  if (!document.fullscreenElement) p.requestFullscreen?.();
+  else document.exitFullscreen?.();
+};
+
+document.addEventListener('keydown', (e) => {
+  if (e.code === 'Space') { e.preventDefault(); btnPlay.click(); }
+  else if (e.code === 'ArrowRight') btnNext.click();
+  else if (e.code === 'ArrowLeft') btnPrev.click();
+  else if (e.key.toLowerCase() === 'f') btnFs.click();
+});
+
+render();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

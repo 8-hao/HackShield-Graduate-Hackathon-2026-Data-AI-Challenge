@@ -2,7 +2,7 @@ export UV_PROJECT_ENVIRONMENT := $(CURDIR)/.venv
 
 .DEFAULT_GOAL := help
 
-.PHONY: install test validate extract clauses check-citations fraud lint clean help
+.PHONY: install test validate extract clauses check-citations fraud explain lint clean help
 
 install:
 	uv sync
@@ -41,6 +41,9 @@ fraud:
 		uv run python -m src.pipeline_stages "$(or $(TARGET),data/sample-claim)"; \
 	fi
 
+explain:
+	uv run python docs/explainer/build.py
+
 lint:
 	@echo "no linter configured yet"
 
@@ -57,6 +60,7 @@ help:
 	@echo "  clauses         - Retrieve candidate contract clauses (default: data/sample-claim, or CLAIM_ID=CLM-SYN-001)"
 	@echo "  check-citations - Validate CITATIONS=... for a claim (optional CLAIM_ID, DECISION, ROUTE)"
 	@echo "  fraud           - Run fraud aggregator & consistency auditor (default: data/sample-claim, or CLAIM_ID=CLM-SYN-003)"
+	@echo "  explain         - Regenerate docs/explainer/ diagrams, EXPLAINER.md, EXPLAINER.pdf, narration.md, and slideshow"
 	@echo "  lint            - Run linter (placeholder)"
 	@echo "  clean           - Remove .pytest_cache and __pycache__ folders"
 	@echo "  help            - List available targets"

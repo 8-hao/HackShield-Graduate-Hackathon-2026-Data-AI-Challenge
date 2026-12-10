@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 420" width="1120" height="420" role="img" aria-label="VeriClaim Courthouse Pipeline">
+  <defs>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="420" rx="16" fill="#f8fafc"/>
+
+  <!-- Header & Legend -->
+  <text x="32" y="38" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" fill="#0f172a">VeriClaim Courthouse Pipeline</text>
+  <rect x="690" y="18" width="18" height="18" rx="4" fill="#0f766e"/>
+  <text x="716" y="32" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#334155">Built Today (96 tests)</text>
+  <rect x="910" y="18" width="18" height="18" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="2" stroke-dasharray="5 3"/>
+  <text x="936" y="32" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#92400e">Planned (Next)</text>
+
+  <!-- Zone backgrounds -->
+  <rect x="24" y="60" width="385" height="335" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="40" y="84" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">RAW PAPERWORK SIDE (File I/O Allowed)</text>
+
+  <rect x="438" y="60" width="658" height="335" rx="12" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.5"/>
+  <text x="456" y="84" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f766e">BLIND COURTROOM SIDE (EvidenceStore + Law Only — Zero Raw File I/O)</text>
+
+  <!-- Blindness Wall -->
+  <line x1="423" y1="62" x2="423" y2="394" stroke="#dc2626" stroke-width="4" stroke-dasharray="10 6"/>
+  <rect x="378" y="346" width="90" height="34" rx="6" fill="#dc2626"/>
+  <text x="423" y="368" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#ffffff">BLIND WALL</text>
+
+  <!-- 1. Reception -->
+  <rect x="40" y="155" width="150" height="94" rx="10" fill="#0f766e"/>
+  <text x="115" y="184" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#ffffff">1. Reception</text>
+  <text x="115" y="206" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#ccfbf1">Input Validator</text>
+  <text x="115" y="226" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#99f6e4">path &amp; schema safety</text>
+
+  <!-- 2. Clerks -->
+  <rect x="228" y="102" width="164" height="68" rx="10" fill="#0f766e"/>
+  <text x="310" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#ffffff">2a. Form Clerk</text>
+  <text x="310" y="150" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#ccfbf1">JSON facts + inventory</text>
+
+  <rect x="228" y="186" width="164" height="68" rx="10" fill="#0f766e"/>
+  <text x="310" y="212" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#ffffff">2b. Document Clerk</text>
+  <text x="310" y="234" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#ccfbf1">Quote regex extraction</text>
+
+  <rect x="228" y="270" width="164" height="62" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="310" y="296" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#92400e">2c. Image Clerk</text>
+  <text x="310" y="316" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#b45309">Planned (Next)</text>
+
+  <!-- Arrows Reception -> Clerks -->
+  <path d="M 190 185 L 224 138" stroke="#334155" stroke-width="2" fill="none" marker-end="url(#arrow-dark)"/>
+  <path d="M 190 205 L 224 218" stroke="#334155" stroke-width="2" fill="none" marker-end="url(#arrow-dark)"/>
+  <path d="M 190 225 L 224 298" stroke="#b45309" stroke-width="2" stroke-dasharray="4 3" fill="none" marker-end="url(#arrow-amber)"/>
+
+  <!-- 3. Evidence Box -->
+  <rect x="454" y="155" width="160" height="96" rx="10" fill="#0f172a"/>
+  <text x="534" y="184" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#ffffff">3. Evidence Box</text>
+  <text x="534" y="206" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#cbd5e1">EvidenceStore</text>
+  <text x="534" y="228" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#94a3b8">numbered cards only</text>
+
+  <!-- Arrows Clerks -> Evidence Box -->
+  <path d="M 392 136 L 450 184" stroke="#334155" stroke-width="2" fill="none" marker-end="url(#arrow-dark)"/>
+  <path d="M 392 220 L 450 205" stroke="#334155" stroke-width="2" fill="none" marker-end="url(#arrow-dark)"/>
+  <path d="M 392 300 L 450 226" stroke="#b45309" stroke-width="2" stroke-dasharray="4 3" fill="none" marker-end="url(#arrow-amber)"/>
+
+  <!-- 4. Blind Checks & Law Library -->
+  <rect x="652" y="102" width="186" height="72" rx="10" fill="#0f766e"/>
+  <text x="745" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#ffffff">4a. Fraud &amp; Consistency</text>
+  <text x="745" y="150" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#ccfbf1">Noisy-OR + period audit</text>
+
+  <rect x="652" y="198" width="186" height="72" rx="10" fill="#0f766e"/>
+  <text x="745" y="224" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#ffffff">4b. Law Library</text>
+  <text x="745" y="246" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#ccfbf1">Clauses C-01..C-05 retrieval</text>
+
+  <!-- 5. Blind Judge (Planned) -->
+  <rect x="880" y="102" width="196" height="72" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="978" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#92400e">5. Blind Judge &amp; Router</text>
+  <text x="978" y="150" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#b45309">Planned (Arbiter + Letter)</text>
+
+  <!-- 6. Citation Auditor (Built) -->
+  <rect x="880" y="198" width="196" height="72" rx="10" fill="#0f766e"/>
+  <text x="978" y="224" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#ffffff">6. Citation Auditor</text>
+  <text x="978" y="246" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#ccfbf1">Rejects fake IDs / clauses</text>
+
+  <!-- Arrows inside Blind Courtroom -->
+  <path d="M 614 185 L 648 142" stroke="#334155" stroke-width="2" fill="none" marker-end="url(#arrow-dark)"/>
+  <path d="M 614 218 L 648 232" stroke="#334155" stroke-width="2" fill="none" marker-end="url(#arrow-dark)"/>
+  <path d="M 745 174 L 745 194" stroke="#334155" stroke-width="2" fill="none" marker-end="url(#arrow-dark)"/>
+  <path d="M 838 138 L 876 138" stroke="#b45309" stroke-width="2" stroke-dasharray="4 3" fill="none" marker-end="url(#arrow-amber)"/>
+  <path d="M 838 232 L 876 154" stroke="#b45309" stroke-width="2" stroke-dasharray="4 3" fill="none" marker-end="url(#arrow-amber)"/>
+  <path d="M 978 174 L 978 194" stroke="#334155" stroke-width="2" fill="none" marker-end="url(#arrow-dark)"/>
+
+  <!-- Bottom note -->
+  <rect x="652" y="294" width="424" height="82" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="670" y="320" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Output Gate: Human Review vs. Automatic</text>
+  <text x="670" y="342" font-family="system-ui, sans-serif" font-size="12" fill="#475569">- Decision model &amp; citation validator are built and tested today.</text>
+  <text x="670" y="362" font-family="system-ui, sans-serif" font-size="12" fill="#475569">- Full Arbiter, Orchestrator, and Letter Writer are next steps.</text>
+</svg>
