@@ -1,0 +1,1859 @@
+{
+  "labels_file": "evaluation/test_labels.json",
+  "labels_sha256": "9615a25137af275cddc2da8e9174eca538311464d3428bfddc97c2d65efadba7",
+  "seed": 20261210,
+  "corrections": [],
+  "headline_set_t": {
+    "split_name": "Set T (Test)",
+    "is_headline": true,
+    "note": "Pre-committed test cases (labels committed before harness execution; partly independent because authored by the same team).",
+    "total_cases": 68,
+    "clear_cases": 53,
+    "borderline_cases": 15,
+    "counts_by_family": {
+      "borderline_threshold_edges": 6,
+      "date_order_variants": 8,
+      "intact_image_vs_collision": 4,
+      "mechanical_failure_variants": 6,
+      "missing_or_corrupt_estimate": 6,
+      "missing_or_corrupt_image": 5,
+      "multi_attachment_variants": 4,
+      "normal_collision_amount_sweep": 10,
+      "policy_period_variants": 4,
+      "under_declaration_and_deductible": 3,
+      "unreadable_or_malformed_claims": 4,
+      "zone_mismatch_en_fr": 8
+    },
+    "clear_decision_accuracy": {
+      "k": 51,
+      "n": 53,
+      "rate": 0.962264,
+      "ci_low": 0.872457,
+      "ci_high": 0.98959
+    },
+    "clear_routing_accuracy": {
+      "k": 51,
+      "n": 53,
+      "rate": 0.962264,
+      "ci_low": 0.872457,
+      "ci_high": 0.98959
+    },
+    "clear_human_review_rate": {
+      "k": 34,
+      "n": 53,
+      "rate": 0.641509,
+      "ci_low": 0.506911,
+      "ci_high": 0.75698
+    },
+    "clear_route_confusion_matrix": {
+      "automatic": {
+        "automatic": 19,
+        "human_review": 1,
+        "fraud_review": 0,
+        "rejected": 0
+      },
+      "human_review": {
+        "automatic": 0,
+        "human_review": 22,
+        "fraud_review": 0,
+        "rejected": 1
+      },
+      "fraud_review": {
+        "automatic": 0,
+        "human_review": 0,
+        "fraud_review": 6,
+        "rejected": 0
+      },
+      "rejected": {
+        "automatic": 0,
+        "human_review": 0,
+        "fraud_review": 0,
+        "rejected": 4
+      }
+    },
+    "borderline_route_acceptable": {
+      "k": 15,
+      "n": 15,
+      "rate": 1.0,
+      "ci_low": 0.796117,
+      "ci_high": 1.0
+    },
+    "borderline_decision_acceptable": {
+      "k": 15,
+      "n": 15,
+      "rate": 1.0,
+      "ci_low": 0.796117,
+      "ci_high": 1.0
+    },
+    "borderline_outcomes": [
+      {
+        "case_id": "T-004",
+        "family": "normal_collision_amount_sweep",
+        "acceptable_routes": [
+          "automatic",
+          "human_review"
+        ],
+        "predicted_route": "automatic",
+        "route_in_acceptable_set": true,
+        "acceptable_decisions": [
+          "covered",
+          "undetermined"
+        ],
+        "predicted_decision": "covered",
+        "decision_in_acceptable_set": true,
+        "fired_rule": "R5",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "rationale": "Moderate (+14.9%) amount difference; contract does not define a numeric cutoff for review (Clause C-04)."
+      },
+      {
+        "case_id": "T-005",
+        "family": "normal_collision_amount_sweep",
+        "acceptable_routes": [
+          "automatic",
+          "human_review"
+        ],
+        "predicted_route": "automatic",
+        "route_in_acceptable_set": true,
+        "acceptable_decisions": [
+          "covered",
+          "undetermined"
+        ],
+        "predicted_decision": "covered",
+        "decision_in_acceptable_set": true,
+        "fired_rule": "R5",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "rationale": "Moderate (+22.2%) amount difference; contract leaves gray-zone variance open to automatic or human review."
+      },
+      {
+        "case_id": "T-006",
+        "family": "normal_collision_amount_sweep",
+        "acceptable_routes": [
+          "automatic",
+          "human_review"
+        ],
+        "predicted_route": "human_review",
+        "route_in_acceptable_set": true,
+        "acceptable_decisions": [
+          "covered",
+          "undetermined"
+        ],
+        "predicted_decision": "undetermined",
+        "decision_in_acceptable_set": true,
+        "fired_rule": "R6",
+        "fraud_score": 0.2,
+        "fraud_signals": [
+          "AMOUNT_MISMATCH"
+        ],
+        "rationale": "Noticeable (+25%) amount gap without other anomalies; contract does not specify a numeric cutoff."
+      },
+      {
+        "case_id": "T-007",
+        "family": "normal_collision_amount_sweep",
+        "acceptable_routes": [
+          "human_review",
+          "fraud_review"
+        ],
+        "predicted_route": "human_review",
+        "route_in_acceptable_set": true,
+        "acceptable_decisions": [
+          "undetermined"
+        ],
+        "predicted_decision": "undetermined",
+        "decision_in_acceptable_set": true,
+        "fired_rule": "R6",
+        "fraud_score": 0.2,
+        "fraud_signals": [
+          "AMOUNT_MISMATCH"
+        ],
+        "rationale": "Substantial (+50%) amount gap without date anomaly; contract Clause C-04 allows human or fraud review."
+      },
+      {
+        "case_id": "T-008",
+        "family": "normal_collision_amount_sweep",
+        "acceptable_routes": [
+          "human_review",
+          "fraud_review"
+        ],
+        "predicted_route": "human_review",
+        "route_in_acceptable_set": true,
+        "acceptable_decisions": [
+          "undetermined"
+        ],
+        "predicted_decision": "undetermined",
+        "decision_in_acceptable_set": true,
+        "fired_rule": "R6",
+        "fraud_score": 0.2,
+        "fraud_signals": [
+          "AMOUNT_MISMATCH"
+        ],
+        "rationale": "Large (~2x) amount gap alone; contract does not define the exact boundary between human and fraud review."
+      },
+      {
+        "case_id": "T-014",
+        "family": "date_order_variants",
+        "acceptable_routes": [
+          "human_review",
+          "fraud_review"
+        ],
+        "predicted_route": "human_review",
+        "route_in_acceptable_set": true,
+        "acceptable_decisions": [
+          "undetermined"
+        ],
+        "predicted_decision": "undetermined",
+        "decision_in_acceptable_set": true,
+        "fired_rule": "R6",
+        "fraud_score": 0.35,
+        "fraud_signals": [
+          "ESTIMATE_BEFORE_INCIDENT"
+        ],
+        "rationale": "Estimate predates incident by 2 days with matching amounts; single date anomaly may warrant human or fraud review."
+      },
+      {
+        "case_id": "T-015",
+        "family": "date_order_variants",
+        "acceptable_routes": [
+          "human_review",
+          "fraud_review"
+        ],
+        "predicted_route": "human_review",
+        "route_in_acceptable_set": true,
+        "acceptable_decisions": [
+          "undetermined"
+        ],
+        "predicted_decision": "undetermined",
+        "decision_in_acceptable_set": true,
+        "fired_rule": "R6",
+        "fraud_score": 0.35,
+        "fraud_signals": [
+          "ESTIMATE_BEFORE_INCIDENT"
+        ],
+        "rationale": "Estimate predates incident by 10 days with matching amounts; lone chronological contradiction warrants review."
+      },
+      {
+        "case_id": "T-016",
+        "family": "date_order_variants",
+        "acceptable_routes": [
+          "human_review",
+          "fraud_review"
+        ],
+        "predicted_route": "human_review",
+        "route_in_acceptable_set": true,
+        "acceptable_decisions": [
+          "undetermined"
+        ],
+        "predicted_decision": "undetermined",
+        "decision_in_acceptable_set": true,
+        "fired_rule": "R6",
+        "fraud_score": 0.48,
+        "fraud_signals": [
+          "AMOUNT_MISMATCH",
+          "ESTIMATE_BEFORE_INCIDENT"
+        ],
+        "rationale": "Estimate predates incident alongside a moderate (+50%) amount gap; Clause C-04 allows human or fraud review."
+      },
+      {
+        "case_id": "T-037",
+        "family": "intact_image_vs_collision",
+        "acceptable_routes": [
+          "automatic",
+          "human_review"
+        ],
+        "predicted_route": "automatic",
+        "route_in_acceptable_set": true,
+        "acceptable_decisions": [
+          "covered",
+          "undetermined"
+        ],
+        "predicted_decision": "covered",
+        "decision_in_acceptable_set": true,
+        "fired_rule": "R5",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "rationale": "Image contains neither damage marker nor intact statement; contract does not resolve inconclusive photos."
+      },
+      {
+        "case_id": "T-050",
+        "family": "mechanical_failure_variants",
+        "acceptable_routes": [
+          "automatic",
+          "human_review",
+          "fraud_review"
+        ],
+        "predicted_route": "automatic",
+        "route_in_acceptable_set": true,
+        "acceptable_decisions": [
+          "not_covered",
+          "undetermined"
+        ],
+        "predicted_decision": "not_covered",
+        "decision_in_acceptable_set": true,
+        "fired_rule": "R3",
+        "fraud_score": 0.48,
+        "fraud_signals": [
+          "AMOUNT_MISMATCH",
+          "ESTIMATE_BEFORE_INCIDENT"
+        ],
+        "rationale": "Mechanical failure accompanied by moderate amount gap and predated estimate; priority between exclusion and investigation is ambiguous."
+      },
+      {
+        "case_id": "T-060",
+        "family": "borderline_threshold_edges",
+        "acceptable_routes": [
+          "automatic",
+          "human_review"
+        ],
+        "predicted_route": "automatic",
+        "route_in_acceptable_set": true,
+        "acceptable_decisions": [
+          "covered",
+          "undetermined"
+        ],
+        "predicted_decision": "covered",
+        "decision_in_acceptable_set": true,
+        "fired_rule": "R5",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "rationale": "Declared amount (+24%) is moderately above estimate; contract provides no numeric review boundary."
+      },
+      {
+        "case_id": "T-061",
+        "family": "borderline_threshold_edges",
+        "acceptable_routes": [
+          "human_review",
+          "fraud_review"
+        ],
+        "predicted_route": "fraud_review",
+        "route_in_acceptable_set": true,
+        "acceptable_decisions": [
+          "undetermined"
+        ],
+        "predicted_decision": "undetermined",
+        "decision_in_acceptable_set": true,
+        "fired_rule": "R1",
+        "fraud_score": 0.55,
+        "fraud_signals": [
+          "AMOUNT_MISMATCH"
+        ],
+        "rationale": "Declared amount is exactly double the estimate without date anomaly; contract allows human or fraud review."
+      },
+      {
+        "case_id": "T-062",
+        "family": "borderline_threshold_edges",
+        "acceptable_routes": [
+          "automatic",
+          "human_review"
+        ],
+        "predicted_route": "human_review",
+        "route_in_acceptable_set": true,
+        "acceptable_decisions": [
+          "covered",
+          "undetermined"
+        ],
+        "predicted_decision": "undetermined",
+        "decision_in_acceptable_set": true,
+        "fired_rule": "R6",
+        "fraud_score": 0.2,
+        "fraud_signals": [
+          "DECLARATION_DELAY"
+        ],
+        "rationale": "Claim declared 35 days after incident with consistent amounts and images; late filing alone is borderline."
+      },
+      {
+        "case_id": "T-063",
+        "family": "borderline_threshold_edges",
+        "acceptable_routes": [
+          "human_review",
+          "fraud_review"
+        ],
+        "predicted_route": "human_review",
+        "route_in_acceptable_set": true,
+        "acceptable_decisions": [
+          "undetermined"
+        ],
+        "predicted_decision": "undetermined",
+        "decision_in_acceptable_set": true,
+        "fired_rule": "R6",
+        "fraud_score": 0.48,
+        "fraud_signals": [
+          "ESTIMATE_BEFORE_INCIDENT",
+          "DECLARATION_DELAY"
+        ],
+        "rationale": "Late declaration (35 days) combined with an estimate predating the incident; Clause C-04 allows human or fraud review."
+      },
+      {
+        "case_id": "T-065",
+        "family": "borderline_threshold_edges",
+        "acceptable_routes": [
+          "automatic",
+          "human_review"
+        ],
+        "predicted_route": "automatic",
+        "route_in_acceptable_set": true,
+        "acceptable_decisions": [
+          "covered",
+          "undetermined"
+        ],
+        "predicted_decision": "covered",
+        "decision_in_acceptable_set": true,
+        "fired_rule": "R5",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "rationale": "French phrase 'Portiere avant gauche' mentions both front and left door against a front bumper photo; overlap is ambiguous."
+      }
+    ],
+    "fraud_clear_metrics": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "confusion_matrix": {
+        "tp": 6,
+        "fp": 0,
+        "tn": 47,
+        "fn": 0
+      },
+      "score_distribution": {
+        "count": 48,
+        "min_score": 0.0,
+        "max_score": 0.75,
+        "mean_score": 0.083646,
+        "median_score": 0.0,
+        "above_review_threshold": 6,
+        "in_watch_band": 0,
+        "below_watch_threshold": 42
+      }
+    },
+    "fraud_precision_ci": {
+      "k": 6,
+      "n": 6,
+      "rate": 1.0,
+      "ci_low": 0.609666,
+      "ci_high": 1.0
+    },
+    "fraud_recall_ci": {
+      "k": 6,
+      "n": 6,
+      "rate": 1.0,
+      "ci_low": 0.609666,
+      "ci_high": 1.0
+    },
+    "fraud_score_by_expected_class": {
+      "positive": {
+        "count": 6,
+        "min": 0.55,
+        "median": 0.7075,
+        "mean": 0.6692,
+        "max": 0.75
+      },
+      "negative": {
+        "count": 42,
+        "min": 0.0,
+        "median": 0.0,
+        "mean": 0.0,
+        "max": 0.0
+      },
+      "ambiguous": {
+        "count": 15,
+        "min": 0.0,
+        "median": 0.2,
+        "mean": 0.2327,
+        "max": 0.55
+      }
+    },
+    "fraud_false_positives": [],
+    "fraud_false_negatives": [],
+    "fraud_ambiguous_count": 15,
+    "extraction_by_specialist": [
+      {
+        "specialist": "form_agent",
+        "overall": {
+          "k": 189,
+          "n": 192,
+          "rate": 0.984375,
+          "ci_low": 0.955076,
+          "ci_high": 0.994672
+        },
+        "fields": {
+          "declared_amount_eur": {
+            "k": 63,
+            "n": 64,
+            "rate": 0.984375,
+            "ci_low": 0.916659,
+            "ci_high": 0.997236
+          },
+          "incident_date": {
+            "k": 63,
+            "n": 64,
+            "rate": 0.984375,
+            "ci_low": 0.916659,
+            "ci_high": 0.997236
+          },
+          "incident_type": {
+            "k": 63,
+            "n": 64,
+            "rate": 0.984375,
+            "ci_low": 0.916659,
+            "ci_high": 0.997236
+          }
+        }
+      },
+      {
+        "specialist": "document_agent",
+        "overall": {
+          "k": 116,
+          "n": 116,
+          "rate": 1.0,
+          "ci_low": 0.967945,
+          "ci_high": 1.0
+        },
+        "fields": {
+          "estimate_amount_eur": {
+            "k": 57,
+            "n": 57,
+            "rate": 1.0,
+            "ci_low": 0.936861,
+            "ci_high": 1.0
+          },
+          "estimate_date": {
+            "k": 59,
+            "n": 59,
+            "rate": 1.0,
+            "ci_low": 0.938871,
+            "ci_high": 1.0
+          }
+        }
+      },
+      {
+        "specialist": "image_agent",
+        "overall": {
+          "k": 108,
+          "n": 110,
+          "rate": 0.981818,
+          "ci_low": 0.93612,
+          "ci_high": 0.995
+        },
+        "fields": {
+          "image_zones": {
+            "k": 54,
+            "n": 55,
+            "rate": 0.981818,
+            "ci_low": 0.903942,
+            "ci_high": 0.996783
+          },
+          "image_damage_states": {
+            "k": 54,
+            "n": 55,
+            "rate": 0.981818,
+            "ci_low": 0.903942,
+            "ci_high": 0.996783
+          }
+        }
+      }
+    ],
+    "traceability": {
+      "decisions_evaluated": 63,
+      "cited_evidence_exist": {
+        "k": 183,
+        "n": 183,
+        "rate": 1.0,
+        "ci_low": 0.97944,
+        "ci_high": 1.0
+      },
+      "cited_clauses_exist": {
+        "k": 86,
+        "n": 86,
+        "rate": 1.0,
+        "ci_low": 0.957242,
+        "ci_high": 1.0
+      },
+      "cited_clauses_retrieved": {
+        "k": 86,
+        "n": 86,
+        "rate": 1.0,
+        "ci_low": 0.957242,
+        "ci_high": 1.0
+      },
+      "non_accusatory_explanations": {
+        "k": 63,
+        "n": 63,
+        "rate": 1.0,
+        "ci_low": 0.942529,
+        "ci_high": 1.0
+      },
+      "decisions_without_valid_citation": {
+        "k": 0,
+        "n": 63,
+        "rate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.057471
+      },
+      "rejected_decisions_count": 0,
+      "schema_errors_count": 0,
+      "regenerated_outputs_count": 0,
+      "blindness_proofs": [
+        "tests/test_arbiter.py::test_static_ast_arbiter_is_strictly_blind",
+        "tests/test_arbiter.py::test_runtime_blindness_arbitrate_validated_with_disk_blocked",
+        "tests/test_extraction.py::test_no_raw_file_io_outside_agents_and_input_validation",
+        "tests/test_orchestrator.py::test_orchestrator_preserves_arbiter_blindness_arguments"
+      ]
+    },
+    "robustness": {
+      "safe_usable_state": {
+        "k": 68,
+        "n": 68,
+        "rate": 1.0,
+        "ci_low": 0.946529,
+        "ci_high": 1.0
+      },
+      "uncaught_exceptions": 0,
+      "specialist_degradation_rates": {
+        "specialist:document_agent": {
+          "k": 4,
+          "n": 63,
+          "rate": 0.063492,
+          "ci_low": 0.024966,
+          "ci_high": 0.152192
+        },
+        "specialist:form_agent": {
+          "k": 0,
+          "n": 63,
+          "rate": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.057471
+        },
+        "specialist:image_agent": {
+          "k": 4,
+          "n": 63,
+          "rate": 0.063492,
+          "ci_low": 0.024966,
+          "ci_high": 0.152192
+        }
+      }
+    },
+    "rule_coverage": {
+      "arbiter_rules": {
+        "R1": 7,
+        "R2": 2,
+        "R3": 4,
+        "R4": 19,
+        "R5": 21,
+        "R6": 9,
+        "R7": 0
+      },
+      "untested_arbiter_rules": [
+        "R7"
+      ],
+      "fraud_signals": {
+        "AMOUNT_MISMATCH": 11,
+        "ESTIMATE_BEFORE_INCIDENT": 7,
+        "DECLARATION_DATE_ORDER": 1,
+        "DECLARATION_DELAY": 2
+      },
+      "untested_fraud_signals": [],
+      "cross_modal_rules": {
+        "X1_INTACT_VS_COLLISION": 3,
+        "X2_ZONE_MISMATCH": 6
+      },
+      "untested_cross_modal_rules": []
+    },
+    "stage_error_counts": {
+      "validate": 1,
+      "extract": 0,
+      "fraud_signals": 0,
+      "consistency": 1,
+      "retrieve_clauses": 0,
+      "arbiter_rule": 0,
+      "citation_gate": 0,
+      "label-ambiguity": 0
+    },
+    "system_error_count": 2,
+    "label_ambiguity_count": 0,
+    "mismatches": [
+      {
+        "case_id": "T-025",
+        "family": "missing_or_corrupt_estimate",
+        "borderline": false,
+        "expected_decision": "undetermined",
+        "predicted_decision": "rejected",
+        "expected_route": "human_review",
+        "predicted_route": "rejected",
+        "fired_rule": null,
+        "first_diverging_stage": "validate",
+        "detail": "Validator produced status=rejected (error_state=invalid_input) while expected route was human_review."
+      },
+      {
+        "case_id": "T-045",
+        "family": "zone_mismatch_en_fr",
+        "borderline": false,
+        "expected_decision": "covered",
+        "predicted_decision": "undetermined",
+        "expected_route": "automatic",
+        "predicted_route": "human_review",
+        "fired_rule": "R4",
+        "first_diverging_stage": "consistency",
+        "detail": "Expected covered/automatic but consistency status was 'ambiguous' (issues: X2_ZONE_MISMATCH: Damaged image shows zone 'front_bumper' while incident description mentions 'left_side'; human review required [ev-img-1-zone, ev-form-incident-description])."
+      }
+    ]
+  },
+  "supplement_set_d": {
+    "split_name": "Set D (Development)",
+    "is_headline": false,
+    "note": "Development cases visible during rule/threshold design \u2014 sanity check only, NOT independent.",
+    "total_cases": 41,
+    "clear_cases": 41,
+    "borderline_cases": 0,
+    "counts_by_family": {
+      "dev_base_claims": 5,
+      "dev_cross_modal_perturbations": 13,
+      "dev_degraded_scenarios": 13,
+      "dev_fraud_arbiter_variants": 10
+    },
+    "clear_decision_accuracy": {
+      "k": 41,
+      "n": 41,
+      "rate": 1.0,
+      "ci_low": 0.914332,
+      "ci_high": 1.0
+    },
+    "clear_routing_accuracy": {
+      "k": 41,
+      "n": 41,
+      "rate": 1.0,
+      "ci_low": 0.914332,
+      "ci_high": 1.0
+    },
+    "clear_human_review_rate": {
+      "k": 28,
+      "n": 41,
+      "rate": 0.682927,
+      "ci_low": 0.530158,
+      "ci_high": 0.804354
+    },
+    "clear_route_confusion_matrix": {
+      "automatic": {
+        "automatic": 13,
+        "human_review": 0,
+        "fraud_review": 0,
+        "rejected": 0
+      },
+      "human_review": {
+        "automatic": 0,
+        "human_review": 17,
+        "fraud_review": 0,
+        "rejected": 0
+      },
+      "fraud_review": {
+        "automatic": 0,
+        "human_review": 0,
+        "fraud_review": 6,
+        "rejected": 0
+      },
+      "rejected": {
+        "automatic": 0,
+        "human_review": 0,
+        "fraud_review": 0,
+        "rejected": 5
+      }
+    },
+    "borderline_route_acceptable": {
+      "k": 0,
+      "n": 0,
+      "rate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    },
+    "borderline_decision_acceptable": {
+      "k": 0,
+      "n": 0,
+      "rate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    },
+    "borderline_outcomes": [],
+    "fraud_clear_metrics": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "confusion_matrix": {
+        "tp": 6,
+        "fp": 0,
+        "tn": 35,
+        "fn": 0
+      },
+      "score_distribution": {
+        "count": 36,
+        "min_score": 0.0,
+        "max_score": 0.8375,
+        "mean_score": 0.151736,
+        "median_score": 0.0,
+        "above_review_threshold": 6,
+        "in_watch_band": 3,
+        "below_watch_threshold": 27
+      }
+    },
+    "fraud_precision_ci": {
+      "k": 6,
+      "n": 6,
+      "rate": 1.0,
+      "ci_low": 0.609666,
+      "ci_high": 1.0
+    },
+    "fraud_recall_ci": {
+      "k": 6,
+      "n": 6,
+      "rate": 1.0,
+      "ci_low": 0.609666,
+      "ci_high": 1.0
+    },
+    "fraud_score_by_expected_class": {
+      "positive": {
+        "count": 6,
+        "min": 0.55,
+        "median": 0.75,
+        "mean": 0.7388,
+        "max": 0.8375
+      },
+      "negative": {
+        "count": 30,
+        "min": 0.0,
+        "median": 0.0,
+        "mean": 0.0343,
+        "max": 0.48
+      },
+      "ambiguous": {
+        "count": 0,
+        "min": null,
+        "median": null,
+        "mean": null,
+        "max": null
+      }
+    },
+    "fraud_false_positives": [],
+    "fraud_false_negatives": [],
+    "fraud_ambiguous_count": 0,
+    "extraction_by_specialist": [
+      {
+        "specialist": "form_agent",
+        "overall": {
+          "k": 0,
+          "n": 0,
+          "rate": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "fields": {
+          "declared_amount_eur": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "incident_date": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "incident_type": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        }
+      },
+      {
+        "specialist": "document_agent",
+        "overall": {
+          "k": 0,
+          "n": 0,
+          "rate": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "fields": {
+          "estimate_amount_eur": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "estimate_date": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        }
+      },
+      {
+        "specialist": "image_agent",
+        "overall": {
+          "k": 0,
+          "n": 0,
+          "rate": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "fields": {
+          "image_zones": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "image_damage_states": {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        }
+      }
+    ],
+    "traceability": {
+      "decisions_evaluated": 36,
+      "cited_evidence_exist": {
+        "k": 103,
+        "n": 103,
+        "rate": 1.0,
+        "ci_low": 0.964045,
+        "ci_high": 1.0
+      },
+      "cited_clauses_exist": {
+        "k": 51,
+        "n": 51,
+        "rate": 1.0,
+        "ci_low": 0.929953,
+        "ci_high": 1.0
+      },
+      "cited_clauses_retrieved": {
+        "k": 51,
+        "n": 51,
+        "rate": 1.0,
+        "ci_low": 0.929953,
+        "ci_high": 1.0
+      },
+      "non_accusatory_explanations": {
+        "k": 36,
+        "n": 36,
+        "rate": 1.0,
+        "ci_low": 0.903581,
+        "ci_high": 1.0
+      },
+      "decisions_without_valid_citation": {
+        "k": 0,
+        "n": 36,
+        "rate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.096419
+      },
+      "rejected_decisions_count": 0,
+      "schema_errors_count": 0,
+      "regenerated_outputs_count": 0,
+      "blindness_proofs": [
+        "tests/test_arbiter.py::test_static_ast_arbiter_is_strictly_blind",
+        "tests/test_arbiter.py::test_runtime_blindness_arbitrate_validated_with_disk_blocked",
+        "tests/test_extraction.py::test_no_raw_file_io_outside_agents_and_input_validation",
+        "tests/test_orchestrator.py::test_orchestrator_preserves_arbiter_blindness_arguments"
+      ]
+    },
+    "robustness": {
+      "safe_usable_state": {
+        "k": 41,
+        "n": 41,
+        "rate": 1.0,
+        "ci_low": 0.914332,
+        "ci_high": 1.0
+      },
+      "uncaught_exceptions": 0,
+      "specialist_degradation_rates": {
+        "specialist:crashing_stub": {
+          "k": 1,
+          "n": 1,
+          "rate": 1.0,
+          "ci_low": 0.206549,
+          "ci_high": 1.0
+        },
+        "specialist:document_agent": {
+          "k": 2,
+          "n": 37,
+          "rate": 0.054054,
+          "ci_low": 0.014951,
+          "ci_high": 0.177047
+        },
+        "specialist:dup_stub": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.793451
+        },
+        "specialist:form_agent": {
+          "k": 0,
+          "n": 37,
+          "rate": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.094058
+        },
+        "specialist:image_agent": {
+          "k": 1,
+          "n": 37,
+          "rate": 0.027027,
+          "ci_low": 0.004787,
+          "ci_high": 0.138241
+        },
+        "specialist:invalid_ev_stub": {
+          "k": 1,
+          "n": 1,
+          "rate": 1.0,
+          "ci_low": 0.206549,
+          "ci_high": 1.0
+        }
+      }
+    },
+    "rule_coverage": {
+      "arbiter_rules": {
+        "R1": 6,
+        "R2": 2,
+        "R3": 2,
+        "R4": 12,
+        "R5": 11,
+        "R6": 3,
+        "R7": 0
+      },
+      "untested_arbiter_rules": [
+        "R7"
+      ],
+      "fraud_signals": {
+        "AMOUNT_MISMATCH": 8,
+        "ESTIMATE_BEFORE_INCIDENT": 5,
+        "DECLARATION_DATE_ORDER": 0,
+        "DECLARATION_DELAY": 0
+      },
+      "untested_fraud_signals": [
+        "DECLARATION_DATE_ORDER",
+        "DECLARATION_DELAY"
+      ],
+      "cross_modal_rules": {
+        "X1_INTACT_VS_COLLISION": 2,
+        "X2_ZONE_MISMATCH": 6
+      },
+      "untested_cross_modal_rules": []
+    },
+    "stage_error_counts": {
+      "validate": 0,
+      "extract": 0,
+      "fraud_signals": 0,
+      "consistency": 0,
+      "retrieve_clauses": 0,
+      "arbiter_rule": 0,
+      "citation_gate": 0,
+      "label-ambiguity": 0
+    },
+    "system_error_count": 0,
+    "label_ambiguity_count": 0,
+    "mismatches": []
+  },
+  "supplement_combined": {
+    "split_name": "Combined D + T",
+    "is_headline": false,
+    "note": "Combined development + test supplement \u2014 contains Set D, NOT independent.",
+    "total_cases": 109,
+    "clear_cases": 94,
+    "borderline_cases": 15,
+    "counts_by_family": {
+      "borderline_threshold_edges": 6,
+      "date_order_variants": 8,
+      "dev_base_claims": 5,
+      "dev_cross_modal_perturbations": 13,
+      "dev_degraded_scenarios": 13,
+      "dev_fraud_arbiter_variants": 10,
+      "intact_image_vs_collision": 4,
+      "mechanical_failure_variants": 6,
+      "missing_or_corrupt_estimate": 6,
+      "missing_or_corrupt_image": 5,
+      "multi_attachment_variants": 4,
+      "normal_collision_amount_sweep": 10,
+      "policy_period_variants": 4,
+      "under_declaration_and_deductible": 3,
+      "unreadable_or_malformed_claims": 4,
+      "zone_mismatch_en_fr": 8
+    },
+    "clear_decision_accuracy": {
+      "k": 92,
+      "n": 94,
+      "rate": 0.978723,
+      "ci_low": 0.92571,
+      "ci_high": 0.994146
+    },
+    "clear_routing_accuracy": {
+      "k": 92,
+      "n": 94,
+      "rate": 0.978723,
+      "ci_low": 0.92571,
+      "ci_high": 0.994146
+    },
+    "clear_human_review_rate": {
+      "k": 62,
+      "n": 94,
+      "rate": 0.659574,
+      "ci_low": 0.559208,
+      "ci_high": 0.74741
+    },
+    "clear_route_confusion_matrix": {
+      "automatic": {
+        "automatic": 32,
+        "human_review": 1,
+        "fraud_review": 0,
+        "rejected": 0
+      },
+      "human_review": {
+        "automatic": 0,
+        "human_review": 39,
+        "fraud_review": 0,
+        "rejected": 1
+      },
+      "fraud_review": {
+        "automatic": 0,
+        "human_review": 0,
+        "fraud_review": 12,
+        "rejected": 0
+      },
+      "rejected": {
+        "automatic": 0,
+        "human_review": 0,
+        "fraud_review": 0,
+        "rejected": 9
+      }
+    },
+    "borderline_route_acceptable": {
+      "k": 15,
+      "n": 15,
+      "rate": 1.0,
+      "ci_low": 0.796117,
+      "ci_high": 1.0
+    },
+    "borderline_decision_acceptable": {
+      "k": 15,
+      "n": 15,
+      "rate": 1.0,
+      "ci_low": 0.796117,
+      "ci_high": 1.0
+    },
+    "borderline_outcomes": [
+      {
+        "case_id": "T-004",
+        "family": "normal_collision_amount_sweep",
+        "acceptable_routes": [
+          "automatic",
+          "human_review"
+        ],
+        "predicted_route": "automatic",
+        "route_in_acceptable_set": true,
+        "acceptable_decisions": [
+          "covered",
+          "undetermined"
+        ],
+        "predicted_decision": "covered",
+        "decision_in_acceptable_set": true,
+        "fired_rule": "R5",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "rationale": "Moderate (+14.9%) amount difference; contract does not define a numeric cutoff for review (Clause C-04)."
+      },
+      {
+        "case_id": "T-005",
+        "family": "normal_collision_amount_sweep",
+        "acceptable_routes": [
+          "automatic",
+          "human_review"
+        ],
+        "predicted_route": "automatic",
+        "route_in_acceptable_set": true,
+        "acceptable_decisions": [
+          "covered",
+          "undetermined"
+        ],
+        "predicted_decision": "covered",
+        "decision_in_acceptable_set": true,
+        "fired_rule": "R5",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "rationale": "Moderate (+22.2%) amount difference; contract leaves gray-zone variance open to automatic or human review."
+      },
+      {
+        "case_id": "T-006",
+        "family": "normal_collision_amount_sweep",
+        "acceptable_routes": [
+          "automatic",
+          "human_review"
+        ],
+        "predicted_route": "human_review",
+        "route_in_acceptable_set": true,
+        "acceptable_decisions": [
+          "covered",
+          "undetermined"
+        ],
+        "predicted_decision": "undetermined",
+        "decision_in_acceptable_set": true,
+        "fired_rule": "R6",
+        "fraud_score": 0.2,
+        "fraud_signals": [
+          "AMOUNT_MISMATCH"
+        ],
+        "rationale": "Noticeable (+25%) amount gap without other anomalies; contract does not specify a numeric cutoff."
+      },
+      {
+        "case_id": "T-007",
+        "family": "normal_collision_amount_sweep",
+        "acceptable_routes": [
+          "human_review",
+          "fraud_review"
+        ],
+        "predicted_route": "human_review",
+        "route_in_acceptable_set": true,
+        "acceptable_decisions": [
+          "undetermined"
+        ],
+        "predicted_decision": "undetermined",
+        "decision_in_acceptable_set": true,
+        "fired_rule": "R6",
+        "fraud_score": 0.2,
+        "fraud_signals": [
+          "AMOUNT_MISMATCH"
+        ],
+        "rationale": "Substantial (+50%) amount gap without date anomaly; contract Clause C-04 allows human or fraud review."
+      },
+      {
+        "case_id": "T-008",
+        "family": "normal_collision_amount_sweep",
+        "acceptable_routes": [
+          "human_review",
+          "fraud_review"
+        ],
+        "predicted_route": "human_review",
+        "route_in_acceptable_set": true,
+        "acceptable_decisions": [
+          "undetermined"
+        ],
+        "predicted_decision": "undetermined",
+        "decision_in_acceptable_set": true,
+        "fired_rule": "R6",
+        "fraud_score": 0.2,
+        "fraud_signals": [
+          "AMOUNT_MISMATCH"
+        ],
+        "rationale": "Large (~2x) amount gap alone; contract does not define the exact boundary between human and fraud review."
+      },
+      {
+        "case_id": "T-014",
+        "family": "date_order_variants",
+        "acceptable_routes": [
+          "human_review",
+          "fraud_review"
+        ],
+        "predicted_route": "human_review",
+        "route_in_acceptable_set": true,
+        "acceptable_decisions": [
+          "undetermined"
+        ],
+        "predicted_decision": "undetermined",
+        "decision_in_acceptable_set": true,
+        "fired_rule": "R6",
+        "fraud_score": 0.35,
+        "fraud_signals": [
+          "ESTIMATE_BEFORE_INCIDENT"
+        ],
+        "rationale": "Estimate predates incident by 2 days with matching amounts; single date anomaly may warrant human or fraud review."
+      },
+      {
+        "case_id": "T-015",
+        "family": "date_order_variants",
+        "acceptable_routes": [
+          "human_review",
+          "fraud_review"
+        ],
+        "predicted_route": "human_review",
+        "route_in_acceptable_set": true,
+        "acceptable_decisions": [
+          "undetermined"
+        ],
+        "predicted_decision": "undetermined",
+        "decision_in_acceptable_set": true,
+        "fired_rule": "R6",
+        "fraud_score": 0.35,
+        "fraud_signals": [
+          "ESTIMATE_BEFORE_INCIDENT"
+        ],
+        "rationale": "Estimate predates incident by 10 days with matching amounts; lone chronological contradiction warrants review."
+      },
+      {
+        "case_id": "T-016",
+        "family": "date_order_variants",
+        "acceptable_routes": [
+          "human_review",
+          "fraud_review"
+        ],
+        "predicted_route": "human_review",
+        "route_in_acceptable_set": true,
+        "acceptable_decisions": [
+          "undetermined"
+        ],
+        "predicted_decision": "undetermined",
+        "decision_in_acceptable_set": true,
+        "fired_rule": "R6",
+        "fraud_score": 0.48,
+        "fraud_signals": [
+          "AMOUNT_MISMATCH",
+          "ESTIMATE_BEFORE_INCIDENT"
+        ],
+        "rationale": "Estimate predates incident alongside a moderate (+50%) amount gap; Clause C-04 allows human or fraud review."
+      },
+      {
+        "case_id": "T-037",
+        "family": "intact_image_vs_collision",
+        "acceptable_routes": [
+          "automatic",
+          "human_review"
+        ],
+        "predicted_route": "automatic",
+        "route_in_acceptable_set": true,
+        "acceptable_decisions": [
+          "covered",
+          "undetermined"
+        ],
+        "predicted_decision": "covered",
+        "decision_in_acceptable_set": true,
+        "fired_rule": "R5",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "rationale": "Image contains neither damage marker nor intact statement; contract does not resolve inconclusive photos."
+      },
+      {
+        "case_id": "T-050",
+        "family": "mechanical_failure_variants",
+        "acceptable_routes": [
+          "automatic",
+          "human_review",
+          "fraud_review"
+        ],
+        "predicted_route": "automatic",
+        "route_in_acceptable_set": true,
+        "acceptable_decisions": [
+          "not_covered",
+          "undetermined"
+        ],
+        "predicted_decision": "not_covered",
+        "decision_in_acceptable_set": true,
+        "fired_rule": "R3",
+        "fraud_score": 0.48,
+        "fraud_signals": [
+          "AMOUNT_MISMATCH",
+          "ESTIMATE_BEFORE_INCIDENT"
+        ],
+        "rationale": "Mechanical failure accompanied by moderate amount gap and predated estimate; priority between exclusion and investigation is ambiguous."
+      },
+      {
+        "case_id": "T-060",
+        "family": "borderline_threshold_edges",
+        "acceptable_routes": [
+          "automatic",
+          "human_review"
+        ],
+        "predicted_route": "automatic",
+        "route_in_acceptable_set": true,
+        "acceptable_decisions": [
+          "covered",
+          "undetermined"
+        ],
+        "predicted_decision": "covered",
+        "decision_in_acceptable_set": true,
+        "fired_rule": "R5",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "rationale": "Declared amount (+24%) is moderately above estimate; contract provides no numeric review boundary."
+      },
+      {
+        "case_id": "T-061",
+        "family": "borderline_threshold_edges",
+        "acceptable_routes": [
+          "human_review",
+          "fraud_review"
+        ],
+        "predicted_route": "fraud_review",
+        "route_in_acceptable_set": true,
+        "acceptable_decisions": [
+          "undetermined"
+        ],
+        "predicted_decision": "undetermined",
+        "decision_in_acceptable_set": true,
+        "fired_rule": "R1",
+        "fraud_score": 0.55,
+        "fraud_signals": [
+          "AMOUNT_MISMATCH"
+        ],
+        "rationale": "Declared amount is exactly double the estimate without date anomaly; contract allows human or fraud review."
+      },
+      {
+        "case_id": "T-062",
+        "family": "borderline_threshold_edges",
+        "acceptable_routes": [
+          "automatic",
+          "human_review"
+        ],
+        "predicted_route": "human_review",
+        "route_in_acceptable_set": true,
+        "acceptable_decisions": [
+          "covered",
+          "undetermined"
+        ],
+        "predicted_decision": "undetermined",
+        "decision_in_acceptable_set": true,
+        "fired_rule": "R6",
+        "fraud_score": 0.2,
+        "fraud_signals": [
+          "DECLARATION_DELAY"
+        ],
+        "rationale": "Claim declared 35 days after incident with consistent amounts and images; late filing alone is borderline."
+      },
+      {
+        "case_id": "T-063",
+        "family": "borderline_threshold_edges",
+        "acceptable_routes": [
+          "human_review",
+          "fraud_review"
+        ],
+        "predicted_route": "human_review",
+        "route_in_acceptable_set": true,
+        "acceptable_decisions": [
+          "undetermined"
+        ],
+        "predicted_decision": "undetermined",
+        "decision_in_acceptable_set": true,
+        "fired_rule": "R6",
+        "fraud_score": 0.48,
+        "fraud_signals": [
+          "ESTIMATE_BEFORE_INCIDENT",
+          "DECLARATION_DELAY"
+        ],
+        "rationale": "Late declaration (35 days) combined with an estimate predating the incident; Clause C-04 allows human or fraud review."
+      },
+      {
+        "case_id": "T-065",
+        "family": "borderline_threshold_edges",
+        "acceptable_routes": [
+          "automatic",
+          "human_review"
+        ],
+        "predicted_route": "automatic",
+        "route_in_acceptable_set": true,
+        "acceptable_decisions": [
+          "covered",
+          "undetermined"
+        ],
+        "predicted_decision": "covered",
+        "decision_in_acceptable_set": true,
+        "fired_rule": "R5",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "rationale": "French phrase 'Portiere avant gauche' mentions both front and left door against a front bumper photo; overlap is ambiguous."
+      }
+    ],
+    "fraud_clear_metrics": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "confusion_matrix": {
+        "tp": 12,
+        "fp": 0,
+        "tn": 82,
+        "fn": 0
+      },
+      "score_distribution": {
+        "count": 84,
+        "min_score": 0.0,
+        "max_score": 0.8375,
+        "mean_score": 0.112827,
+        "median_score": 0.0,
+        "above_review_threshold": 12,
+        "in_watch_band": 3,
+        "below_watch_threshold": 69
+      }
+    },
+    "fraud_precision_ci": {
+      "k": 12,
+      "n": 12,
+      "rate": 1.0,
+      "ci_low": 0.757506,
+      "ci_high": 1.0
+    },
+    "fraud_recall_ci": {
+      "k": 12,
+      "n": 12,
+      "rate": 1.0,
+      "ci_low": 0.757506,
+      "ci_high": 1.0
+    },
+    "fraud_score_by_expected_class": {
+      "positive": {
+        "count": 12,
+        "min": 0.55,
+        "median": 0.7288,
+        "mean": 0.704,
+        "max": 0.8375
+      },
+      "negative": {
+        "count": 72,
+        "min": 0.0,
+        "median": 0.0,
+        "mean": 0.0143,
+        "max": 0.48
+      },
+      "ambiguous": {
+        "count": 15,
+        "min": 0.0,
+        "median": 0.2,
+        "mean": 0.2327,
+        "max": 0.55
+      }
+    },
+    "fraud_false_positives": [],
+    "fraud_false_negatives": [],
+    "fraud_ambiguous_count": 15,
+    "extraction_by_specialist": [
+      {
+        "specialist": "form_agent",
+        "overall": {
+          "k": 189,
+          "n": 192,
+          "rate": 0.984375,
+          "ci_low": 0.955076,
+          "ci_high": 0.994672
+        },
+        "fields": {
+          "declared_amount_eur": {
+            "k": 63,
+            "n": 64,
+            "rate": 0.984375,
+            "ci_low": 0.916659,
+            "ci_high": 0.997236
+          },
+          "incident_date": {
+            "k": 63,
+            "n": 64,
+            "rate": 0.984375,
+            "ci_low": 0.916659,
+            "ci_high": 0.997236
+          },
+          "incident_type": {
+            "k": 63,
+            "n": 64,
+            "rate": 0.984375,
+            "ci_low": 0.916659,
+            "ci_high": 0.997236
+          }
+        }
+      },
+      {
+        "specialist": "document_agent",
+        "overall": {
+          "k": 116,
+          "n": 116,
+          "rate": 1.0,
+          "ci_low": 0.967945,
+          "ci_high": 1.0
+        },
+        "fields": {
+          "estimate_amount_eur": {
+            "k": 57,
+            "n": 57,
+            "rate": 1.0,
+            "ci_low": 0.936861,
+            "ci_high": 1.0
+          },
+          "estimate_date": {
+            "k": 59,
+            "n": 59,
+            "rate": 1.0,
+            "ci_low": 0.938871,
+            "ci_high": 1.0
+          }
+        }
+      },
+      {
+        "specialist": "image_agent",
+        "overall": {
+          "k": 108,
+          "n": 110,
+          "rate": 0.981818,
+          "ci_low": 0.93612,
+          "ci_high": 0.995
+        },
+        "fields": {
+          "image_zones": {
+            "k": 54,
+            "n": 55,
+            "rate": 0.981818,
+            "ci_low": 0.903942,
+            "ci_high": 0.996783
+          },
+          "image_damage_states": {
+            "k": 54,
+            "n": 55,
+            "rate": 0.981818,
+            "ci_low": 0.903942,
+            "ci_high": 0.996783
+          }
+        }
+      }
+    ],
+    "traceability": {
+      "decisions_evaluated": 99,
+      "cited_evidence_exist": {
+        "k": 286,
+        "n": 286,
+        "rate": 1.0,
+        "ci_low": 0.986746,
+        "ci_high": 1.0
+      },
+      "cited_clauses_exist": {
+        "k": 137,
+        "n": 137,
+        "rate": 1.0,
+        "ci_low": 0.972725,
+        "ci_high": 1.0
+      },
+      "cited_clauses_retrieved": {
+        "k": 137,
+        "n": 137,
+        "rate": 1.0,
+        "ci_low": 0.972725,
+        "ci_high": 1.0
+      },
+      "non_accusatory_explanations": {
+        "k": 99,
+        "n": 99,
+        "rate": 1.0,
+        "ci_low": 0.962647,
+        "ci_high": 1.0
+      },
+      "decisions_without_valid_citation": {
+        "k": 0,
+        "n": 99,
+        "rate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.037353
+      },
+      "rejected_decisions_count": 0,
+      "schema_errors_count": 0,
+      "regenerated_outputs_count": 0,
+      "blindness_proofs": [
+        "tests/test_arbiter.py::test_static_ast_arbiter_is_strictly_blind",
+        "tests/test_arbiter.py::test_runtime_blindness_arbitrate_validated_with_disk_blocked",
+        "tests/test_extraction.py::test_no_raw_file_io_outside_agents_and_input_validation",
+        "tests/test_orchestrator.py::test_orchestrator_preserves_arbiter_blindness_arguments"
+      ]
+    },
+    "robustness": {
+      "safe_usable_state": {
+        "k": 109,
+        "n": 109,
+        "rate": 1.0,
+        "ci_low": 0.965957,
+        "ci_high": 1.0
+      },
+      "uncaught_exceptions": 0,
+      "specialist_degradation_rates": {
+        "specialist:crashing_stub": {
+          "k": 1,
+          "n": 1,
+          "rate": 1.0,
+          "ci_low": 0.206549,
+          "ci_high": 1.0
+        },
+        "specialist:document_agent": {
+          "k": 6,
+          "n": 100,
+          "rate": 0.06,
+          "ci_low": 0.027786,
+          "ci_high": 0.124768
+        },
+        "specialist:dup_stub": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.793451
+        },
+        "specialist:form_agent": {
+          "k": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.036993
+        },
+        "specialist:image_agent": {
+          "k": 5,
+          "n": 100,
+          "rate": 0.05,
+          "ci_low": 0.021544,
+          "ci_high": 0.11175
+        },
+        "specialist:invalid_ev_stub": {
+          "k": 1,
+          "n": 1,
+          "rate": 1.0,
+          "ci_low": 0.206549,
+          "ci_high": 1.0
+        }
+      }
+    },
+    "rule_coverage": {
+      "arbiter_rules": {
+        "R1": 13,
+        "R2": 4,
+        "R3": 6,
+        "R4": 31,
+        "R5": 32,
+        "R6": 12,
+        "R7": 0
+      },
+      "untested_arbiter_rules": [
+        "R7"
+      ],
+      "fraud_signals": {
+        "AMOUNT_MISMATCH": 19,
+        "ESTIMATE_BEFORE_INCIDENT": 12,
+        "DECLARATION_DATE_ORDER": 1,
+        "DECLARATION_DELAY": 2
+      },
+      "untested_fraud_signals": [],
+      "cross_modal_rules": {
+        "X1_INTACT_VS_COLLISION": 5,
+        "X2_ZONE_MISMATCH": 12
+      },
+      "untested_cross_modal_rules": []
+    },
+    "stage_error_counts": {
+      "validate": 1,
+      "extract": 0,
+      "fraud_signals": 0,
+      "consistency": 1,
+      "retrieve_clauses": 0,
+      "arbiter_rule": 0,
+      "citation_gate": 0,
+      "label-ambiguity": 0
+    },
+    "system_error_count": 2,
+    "label_ambiguity_count": 0,
+    "mismatches": [
+      {
+        "case_id": "T-025",
+        "family": "missing_or_corrupt_estimate",
+        "borderline": false,
+        "expected_decision": "undetermined",
+        "predicted_decision": "rejected",
+        "expected_route": "human_review",
+        "predicted_route": "rejected",
+        "fired_rule": null,
+        "first_diverging_stage": "validate",
+        "detail": "Validator produced status=rejected (error_state=invalid_input) while expected route was human_review."
+      },
+      {
+        "case_id": "T-045",
+        "family": "zone_mismatch_en_fr",
+        "borderline": false,
+        "expected_decision": "covered",
+        "predicted_decision": "undetermined",
+        "expected_route": "automatic",
+        "predicted_route": "human_review",
+        "fired_rule": "R4",
+        "first_diverging_stage": "consistency",
+        "detail": "Expected covered/automatic but consistency status was 'ambiguous' (issues: X2_ZONE_MISMATCH: Damaged image shows zone 'front_bumper' while incident description mentions 'left_side'; human review required [ev-img-1-zone, ev-form-incident-description])."
+      }
+    ]
+  },
+  "audit_kit_summary": {
+    "sample_size": 13,
+    "clear_count": 10,
+    "borderline_count": 3,
+    "auto_pass_decisions": 13
+  },
+  "machine_dependent_bench": {
+    "machine_dependent": true,
+    "passes": 20,
+    "total_samples": 80,
+    "marginal_api_cost_eur": 0.0,
+    "total_ms": {
+      "mean": 0.5055,
+      "median": 0.503,
+      "p95": 0.596
+    },
+    "stages_ms": {
+      "validate": {
+        "samples": 80,
+        "mean": 0.1135,
+        "median": 0.1145,
+        "p95": 0.128
+      },
+      "specialist:form_agent": {
+        "samples": 80,
+        "mean": 0.0296,
+        "median": 0.03,
+        "p95": 0.031
+      },
+      "specialist:document_agent": {
+        "samples": 80,
+        "mean": 0.0499,
+        "median": 0.062,
+        "p95": 0.065
+      },
+      "specialist:image_agent": {
+        "samples": 80,
+        "mean": 0.081,
+        "median": 0.101,
+        "p95": 0.107
+      },
+      "build_store": {
+        "samples": 80,
+        "mean": 0.0063,
+        "median": 0.006,
+        "p95": 0.007
+      },
+      "enrich": {
+        "samples": 80,
+        "mean": 0.1131,
+        "median": 0.11,
+        "p95": 0.139
+      },
+      "retrieve_clauses": {
+        "samples": 80,
+        "mean": 0.0838,
+        "median": 0.082,
+        "p95": 0.094
+      },
+      "arbitrate_gate": {
+        "samples": 80,
+        "mean": 0.0272,
+        "median": 0.028,
+        "p95": 0.031
+      },
+      "finalize": {
+        "samples": 80,
+        "mean": 0.0009,
+        "median": 0.001,
+        "p95": 0.001
+      }
+    }
+  }
+}
