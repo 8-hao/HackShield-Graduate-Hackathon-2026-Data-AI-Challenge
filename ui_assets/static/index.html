@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VeriClaim — Intelligent Insurance Claim Review</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- COMPACT HEADER -->
+    <header class="app-header">
+      <div class="header-left">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L4 5v6c0 5.5 3.4 10.3 8 11.8 4.6-1.5 8-6.3 8-11.8V5l-8-3z"></path>
+              <path d="M9 12l2 2 4-4"></path>
+            </svg>
+          </span>
+          <div class="brand-text">
+            <span class="brand-name">VeriClaim</span>
+            <span class="brand-subtitle">Intelligent Insurance Claim Review</span>
+          </div>
+        </div>
+
+        <div class="claim-meta" aria-live="polite">
+          <span id="header-claim-id" class="meta-chip meta-chip-id">—</span>
+          <span id="header-status-pill" class="status-pill status-neutral">Loading</span>
+          <span id="header-queue-badge" class="queue-badge is-hidden">HUMAN REVIEW QUEUE</span>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="case-picker">
+          <label for="case-select" class="sr-only">Select claim case</label>
+          <select id="case-select" class="case-select" aria-label="Select claim case"></select>
+          <span id="loading-indicator" class="loading-indicator is-hidden" role="status" aria-live="polite">
+            <span class="spinner" aria-hidden="true"></span>
+            <span>Running…</span>
+          </span>
+        </div>
+
+        <nav class="view-tabs" aria-label="Workspace view">
+          <button id="tab-workflow" class="tab-btn is-active" type="button" data-view="workflow">Claim Workflow</button>
+          <button id="tab-evaluation" class="tab-btn" type="button" data-view="evaluation">Evaluation</button>
+        </nav>
+
+        <button id="btn-trace" class="trace-btn" type="button" aria-haspopup="dialog" aria-controls="trace-drawer">
+          <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M3 5h14M3 10h10M3 15h14"></path>
+          </svg>
+          <span>Stage Trace</span>
+          <span id="trace-count-badge" class="trace-count">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ERROR TOAST / REQUEST FAILURE BANNER -->
+    <div id="request-error-banner" class="alert-strip alert-danger is-hidden" role="alert">
+      <strong class="alert-title">Request error:</strong>
+      <span id="request-error-text"></span>
+    </div>
+
+    <!-- MAIN SINGLE-VIEWPORT WORKSPACE -->
+    <main class="workspace">
+      <!-- VIEW 1: CENTRAL 5-STEP WORKFLOW PANEL -->
+      <section id="view-workflow" class="central-panel" aria-label="Claim analysis workflow">
+        <!-- Manual handling banner (shown only when status is rejected or failed_safe) -->
+        <div id="manual-banner" class="manual-banner is-hidden" role="alert">
+          <div class="manual-banner-head">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M10 3L2.5 17h15L10 3z"></path>
+              <path d="M10 8v4M10 14.5h.01"></path>
+            </svg>
+            <strong>Manual handling is required.</strong>
+          </div>
+          <span id="manual-banner-detail" class="manual-banner-detail"></span>
+        </div>
+
+        <!-- TOP NAVIGATION BAR: PREVIOUS | STEP 0X / 05 + 5 SEGMENTS | NEXT -->
+        <div class="wizard-nav">
+          <button id="btn-prev" class="nav-btn" type="button" disabled>
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12.5 4.5L7 10l5.5 5.5"></path>
+            </svg>
+            <span>Previous</span>
+          </button>
+
+          <div class="progress-block">
+            <div class="progress-meta">
+              <span id="step-counter" class="step-counter">STEP 01 / 05</span>
+              <span id="step-short-name" class="step-short-name">Incoming Claim</span>
+            </div>
+            <div class="progress-segments" role="tablist" aria-label="Pipeline steps">
+              <button class="progress-seg is-active" type="button" data-step="1" role="tab" aria-selected="true" title="Step 1 — Incoming Claim">
+                <span class="seg-bar"></span>
+                <span class="seg-label">1. Claim</span>
+              </button>
+              <button class="progress-seg" type="button" data-step="2" role="tab" aria-selected="false" title="Step 2 — Specialists">
+                <span class="seg-bar"></span>
+                <span class="seg-label">2. Specialists</span>
+              </button>
+              <button class="progress-seg" type="button" data-step="3" role="tab" aria-selected="false" title="Step 3 — EvidenceStore">
+                <span class="seg-bar"></span>
+                <span class="seg-label">3. Evidence</span>
+              </button>
+              <button class="progress-seg" type="button" data-step="4" role="tab" aria-selected="false" title="Step 4 — Decision">
+                <span class="seg-bar"></span>
+                <span class="seg-label">4. Decision</span>
+              </button>
+              <button class="progress-seg" type="button" data-step="5" role="tab" aria-selected="false" title="Step 5 — Fraud and Consistency">
+                <span class="seg-bar"></span>
+                <span class="seg-label">5. Fraud &amp; Checks</span>
+              </button>
+            </div>
+          </div>
+
+          <button id="btn-next" class="nav-btn nav-btn-primary" type="button">
+            <span>Next</span>
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M7.5 4.5L13 10l-5.5 5.5"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- SINGLE-STEP CONTENT STAGE (ONE STEP VISIBLE AT A TIME) -->
+        <div class="wizard-stage">
+          <!-- STEP 1 — INCOMING CLAIM -->
+          <section id="step-panel-1" class="step-pane is-active" data-step="1" aria-labelledby="step-title-1">
+            <div class="step-header">
+              <div class="step-icon step-icon-navy" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"></path>
+                  <path d="M14 2v6h6M8 13h8M8 17h5"></path>
+                </svg>
+              </div>
+              <div class="step-heading-text">
+                <h2 id="step-title-1">Step 1 — Incoming Claim</h2>
+                <p>Submitted dossier facts and declared attachments reconstructed strictly from EvidenceStore form cards.</p>
+              </div>
+              <div id="step1-case-desc" class="step-context-note"></div>
+            </div>
+            <div id="step1-body" class="step-scroll-body"></div>
+          </section>
+
+          <!-- STEP 2 — SPECIALISTS -->
+          <section id="step-panel-2" class="step-pane" data-step="2" hidden aria-labelledby="step-title-2">
+            <div class="step-header">
+              <div class="step-icon step-icon-teal" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <circle cx="9" cy="7" r="3"></circle>
+                  <path d="M3 20v-1a5 5 0 0110 0v1"></path>
+                  <circle cx="17" cy="9" r="2.5"></circle>
+                  <path d="M15 20v-1a4 4 0 016 0v1"></path>
+                </svg>
+              </div>
+              <div class="step-heading-text">
+                <h2 id="step-title-2">Step 2 — Specialists</h2>
+                <p>The only stage permitted to read raw claim files. Each specialist extracts typed evidence without deciding coverage.</p>
+              </div>
+            </div>
+            <div id="step2-body" class="step-scroll-body"></div>
+          </section>
+
+          <!-- STEP 3 — EVIDENCESTORE -->
+          <section id="step-panel-3" class="step-pane" data-step="3" hidden aria-labelledby="step-title-3">
+            <div class="step-header">
+              <div class="step-icon step-icon-teal" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <rect x="3" y="4" width="18" height="5" rx="1"></rect>
+                  <rect x="3" y="11" width="18" height="4" rx="1"></rect>
+                  <rect x="3" y="17" width="18" height="4" rx="1"></rect>
+                </svg>
+              </div>
+              <div class="step-heading-text">
+                <h2 id="step-title-3">Step 3 — EvidenceStore</h2>
+                <p>Schema-validated evidence cards. The blind arbiter reads only this store and never touches raw files.</p>
+              </div>
+              <div id="evidence-filters" class="filter-bar" role="group" aria-label="Filter evidence by source">
+                <button class="filter-pill is-active" type="button" data-source="all">All</button>
+                <button class="filter-pill" type="button" data-source="form">Form</button>
+                <button class="filter-pill" type="button" data-source="pdf">Document</button>
+                <button class="filter-pill" type="button" data-source="image">Image</button>
+              </div>
+            </div>
+            <div id="step3-body" class="step-scroll-body"></div>
+          </section>
+
+          <!-- STEP 4 — DECISION -->
+          <section id="step-panel-4" class="step-pane" data-step="4" hidden aria-labelledby="step-title-4">
+            <div class="step-header">
+              <div class="step-icon step-icon-navy" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <path d="M12 3v18M5 8h14M6 8l-2 6h4l-2-6zM18 8l-2 6h4l-2-6z"></path>
+                </svg>
+              </div>
+              <div class="step-heading-text">
+                <h2 id="step-title-4">Step 4 — Decision</h2>
+                <p>Deterministic blind-arbiter ruling (rules R1–R7) verified by the citation gate before release.</p>
+              </div>
+              <span class="confidence-policy-tag">minimum confidence of the cited evidence, not a probability of being correct</span>
+            </div>
+            <div id="step4-body" class="step-scroll-body"></div>
+          </section>
+
+          <!-- STEP 5 — FRAUD AND CONSISTENCY -->
+          <section id="step-panel-5" class="step-pane" data-step="5" hidden aria-labelledby="step-title-5">
+            <div class="step-header">
+              <div class="step-icon step-icon-amber" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <path d="M21 21l-4.35-4.35M11 8v3M11 14h.01"></path>
+                </svg>
+              </div>
+              <div class="step-heading-text">
+                <h2 id="step-title-5">Step 5 — Fraud and Consistency</h2>
+                <p>Noisy-OR review score (0.20 watch / 0.50 review thresholds) and blind cross-modal consistency audit.</p>
+              </div>
+              <span class="fraud-policy-tag">a review signal, not proof of fraud</span>
+            </div>
+            <div id="step5-body" class="step-scroll-body"></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- VIEW 2: EVALUATION TAB (SAME 100vh SINGLE-VIEWPORT SHELL, READ-ONLY) -->
+      <section id="view-evaluation" class="central-panel is-hidden" aria-label="Pre-computed evaluation reports">
+        <div class="eval-toolbar">
+          <div class="eval-heading">
+            <h2>Evaluation — Pre-Computed Benchmark Results</h2>
+            <p>Read-only view of saved files in <code>results/</code>. No metrics are calculated or regenerated by the UI.</p>
+          </div>
+          <div class="eval-subtabs" role="tablist" aria-label="Evaluation report files">
+            <button id="eval-subtab-summary" class="subtab-btn is-active" type="button" data-doc="summary">results/summary.md</button>
+            <button id="eval-subtab-report" class="subtab-btn" type="button" data-doc="evaluation">results/evaluation.md</button>
+          </div>
+        </div>
+        <div id="evaluation-body" class="step-scroll-body eval-scroll-body"></div>
+      </section>
+    </main>
+
+    <!-- COMPACT FOOTER / STATUS BAR -->
+    <footer class="app-footer">
+      <div class="footer-left">
+        <span class="footer-dot" aria-hidden="true"></span>
+        <span>Offline localhost viewer (127.0.0.1) — deterministic pipeline, zero raw-file reads in UI</span>
+      </div>
+      <div class="footer-right">
+        <span id="footer-case-summary" class="footer-meta">Ready</span>
+        <button id="footer-trace-link" class="footer-link" type="button">Inspect Stage Trace</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- STAGE TRACE DRAWER (SECONDARY PANEL, NOT A 6TH STEP) -->
+  <div id="trace-backdrop" class="overlay-backdrop is-hidden" aria-hidden="true">
+    <aside id="trace-drawer" class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="trace-drawer-title">
+      <div class="drawer-header">
+        <div>
+          <h3 id="trace-drawer-title">Pipeline Stage Trace</h3>
+          <p id="trace-drawer-subtitle" class="drawer-subtitle">Execution timeline reported by run_claim</p>
+        </div>
+        <button id="trace-close-btn" class="icon-close-btn" type="button" aria-label="Close stage trace">✕</button>
+      </div>
+      <div id="trace-drawer-body" class="drawer-scroll-body"></div>
+    </aside>
+  </div>
+
+  <!-- CONTRACT CLAUSE MODAL / POPOVER -->
+  <div id="clause-backdrop" class="overlay-backdrop is-hidden" aria-hidden="true">
+    <div id="clause-modal" class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="clause-modal-title">
+      <div class="modal-header">
+        <div>
+          <span id="clause-modal-id" class="clause-pill-lg">C-01</span>
+          <h3 id="clause-modal-title">Contract Clause</h3>
+        </div>
+        <button id="clause-close-btn" class="icon-close-btn" type="button" aria-label="Close clause text">✕</button>
+      </div>
+      <div class="modal-scroll-body">
+        <p id="clause-modal-text" class="clause-body-text"></p>
+        <p id="clause-modal-source" class="clause-source-ref"></p>
+      </div>
+    </div>
+  </div>
+
+  <template id="icon-tpl-image">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+      <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+      <path d="M3 16l5-5 4 4 3-3 6 5"></path>
+    </svg>
+  </template>
+  <template id="icon-tpl-pdf">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+      <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"></path>
+      <path d="M14 2v6h6M8 13h8M8 17h6"></path>
+    </svg>
+  </template>
+  <template id="icon-tpl-form">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+      <path d="M9 5H5a2 2 0 00-2 2v12a2 2 0 002 2h14a2 2 0 002-2V7a2 2 0 00-2-2h-4"></path>
+      <path d="M9 3h6v4H9zM8 12h8M8 16h5"></path>
+    </svg>
+  </template>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

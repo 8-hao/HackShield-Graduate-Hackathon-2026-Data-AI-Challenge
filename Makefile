@@ -2,7 +2,7 @@ export UV_PROJECT_ENVIRONMENT := $(CURDIR)/.venv
 
 .DEFAULT_GOAL := help
 
-.PHONY: install test validate extract clauses check-citations fraud decide decide-all run run-all degraded bench evaluate audit-kit explain lint clean help
+.PHONY: install test validate extract clauses check-citations fraud decide decide-all run run-all degraded bench evaluate audit-kit ui lint clean help
 
 install:
 	uv sync
@@ -74,8 +74,9 @@ evaluate:
 audit-kit:
 	uv run python -m src.evaluation.runner audit-kit
 
-explain:
-	uv run python docs/explainer/build.py
+PORT ?= 8000
+ui:
+	uv run python -m src.ui.server --port $(PORT)
 
 lint:
 	@echo "no linter configured yet"
@@ -101,7 +102,7 @@ help:
 	@echo "  bench           - Benchmark 4 synthetic claims (N=20 default, 1 warm-up pass) and write results/bench.md"
 	@echo "  evaluate        - Verify Set T hashes, run Set T + Set D harness, and write results/evaluation.{json,md}"
 	@echo "  audit-kit       - Generate manual traceability audit kit (10 clear + 3 borderline) in results/traceability_audit.md"
-	@echo "  explain         - Regenerate docs/explainer/ diagrams, EXPLAINER.md, EXPLAINER.pdf, narration.md, and slideshow"
+	@echo "  ui              - Start offline localhost demo UI on http://127.0.0.1:$(PORT) (stdlib only)"
 	@echo "  lint            - Run linter (placeholder)"
 	@echo "  clean           - Remove .pytest_cache and __pycache__ folders"
 	@echo "  help            - List available targets"
